@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/gabarito';
+import '../jogo/anagramas.css';
+import indice from '../dados/anagramas.json';
+const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anagramas | Sabetudo</title>
+    <meta name="description" content="Forme todas as palavras possíveis com as letras do desafio." />
+    <meta name="theme-color" content="#2340a0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%232340a0'/><text x='16' y='24' font-size='23' font-weight='700' text-anchor='middle' fill='%23ffc83d' font-family='sans-serif'>S</text></svg>" />
+  </head>
+  <body data-base={import.meta.env.BASE_URL}>
+    <main>
+      <section class="mesa" aria-label="Mesa de jogo">
+        <header>
+          <h1>Sabetudo</h1>
+          <nav aria-label="Quantidade de letras">
+            {niveis.map((n) => <button type="button" data-nivel={n} aria-label={`${n} letras`}>{n}</button>)}
+            <span aria-hidden="true">letras</span>
+          </nav>
+        </header>
+
+        <div class="centro">
+          <p id="titulo"></p>
+          <div id="palavra" class="palavra" aria-live="off"></div>
+          <p id="aviso" role="status"></p>
+          <div id="letras" class="letras"></div>
+          <div class="acoes">
+            <button type="button" id="apagar">Apagar <kbd>⌫</kbd></button>
+            <button type="button" id="embaralhar">Embaralhar <kbd>espaço</kbd></button>
+            <button type="button" id="enviar">Enviar <kbd>enter</kbd></button>
+          </div>
+        </div>
+
+        <footer>
+          <button type="button" id="hoje">Desafio do dia</button>
+          <button type="button" id="outro">Outro desafio</button>
+          <button type="button" id="relogio">Jogar em 5 minutos</button>
+          <button type="button" id="abrir-progresso">Progresso</button>
+        </footer>
+      </section>
+
+      <section class="lista" aria-label="Palavras">
+        <div class="placar">
+          <p id="contagem"></p>
+          <div>
+            <button type="button" id="dica">Dica</button>
+            <button type="button" id="desistir">Ver respostas</button>
+            <button type="button" id="copiar">Copiar resultado</button>
+          </div>
+        </div>
+        <div id="grupos"></div>
+        <div id="raras"></div>
+        <p class="rodape">Clique em uma palavra achada para ver o significado no Dicio.</p>
+      </section>
+    </main>
+
+    <dialog id="dlg-desistir" aria-labelledby="t-desistir">
+      <form method="dialog">
+        <h2 id="t-desistir">Ver as respostas?</h2>
+        <p>O desafio termina e não dá para continuar depois.</p>
+        <div class="botoes">
+          <button value="nao" autofocus>Continuar jogando</button>
+          <button value="sim" class="forte">Ver respostas</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-senha" aria-labelledby="t-senha">
+      <form id="form-senha">
+        <h2 id="t-senha">Digite a senha</h2>
+        <input type="password" id="senha" aria-labelledby="t-senha" aria-describedby="aviso-senha" autocomplete="off" autofocus />
+        <p id="aviso-senha" role="status"></p>
+        <div class="botoes">
+          <button type="button" id="cancelar-senha">Continuar jogando</button>
+          <button class="forte">Ver respostas</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-progresso" aria-labelledby="t-progresso">
+      <h2 id="t-progresso">Progresso</h2>
+      <table>
+        <thead><tr><th>Letras</th><th>Completos</th><th>Palavras</th><th>Raras</th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+      <p>O progresso fica salvo só neste navegador. Para levar a outro computador, exporte aqui e importe lá.</p>
+      <p id="aviso-progresso" role="status"></p>
+      <div class="botoes">
+        <button type="button" id="exportar">Exportar</button>
+        <label class="botao">Importar<input type="file" id="importar" accept="application/json,.json" /></label>
+        <button type="button" id="fechar" class="forte">Fechar</button>
+      </div>
+      <p class="creditos">
+        Palavras: <a href="https://github.com/LuceleneL/PortiLexicon-UD">PortiLexicon-UD</a>{' e '}<a href="https://github.com/fserb/pt-br">fserb/pt-br</a>.
+      </p>
+    </dialog>
+
+    <script src="../jogo/anagramas.ts"></script>
+  </body>
+</html>

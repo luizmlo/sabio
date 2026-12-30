@@ -1,0 +1,25 @@
+{
+  "bloco": 20,
+  "niveis": {
+    "6": {
+      "total": 400,
+      "minimo": 3
+    },
+    "7": {
+      "total": 400,
+      "minimo": 4
+    },
+    "8": {
+      "total": 400,
+      "minimo": 4
+    },
+    "9": {
+      "total": 400,
+      "minimo": 5
+    },
+    "10": {
+      "total": 400,
+      "minimo": 5
+    }
+  }
+}

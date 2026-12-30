@@ -1,0 +1,476 @@
+import indice from '../dados/anagramas.json';
+import {
+  avaliar, chave, completo, desafioDoDia, embaralhar, juntar, lerProgresso, novoEstado, semAcento,
+  type Desafio, type Estado,
+} from './regras';
+
+const CHAVE = 'sabetudo:anagramas';
+/** Só um freio contra a tentação: qualquer pessoa pode ler isto no código do site. */
+const SENHA = 'popota';
+const DURACAO = 5 * 60_000;
+const niveis = indice.niveis as Record<string, { total: number; minimo: number }>;
+const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const base = document.body.dataset.base!.replace(/\/?$/, '/');
+
+let salvos: Record<string, Estado> = carregar();
+let nivel = 7;
+let numero = 0;
+let desafio: Desafio | null = null;
+let fichas: { letra: string; usada: boolean }[] = [];
+let escrita: number[] = []; // posições das fichas, na ordem digitada
+let recente = '';
+let pedido = 0;
+let limpaAviso = 0;
+/** Pausa que dá a palavra por terminada; com o mouse, cada letra demora mais. */
+const PAUSA = { teclado: 700, mouse: 1500 };
+let espera = 0; // temporizador ativo enquanto o que está escrito já é uma palavra
+let aceita = false; // a palavra escrita já foi contada, mas ainda pode crescer (casa, casal)
+
+const id = () => `${nivel}-${numero}`;
+const estado = () => salvos[id()] ?? novoEstado();
+/** Achar todas as comuns não encerra: dá para seguir atrás das raras. */
+const encerrado = () => !desafio || estado().f === 1;
+const tudoAchado = () => !!desafio && completo(desafio, estado());
+
+function carregar() {
+  try { return lerProgresso(localStorage.getItem(CHAVE) ?? '') ?? {}; } catch { return {}; }
+}
+const emTexto = () => JSON.stringify({ jogo: 'anagramas', desafios: salvos });
+
+function salvar(e?: Estado) {
+  // Relê antes de gravar para não apagar o que outra aba salvou.
+  const disco = carregar();
+  for (const [k, v] of Object.entries(disco)) salvos[k] = salvos[k] ? juntar(salvos[k], v) : v;
+  if (e) salvos[id()] = e;
+  try { localStorage.setItem(CHAVE, emTexto()); }
+  catch { avisar('Não foi possível salvar o progresso neste navegador.', 'erro'); }
+}
+
+function avisar(texto: string, tipo = '') {
+  const a = el('aviso');
+  a.textContent = texto;
+  a.className = tipo;
+  clearTimeout(limpaAviso);
+  if (texto && !encerrado()) limpaAviso = window.setTimeout(() => (a.textContent = ''), 3500);
+}
+
+// ---------- abrir desafio ----------
+async function abrir(n: number, num: number) {
+  const meu = ++pedido;
+  cancelarEspera();
+  nivel = n; numero = num; desafio = null; escrita = []; fichas = []; recente = '';
+  avisar('');
+  history.replaceState(null, '', `#${n}-${num + 1}`);
+  desenhar();
+  try {
+    const r = await fetch(`${base}dados/anagramas/${n}-${Math.floor(num / indice.bloco)}.json`);
+    if (!r.ok) throw new Error(String(r.status));
+    const bloco: Desafio[] = await r.json();
+    if (meu !== pedido) return;
+    desafio = bloco[num % indice.bloco];
+  } catch {
+    if (meu === pedido) avisar('O desafio não carregou. Confira a conexão e recarregue a página.', 'erro');
+    return;
+  }
+  fichas = [...desafio.l].map((letra) => ({ letra, usada: false }));
+  desenhar();
+  verificarTempo();
+}
+
+function abrirOutro() {
+  const { total } = niveis[nivel];
+  const livres = [...Array(total).keys()].filter((i) => i !== numero && !salvos[`${nivel}-${i}`]);
+  const opcoes = livres.length ? livres : [...Array(total).keys()].filter((i) => i !== numero);
+  abrir(nivel, opcoes[Math.floor(Math.random() * opcoes.length)]);
+}
+
+function lerEndereco(): [number, number] | null {
+  const m = location.hash.match(/^#(\d+)-(\d+)$/);
+  if (!m || !niveis[m[1]]) return null;
+  const num = Number(m[2]) - 1;
+  return num >= 0 && num < niveis[m[1]].total ? [Number(m[1]), num] : null;
+}
+
+// ---------- jogar ----------
+const escritaAtual = () => escrita.map((i) => fichas[i].letra).join('');
+function cancelarEspera() {
+  clearTimeout(espera);
+  espera = 0;
+  aceita = false;
+}
+/** Dá por terminada a palavra que está na mesa. */
+function concluir() {
+  if (!espera) return;
+  if (aceita) limpar();
+  else enviar();
+}
+function digitar(letra: string) {
+  if (!desafio || encerrado()) return;
+  if (espera) {
+    // Se a letra não leva a nenhuma palavra maior, ela começa a próxima.
+    const maior = escritaAtual() + letra;
+    const livre = fichas.some((f) => !f.usada && f.letra === letra);
+    if (!livre || ![...desafio.c, ...desafio.r].some((w) => chave(w).startsWith(maior))) concluir();
+  }
+  const i = fichas.findIndex((f) => !f.usada && f.letra === letra);
+  if (i < 0) return sacudir(el('letras'));
+  usar(i);
+}
+function usar(i: number, pausa = PAUSA.teclado) {
+  if (!desafio || encerrado() || fichas[i].usada) return;
+  cancelarEspera();
+  fichas[i].usada = true;
+  escrita.push(i);
+  // Comuns entram na hora. Raras e repetidas esperam a pausa, porque
+  // muitas aparecem no meio de outra palavra que ainda está sendo digitada.
+  const palavra = escritaAtual();
+  const r = avaliar(palavra, desafio, estado(), niveis[nivel].minimo);
+  if (r === 'comum') aceita = registrar(palavra, r);
+  if (aceita || r === 'rara' || r === 'repetida') espera = window.setTimeout(concluir, pausa);
+  desenharMesa();
+}
+function apagar() {
+  cancelarEspera();
+  const i = escrita.pop();
+  if (i !== undefined) fichas[i].usada = false;
+  desenharMesa();
+}
+function limpar() {
+  cancelarEspera();
+  escrita = [];
+  fichas.forEach((f) => (f.usada = false));
+  desenharMesa();
+}
+function misturar() {
+  if (!desafio) return;
+  concluir();
+  const atuais = escrita.map((i) => fichas[i]);
+  fichas = embaralhar(fichas);
+  escrita = atuais.map((f) => fichas.indexOf(f));
+  desenharMesa();
+}
+/** Conta uma palavra válida. Devolve false se o tempo acabou antes. */
+function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
+  verificarTempo();
+  if (!desafio || encerrado()) return false;
+  const e = estado();
+  const lista = r === 'comum' ? desafio.c : desafio.r;
+  const bonita = lista.find((w) => chave(w) === palavra)!.split('/').join(' ou ');
+  recente = palavra;
+  salvar(r === 'comum' ? { ...e, a: [...e.a, palavra] } : { ...e, x: [...e.x, palavra] });
+  desenhar();
+  if (r === 'comum' && tudoAchado()) avisar('Você achou todas! Se quiser, continue atrás das raras.', 'total');
+  else if (palavra.length === nivel) avisar(`${bonita}: você usou todas as letras!`, 'total');
+  else avisar(r === 'rara' ? `${bonita}: palavra rara` : bonita, r);
+  document.querySelector('.nova')?.scrollIntoView({ block: 'nearest' });
+  return true;
+}
+function enviar() {
+  if (!desafio || encerrado() || !escrita.length) return;
+  if (aceita) return limpar();
+  const palavra = escritaAtual();
+  const r = avaliar(palavra, desafio, estado(), niveis[nivel].minimo);
+  if (r === 'comum' || r === 'rara') {
+    registrar(palavra, r);
+    limpar();
+    return;
+  }
+  const textos = {
+    repetida: `Você já achou “${palavra}”.`,
+    curta: `Use pelo menos ${niveis[nivel].minimo} letras.`,
+    letras: 'Essas letras não estão no desafio.',
+    desconhecida: `“${palavra}” não está no dicionário.`,
+  };
+  avisar(textos[r], 'erro');
+  limpar();
+  sacudir(el('palavra'));
+}
+function sacudir(alvo: HTMLElement) {
+  alvo.classList.remove('sacode');
+  void alvo.offsetWidth;
+  alvo.classList.add('sacode');
+}
+function dica() {
+  if (!desafio || encerrado()) return;
+  const e = estado();
+  const faltam = desafio.c.map(chave).filter((p) => !e.a.includes(p) && (e.d[p] ?? 0) < p.length - 1);
+  if (!faltam.length) return avisar('Não há mais dicas para as palavras que faltam.');
+  const menos = Math.min(...faltam.map((p) => e.d[p] ?? 0));
+  const p = embaralhar(faltam.filter((q) => (e.d[q] ?? 0) === menos))[0];
+  recente = p;
+  salvar({ ...e, d: { ...e.d, [p]: menos + 1 } });
+  desenhar();
+  document.querySelector('.nova')?.scrollIntoView({ block: 'nearest' });
+}
+function encerrar(motivo: string) {
+  if (!desafio || encerrado()) return;
+  salvar({ ...estado(), f: 1 });
+  limpar();
+  desenhar();
+  avisar(motivo);
+}
+
+// ---------- tempo ----------
+function verificarTempo() {
+  const { t } = estado();
+  if (!t || encerrado() || tudoAchado()) return;
+  if (Date.now() >= t) encerrar('Acabou o tempo. Veja as que faltaram.');
+  else desenharTitulo();
+}
+setInterval(verificarTempo, 500);
+
+// ---------- desenhar ----------
+function ficha(letra: string, rotulo: string, aoClicar: () => void, usada = false) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'ficha';
+  b.textContent = letra;
+  b.disabled = usada;
+  b.setAttribute('aria-label', rotulo);
+  b.addEventListener('click', aoClicar);
+  return b;
+}
+function desenharMesa() {
+  document.body.style.setProperty('--n', String(nivel));
+  el('palavra').classList.toggle('aceita', aceita);
+  el('letras').replaceChildren(...fichas.map((f, i) => ficha(f.letra, `Letra ${f.letra}`, () => usar(i, PAUSA.mouse), f.usada)));
+  el('palavra').replaceChildren(...escrita.map((i, pos) => ficha(fichas[i].letra, `Tirar ${fichas[i].letra}`, () => {
+    cancelarEspera();
+    fichas[i].usada = false;
+    escrita.splice(pos, 1);
+    desenharMesa();
+  })));
+}
+function desenharTitulo() {
+  const { t } = estado();
+  const hoje = numero === desafioDoDia(new Date(), niveis[nivel].total);
+  let texto = hoje ? 'Desafio do dia' : `Desafio ${numero + 1}`;
+  if (t && !encerrado() && !tudoAchado()) {
+    const s = Math.max(0, Math.ceil((t - Date.now()) / 1000));
+    texto += `, ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+  if (el('titulo').textContent !== texto) el('titulo').textContent = texto;
+}
+function significado(entrada: string, classe: string) {
+  const span = document.createElement('span');
+  span.className = classe;
+  entrada.split('/').forEach((forma, i) => {
+    if (i) span.append(' ');
+    const a = document.createElement('a');
+    a.textContent = forma;
+    a.href = `https://www.dicio.com.br/${semAcento(forma)}/`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    span.append(a);
+  });
+  return span;
+}
+function desenharLista() {
+  const e = estado();
+  const fim = encerrado();
+  el('contagem').textContent = desafio ? `${e.a.length} de ${desafio.c.length} palavras` : '';
+  if (!desafio) { el('grupos').replaceChildren(); el('raras').replaceChildren(); return; }
+
+  const porTamanho = new Map<number, string[]>();
+  for (const w of desafio.c) {
+    const t = chave(w).length;
+    porTamanho.set(t, [...(porTamanho.get(t) ?? []), w]);
+  }
+  el('grupos').replaceChildren(...[...porTamanho].map(([t, palavras]) => {
+    const grupo = document.createElement('section');
+    const h = document.createElement('h2');
+    const achadas = palavras.filter((w) => e.a.includes(chave(w))).length;
+    h.textContent = `${t} letras`;
+    const conta = document.createElement('span');
+    conta.textContent = `${achadas}/${palavras.length}`;
+    h.append(conta);
+    const ul = document.createElement('ul');
+    if (t === nivel) ul.className = 'todas';
+    for (const w of palavras) {
+      const k = chave(w);
+      const li = document.createElement('li');
+      if (k === recente) li.className = 'nova';
+      if (e.a.includes(k)) li.append(significado(w, 'achada'));
+      else if (fim) li.append(significado(w, 'perdida'));
+      else {
+        const dadas = e.d[k] ?? 0;
+        const casas = document.createElement('span');
+        casas.className = 'casas';
+        casas.setAttribute('role', 'img');
+        casas.setAttribute('aria-label', dadas ? `Falta, começa com ${k.slice(0, dadas)}` : 'Falta');
+        for (let i = 0; i < t; i++) {
+          const c = document.createElement('i');
+          c.textContent = i < dadas ? k[i] : '';
+          casas.append(c);
+        }
+        li.append(casas);
+      }
+      ul.append(li);
+    }
+    grupo.append(h, ul);
+    return grupo;
+  }));
+
+  const h = document.createElement('h2');
+  h.textContent = 'Raras';
+  const conta = document.createElement('span');
+  conta.textContent = `${e.x.length}/${desafio.r.length}`;
+  h.append(conta);
+  const corpo = document.createElement('p');
+  const mostrar = desafio.r.filter((w) => fim || e.x.includes(chave(w)));
+  if (mostrar.length) for (const w of mostrar) corpo.append(significado(w, e.x.includes(chave(w)) ? 'achada' : 'perdida'), ' ');
+  else corpo.textContent = 'Palavras pouco usadas valem como extra e não são necessárias para completar.';
+  el('raras').replaceChildren(h, corpo);
+}
+function desenhar() {
+  document.querySelectorAll<HTMLElement>('[data-nivel]').forEach((b) =>
+    b.setAttribute('aria-pressed', String(Number(b.dataset.nivel) === nivel)));
+  const e = estado();
+  const fim = encerrado();
+  document.body.classList.toggle('fim', !!desafio && fim);
+  el('relogio').hidden = !desafio || fim || e.t > 0 || e.a.length + e.x.length > 0 || Object.keys(e.d).length > 0;
+  el('dica').hidden = fim || tudoAchado();
+  el('desistir').hidden = fim;
+  el('copiar').hidden = !desafio;
+  desenharTitulo();
+  desenharMesa();
+  desenharLista();
+}
+
+// ---------- resultado e progresso ----------
+async function copiar() {
+  if (!desafio) return;
+  const e = estado();
+  const dicas = Object.values(e.d).reduce((s, v) => s + v, 0);
+  const inteiras = desafio.c.filter((w) => chave(w).length === nivel);
+  const achou = inteiras.filter((w) => e.a.includes(chave(w))).length;
+  const texto = [
+    `Sabetudo, ${nivel} letras, desafio ${numero + 1}${e.t ? ' (5 minutos)' : ''}`,
+    `Palavras: ${e.a.length} de ${desafio.c.length}`,
+    `Com todas as letras: ${achou} de ${inteiras.length}`,
+    `Raras: ${e.x.length}`,
+    `Dicas: ${dicas}`,
+    location.href,
+  ].join('\n');
+  try { await navigator.clipboard.writeText(texto); avisar('Resultado copiado.'); }
+  catch { avisar('O navegador não deixou copiar o resultado.', 'erro'); }
+}
+function desenharProgresso() {
+  el('tabela').replaceChildren(...Object.keys(niveis).map((n) => {
+    const tr = document.createElement('tr');
+    const lista = Object.entries(salvos).filter(([k]) => k.startsWith(`${n}-`));
+    const soma = (f: (e: Estado) => number) => lista.reduce((s, [, e]) => s + f(e), 0);
+    const cheios = lista.filter(([k]) => completos.has(k)).length;
+    for (const v of [n, cheios, soma((e) => e.a.length), soma((e) => e.x.length)]) {
+      const td = document.createElement('td');
+      td.textContent = String(v);
+      tr.append(td);
+    }
+    return tr;
+  }));
+}
+const completos = new Set<string>();
+async function contarCompletos() {
+  completos.clear();
+  const blocos = new Map<string, string[]>();
+  for (const [k, e] of Object.entries(salvos)) {
+    if (e.a.length < 5) continue;
+    const [n, num] = k.split('-').map(Number);
+    const b = `${n}-${Math.floor(num / indice.bloco)}`;
+    blocos.set(b, [...(blocos.get(b) ?? []), k]);
+  }
+  await Promise.all([...blocos].map(async ([b, ks]) => {
+    try {
+      const lista: Desafio[] = await (await fetch(`${base}dados/anagramas/${b}.json`)).json();
+      for (const k of ks) if (completo(lista[Number(k.split('-')[1]) % indice.bloco], salvos[k])) completos.add(k);
+    } catch { /* sem conexão: o desafio só não entra na conta */ }
+  }));
+}
+async function abrirProgresso() {
+  el('aviso-progresso').textContent = '';
+  await contarCompletos();
+  desenharProgresso();
+  const d = el<HTMLDialogElement>('dlg-progresso');
+  if (!d.open) d.showModal();
+}
+function exportar() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([emTexto()], { type: 'application/json' }));
+  a.download = 'sabetudo-anagramas.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importar(campo: HTMLInputElement) {
+  const arquivo = campo.files?.[0];
+  if (!arquivo) return;
+  const novo = lerProgresso(await arquivo.text());
+  campo.value = '';
+  if (!novo) { el('aviso-progresso').textContent = 'Esse arquivo não é um progresso do Sabetudo. Escolha o arquivo exportado por aqui.'; return; }
+  for (const [k, e] of Object.entries(novo)) salvos[k] = salvos[k] ? juntar(salvos[k], e) : e;
+  salvar();
+  desenhar();
+  await abrirProgresso();
+  el('aviso-progresso').textContent = 'Progresso importado e somado ao deste navegador.';
+}
+
+// ---------- eventos ----------
+document.querySelectorAll<HTMLElement>('[data-nivel]').forEach((b) => b.addEventListener('click', () => {
+  const n = Number(b.dataset.nivel);
+  abrir(n, desafioDoDia(new Date(), niveis[n].total));
+}));
+el('apagar').addEventListener('click', apagar);
+el('embaralhar').addEventListener('click', misturar);
+el('enviar').addEventListener('click', enviar);
+el('hoje').addEventListener('click', () => abrir(nivel, desafioDoDia(new Date(), niveis[nivel].total)));
+el('outro').addEventListener('click', abrirOutro);
+el('dica').addEventListener('click', dica);
+el('copiar').addEventListener('click', copiar);
+el('relogio').addEventListener('click', () => { salvar({ ...estado(), t: Date.now() + DURACAO }); desenhar(); });
+el('abrir-progresso').addEventListener('click', abrirProgresso);
+el('exportar').addEventListener('click', exportar);
+el('fechar').addEventListener('click', () => el<HTMLDialogElement>('dlg-progresso').close());
+el<HTMLInputElement>('importar').addEventListener('change', (ev) => importar(ev.target as HTMLInputElement));
+const dlgDesistir = el<HTMLDialogElement>('dlg-desistir');
+el('desistir').addEventListener('click', () => { dlgDesistir.returnValue = ''; dlgDesistir.showModal(); });
+dlgDesistir.addEventListener('close', () => { if (dlgDesistir.returnValue === 'sim') pedirSenha(); });
+
+const dlgSenha = el<HTMLDialogElement>('dlg-senha');
+const campoSenha = el<HTMLInputElement>('senha');
+function pedirSenha() {
+  campoSenha.value = '';
+  el('aviso-senha').textContent = '';
+  dlgSenha.showModal();
+}
+el('cancelar-senha').addEventListener('click', () => dlgSenha.close());
+el('form-senha').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  if (campoSenha.value.trim().toLowerCase() === SENHA) {
+    dlgSenha.close();
+    encerrar('Estas são as respostas.');
+    return;
+  }
+  el('aviso-senha').textContent = 'Senha errada. Tente de novo.';
+  campoSenha.select();
+});
+
+// Depois de um clique com o mouse, espaço e enter voltam a ser do jogo, e não do botão clicado.
+document.addEventListener('click', (ev) => {
+  if (ev.detail > 0 && !document.querySelector('dialog[open]')) (document.activeElement as HTMLElement)?.blur();
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector('dialog[open]')) return;
+  const emControle = (ev.target as HTMLElement).closest?.('button, a, input');
+  if (ev.key === 'Backspace') { ev.preventDefault(); apagar(); }
+  else if (ev.key === 'Escape') limpar();
+  else if (ev.key === 'Enter' && (!emControle || escrita.length)) { ev.preventDefault(); if (!ev.repeat) enviar(); }
+  else if (ev.key === ' ' && !emControle) { ev.preventDefault(); if (!ev.repeat) misturar(); }
+  else if (ev.key.length === 1) {
+    const letra = semAcento(ev.key);
+    if (/^[a-z]$/.test(letra)) digitar(letra);
+  }
+});
+window.addEventListener('hashchange', () => { const p = lerEndereco(); if (p) abrir(...p); });
+window.addEventListener('storage', (ev) => { if (ev.key === CHAVE) { salvos = carregar(); desenhar(); } });
+
+const inicio = lerEndereco();
+abrir(...(inicio ?? [nivel, desafioDoDia(new Date(), niveis[nivel].total)] as [number, number]));
