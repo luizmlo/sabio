@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { avaliar, cabe, chave, desafioDoDia, juntar, lerProgresso, novoEstado } from '../src/jogo/regras.ts';
+
+import { ESPECIES, GRUPOS, areaDe, presentes, todas } from '../src/jogo/especies.ts';
 
 const indice = JSON.parse(readFileSync('src/dados/anagramas.json', 'utf8'));
 const d = { l: 'oarmocd', c: ['roça/roca', 'cordão'], r: ['açor'] };
@@ -50,4 +52,28 @@ test('todos os desafios têm solução coerente', () => {
     assert.equal(vistos, total);
     assert.equal(letras.size, total);
   }
+});
+
+test('toda espécie tem arte, verbetes e lugar para ser achada', () => {
+  assert.equal(new Set(ESPECIES.map((e) => e.id)).size, ESPECIES.length);
+  for (const e of ESPECIES) {
+    assert.ok(existsSync(`public/especies/${e.id}.png`), e.id);
+    assert.ok(GRUPOS[e.ordem] && GRUPOS[e.familia], e.id);
+  }
+  const usados = new Set(ESPECIES.flatMap((e) => [e.ordem, e.familia]));
+  assert.deepEqual(Object.keys(GRUPOS).filter((g) => !usados.has(g)), []);
+  for (const n of [6, 7, 8, 9, 10]) {
+    const vistas = new Set<string>();
+    for (let i = 0; i < 24; i++) todas(presentes(areaDe(n, i), 10, 10, 10)).forEach((e) => vistas.add(e.id));
+    assert.equal(vistas.size, ESPECIES.length, `nível ${n}`);
+  }
+});
+
+test('a área se recupera aos poucos', () => {
+  const a = areaDe(7, 0);
+  assert.equal(todas(presentes(a, 0, 20, 0)).length, 0);
+  assert.equal(presentes(a, 2, 20, 1).plantas.length, 1);
+  assert.equal(presentes(a, 2, 20, 1).insetos.length, 1);
+  assert.equal(presentes(a, 19, 20, 0).bichos.length, 0);
+  assert.equal(presentes(a, 20, 20, 0).bichos.length, 1);
 });

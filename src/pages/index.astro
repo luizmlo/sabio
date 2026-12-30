@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/gabarito';
+import '@fontsource/jersey-15';
+import '@fontsource-variable/nunito';
 import '../jogo/anagramas.css';
 import indice from '../dados/anagramas.json';
 const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
@@ -11,19 +12,26 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Anagramas | Sabetudo</title>
     <meta name="description" content="Forme todas as palavras possíveis com as letras do desafio." />
-    <meta name="theme-color" content="#2340a0" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%232340a0'/><text x='16' y='24' font-size='23' font-weight='700' text-anchor='middle' fill='%23ffc83d' font-family='sans-serif'>S</text></svg>" />
+    <meta name="theme-color" content="#8fd3ec" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} type="image/svg+xml" />
   </head>
   <body data-base={import.meta.env.BASE_URL}>
     <main>
       <section class="mesa" aria-label="Mesa de jogo">
+        <div class="palco">
+        <canvas id="cena" role="img" aria-label="Área em regeneração"></canvas>
         <header>
-          <h1>Sabetudo</h1>
+          <h1>
+            <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}especies/muda.png`} alt="" width="28" height="24" />
+            Sabetudo
+          </h1>
           <nav aria-label="Quantidade de letras">
             {niveis.map((n) => <button type="button" data-nivel={n} aria-label={`${n} letras`}>{n}</button>)}
             <span aria-hidden="true">letras</span>
           </nav>
         </header>
+        <button type="button" id="descoberta" hidden></button>
+        </div>
 
         <div class="centro">
           <p id="titulo"></p>
@@ -41,6 +49,7 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
           <button type="button" id="hoje">Desafio do dia</button>
           <button type="button" id="outro">Outro desafio</button>
           <button type="button" id="relogio">Jogar em 5 minutos</button>
+          <button type="button" id="abrir-caderno">Caderno</button>
           <button type="button" id="abrir-progresso">Progresso</button>
         </footer>
       </section>
@@ -83,13 +92,18 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
       </form>
     </dialog>
 
+    <dialog id="dlg-caderno" aria-label="Caderno de campo">
+      <div id="caderno"></div>
+      <div class="botoes"><button type="button" id="fechar-caderno" class="forte">Fechar</button></div>
+    </dialog>
+
     <dialog id="dlg-progresso" aria-labelledby="t-progresso">
       <h2 id="t-progresso">Progresso</h2>
       <table>
-        <thead><tr><th>Letras</th><th>Completos</th><th>Palavras</th><th>Raras</th></tr></thead>
+        <thead><tr><th>Letras</th><th>Áreas restauradas</th><th>Palavras</th><th>Raras</th></tr></thead>
         <tbody id="tabela"></tbody>
       </table>
-      <p>O progresso fica salvo só neste navegador. Para levar a outro computador, exporte aqui e importe lá.</p>
+      <p>O progresso fica salvo só neste navegador. Para levar sua floresta a outro computador, exporte aqui e importe lá.</p>
       <p id="aviso-progresso" role="status"></p>
       <div class="botoes">
         <button type="button" id="exportar">Exportar</button>

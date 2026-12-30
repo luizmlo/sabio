@@ -3,6 +3,9 @@ import {
   avaliar, chave, completo, desafioDoDia, embaralhar, juntar, lerProgresso, novoEstado, semAcento,
   type Desafio, type Estado,
 } from './regras';
+import { areaDe, presentes, todas, type Especie } from './especies';
+import { criarCena } from './cena';
+import { criarCaderno } from './caderno';
 
 const CHAVE = 'sabetudo:anagramas';
 /** Só um freio contra a tentação: qualquer pessoa pode ler isto no código do site. */
@@ -59,6 +62,7 @@ async function abrir(n: number, num: number) {
   const meu = ++pedido;
   cancelarEspera();
   nivel = n; numero = num; desafio = null; escrita = []; fichas = []; recente = '';
+  mostrarDescoberta(null);
   avisar('');
   history.replaceState(null, '', `#${n}-${num + 1}`);
   desenhar();
@@ -159,7 +163,9 @@ function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
   recente = palavra;
   salvar(r === 'comum' ? { ...e, a: [...e.a, palavra] } : { ...e, x: [...e.x, palavra] });
   desenhar();
-  if (r === 'comum' && tudoAchado()) avisar('Você achou todas! Se quiser, continue atrás das raras.', 'total');
+  const ineditas = anotar(id(), todas(vivosEm(desafio, estado(), nivel, numero)));
+  if (ineditas.length) mostrarDescoberta(ineditas[ineditas.length - 1]);
+  if (r === 'comum' && tudoAchado()) avisar(`Área restaurada! Voltou para a mata: ${areaDe(nivel, numero).bicho.nome.toLowerCase()}.`, 'total');
   else if (palavra.length === nivel) avisar(`${bonita}: você usou todas as letras!`, 'total');
   else avisar(r === 'rara' ? `${bonita}: palavra rara` : bonita, r);
   document.querySelector('.nova')?.scrollIntoView({ block: 'nearest' });
@@ -244,7 +250,7 @@ function desenharMesa() {
 function desenharTitulo() {
   const { t } = estado();
   const hoje = numero === desafioDoDia(new Date(), niveis[nivel].total);
-  let texto = hoje ? 'Desafio do dia' : `Desafio ${numero + 1}`;
+  let texto = `${hoje ? 'Desafio do dia' : `Desafio ${numero + 1}`}, ${LOCAL[areaDe(nivel, numero).regiao]}`;
   if (t && !encerrado() && !tudoAchado()) {
     const s = Math.max(0, Math.ceil((t - Date.now()) / 1000));
     texto += `, ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -264,6 +270,44 @@ function significado(entrada: string, classe: string) {
     span.append(a);
   });
   return span;
+}
+// ---------- floresta ----------
+const pintarCena = criarCena(el<HTMLCanvasElement>('cena'), base);
+const LOCAL = { serra: 'na serra', litoral: 'no litoral' };
+/** espécie -> áreas (desafios) em que ela já apareceu */
+const encontros = new Map<string, Set<string>>();
+const abrirCaderno = criarCaderno(el<HTMLDialogElement>('dlg-caderno'), el('caderno'), base, () => encontros);
+
+const vivosEm = (d: Desafio, e: Estado, n: number, num: number) =>
+  presentes(areaDe(n, num), e.a.length, d.c.length, e.x.length);
+/** Anota no caderno as espécies de uma área e devolve as inéditas. */
+function anotar(k: string, especies: Especie[]): Especie[] {
+  return especies.filter((s) => {
+    const inedita = !encontros.has(s.id);
+    encontros.set(s.id, (encontros.get(s.id) ?? new Set()).add(k));
+    return inedita;
+  });
+}
+function mostrarDescoberta(s: Especie | null) {
+  const b = el('descoberta');
+  b.hidden = !s;
+  if (!s) return;
+  const im = document.createElement('img');
+  im.src = `${base}especies/${s.id}.png`;
+  im.alt = '';
+  const texto = document.createElement('span');
+  texto.textContent = `Espécie nova: ${s.nome}`;
+  b.replaceChildren(im, texto);
+  b.dataset.especie = s.id;
+}
+function desenharCena() {
+  if (!desafio) return pintarCena(null);
+  const area = areaDe(nivel, numero);
+  const vivos = vivosEm(desafio, estado(), nivel, numero);
+  pintarCena(area, vivos, nivel * 7 + numero);
+  const nomes = todas(vivos).map((s) => s.nome.toLowerCase());
+  el('cena').setAttribute('aria-label', `Área ${LOCAL[area.regiao]}, ${Math.round(vivos.parte * 100)}% restaurada. ` +
+    (nomes.length ? `Já voltaram: ${nomes.join(', ')}.` : 'Ainda não há espécies aqui.'));
 }
 function desenharLista() {
   const e = estado();
@@ -319,7 +363,7 @@ function desenharLista() {
   const corpo = document.createElement('p');
   const mostrar = desafio.r.filter((w) => fim || e.x.includes(chave(w)));
   if (mostrar.length) for (const w of mostrar) corpo.append(significado(w, e.x.includes(chave(w)) ? 'achada' : 'perdida'), ' ');
-  else corpo.textContent = 'Palavras pouco usadas valem como extra e não são necessárias para completar.';
+  else corpo.textContent = 'São palavras pouco usadas, que não precisa achar para completar. Elas trazem os insetos de volta: o primeiro vem com 1 palavra, o segundo com 4 e o terceiro com 10.';
   el('raras').replaceChildren(h, corpo);
 }
 function desenhar() {
@@ -333,6 +377,7 @@ function desenhar() {
   el('desistir').hidden = fim;
   el('copiar').hidden = !desafio;
   desenharTitulo();
+  desenharCena();
   desenharMesa();
   desenharLista();
 }
@@ -345,11 +390,11 @@ async function copiar() {
   const inteiras = desafio.c.filter((w) => chave(w).length === nivel);
   const achou = inteiras.filter((w) => e.a.includes(chave(w))).length;
   const texto = [
-    `Sabetudo, ${nivel} letras, desafio ${numero + 1}${e.t ? ' (5 minutos)' : ''}`,
-    `Palavras: ${e.a.length} de ${desafio.c.length}`,
-    `Com todas as letras: ${achou} de ${inteiras.length}`,
-    `Raras: ${e.x.length}`,
-    `Dicas: ${dicas}`,
+    `🌱 Sabetudo, ${nivel} letras, desafio ${numero + 1}${e.t ? ' (5 minutos)' : ''}`,
+    `🌿 Palavras: ${e.a.length} de ${desafio.c.length}`,
+    `🌳 Com todas as letras: ${achou} de ${inteiras.length}`,
+    `🦋 Raras: ${e.x.length}`,
+    `💧 Dicas: ${dicas}`,
     location.href,
   ].join('\n');
   try { await navigator.clipboard.writeText(texto); avisar('Resultado copiado.'); }
@@ -370,11 +415,12 @@ function desenharProgresso() {
   }));
 }
 const completos = new Set<string>();
-async function contarCompletos() {
+/** Refaz o caderno e a conta de áreas a partir do progresso salvo. */
+async function recontar() {
   completos.clear();
   const blocos = new Map<string, string[]>();
   for (const [k, e] of Object.entries(salvos)) {
-    if (e.a.length < 5) continue;
+    if (!e.a.length && !e.x.length) continue;
     const [n, num] = k.split('-').map(Number);
     const b = `${n}-${Math.floor(num / indice.bloco)}`;
     blocos.set(b, [...(blocos.get(b) ?? []), k]);
@@ -382,13 +428,18 @@ async function contarCompletos() {
   await Promise.all([...blocos].map(async ([b, ks]) => {
     try {
       const lista: Desafio[] = await (await fetch(`${base}dados/anagramas/${b}.json`)).json();
-      for (const k of ks) if (completo(lista[Number(k.split('-')[1]) % indice.bloco], salvos[k])) completos.add(k);
+      for (const k of ks) {
+        const [n, num] = k.split('-').map(Number);
+        const d = lista[num % indice.bloco];
+        if (completo(d, salvos[k])) completos.add(k);
+        anotar(k, todas(vivosEm(d, salvos[k], n, num)));
+      }
     } catch { /* sem conexão: o desafio só não entra na conta */ }
   }));
 }
 async function abrirProgresso() {
   el('aviso-progresso').textContent = '';
-  await contarCompletos();
+  await recontar();
   desenharProgresso();
   const d = el<HTMLDialogElement>('dlg-progresso');
   if (!d.open) d.showModal();
@@ -427,6 +478,9 @@ el('dica').addEventListener('click', dica);
 el('copiar').addEventListener('click', copiar);
 el('relogio').addEventListener('click', () => { salvar({ ...estado(), t: Date.now() + DURACAO }); desenhar(); });
 el('abrir-progresso').addEventListener('click', abrirProgresso);
+el('abrir-caderno').addEventListener('click', async () => { await recontar(); abrirCaderno(); });
+el('descoberta').addEventListener('click', () => abrirCaderno(el('descoberta').dataset.especie));
+el('fechar-caderno').addEventListener('click', () => el<HTMLDialogElement>('dlg-caderno').close());
 el('exportar').addEventListener('click', exportar);
 el('fechar').addEventListener('click', () => el<HTMLDialogElement>('dlg-progresso').close());
 el<HTMLInputElement>('importar').addEventListener('change', (ev) => importar(ev.target as HTMLInputElement));
@@ -472,5 +526,6 @@ document.addEventListener('keydown', (ev) => {
 window.addEventListener('hashchange', () => { const p = lerEndereco(); if (p) abrir(...p); });
 window.addEventListener('storage', (ev) => { if (ev.key === CHAVE) { salvos = carregar(); desenhar(); } });
 
+recontar();
 const inicio = lerEndereco();
 abrir(...(inicio ?? [nivel, desafioDoDia(new Date(), niveis[nivel].total)] as [number, number]));

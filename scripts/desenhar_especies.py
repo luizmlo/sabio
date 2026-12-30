@@ -1,0 +1,666 @@
+"""Desenha as pixel arts das espécies em public/especies/ (requer Pillow).
+
+Uso: python3 scripts/desenhar_especies.py [arquivo.png para uma folha de conferência]
+"""
+import math, random, sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+SAIDA = Path(__file__).resolve().parent.parent / "public/especies"
+CONTORNO = (38, 46, 44, 255)
+OLHO, BOCHECHA = "#262e2c", "#f58fa0"
+MATA = ("#235c3c", "#36844c", "#62b058")
+CLARO = ("#3d7f3a", "#62a942", "#9bd05a")
+AZULADO = ("#20594f", "#2f7d68", "#59aa84")
+TRONCO = ("#5d3d30", "#85593f", "#a97a55")
+
+
+class Tela:
+    def __init__(self, w, h, semente=1):
+        self.im = Image.new("RGBA", (w, h))
+        self.d = ImageDraw.Draw(self.im)
+        self.d.fontmode = "1"
+        self.r = random.Random(semente)
+        self.w, self.h = w, h
+
+    def px(self, x, y, c):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.im.putpixel((int(x), int(y)), tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
+
+    def elipse(self, cx, cy, rx, ry, c):
+        self.d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=c)
+
+    def linha(self, pts, c, w=1):
+        self.d.line(pts, fill=c, width=w)
+
+    def poli(self, pts, c):
+        self.d.polygon(pts, fill=c)
+
+    def copa(self, cx, cy, rx, ry, tons=MATA, pontos=None):
+        """Tufo de folhas com sombra embaixo e luz em cima à esquerda."""
+        self.elipse(cx, cy, rx, ry, tons[0])
+        self.elipse(cx - 1, cy - 1, rx - 1, max(1, ry - 2), tons[1])
+        self.elipse(cx - rx * .3, cy - ry * .45, rx * .45, ry * .3, tons[2])
+        for _ in range(pontos if pontos is not None else int(rx * ry / 6)):
+            a, q = self.r.random() * math.tau, math.sqrt(self.r.random()) * .85
+            self.px(cx + math.cos(a) * rx * q, cy + math.sin(a) * ry * q, tons[self.r.choice((0, 2, 2))])
+
+    def tronco(self, x, y0, y1, w, tons=TRONCO):
+        self.d.rectangle((x, y0, x + w - 1, y1), fill=tons[1])
+        self.linha((x + w - 1, y0, x + w - 1, y1), tons[0])
+        if w > 2:
+            self.linha((x, y0, x, y1), tons[2])
+
+    def rosto(self, x, y, vao=5):
+        """Olhinhos e bochechas; x é o olho esquerdo."""
+        for ox in (x, x + vao):
+            self.d.rectangle((ox, y, ox + 1, y + 1), fill=OLHO)
+            self.px(ox, y, "#ffffff")
+        self.px(x + vao // 2 + 1, y + 2, OLHO)
+        self.px(x - 1, y + 2, BOCHECHA)
+        self.px(x + vao + 2, y + 2, BOCHECHA)
+
+    def fim(self):
+        """Contorno escuro de um pixel, para ler bem sobre qualquer fundo."""
+        g = Image.new("RGBA", (self.w + 2, self.h + 2))
+        g.paste(self.im, (1, 1))
+        fora = g.copy()
+        for y in range(g.height):
+            for x in range(g.width):
+                if g.getpixel((x, y))[3]:
+                    continue
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    a, b = x + dx, y + dy
+                    if 0 <= a < g.width and 0 <= b < g.height and g.getpixel((a, b))[3]:
+                        fora.putpixel((x, y), CONTORNO)
+                        break
+        return fora.crop(fora.getbbox())
+
+
+def mapa(texto, cores):
+    ls = [l for l in texto.strip("\n").split("\n")]
+    t = Tela(max(map(len, ls)), len(ls))
+    for y, l in enumerate(ls):
+        for x, c in enumerate(l):
+            if c not in " .":
+                t.px(x, y, cores[c])
+    return t.fim()
+
+
+# ---------- flora da serra ----------
+def araucaria():
+    t = Tela(56, 76, 3)
+    t.tronco(26, 18, 75, 4)
+    for y in range(24, 74, 5):
+        t.px(27, y, TRONCO[0]); t.px(28, y + 2, TRONCO[2])
+    # galhos em candelabro, com tufos nas pontas viradas para cima
+    for y, alcance in ((36, 15), (28, 21), (20, 24)):
+        for s in (-1, 1):
+            x = 27 + s * alcance
+            t.linha((27, y + 4, 27 + s * alcance * .6, y + 3, x, y - 2), TRONCO[1], 2)
+            t.copa(x, y - 4, 5, 4, AZULADO, 4)
+            t.copa(27 + s * alcance * .55, y - 2, 5, 4, AZULADO, 4)
+    t.copa(27, 9, 11, 5, AZULADO)
+    t.copa(16, 13, 6, 4, AZULADO, 4); t.copa(39, 13, 6, 4, AZULADO, 4)
+    for x, y in ((13, 17), (41, 17), (27, 15)):   # pinhas
+        t.elipse(x, y, 2, 2, "#a8622f"); t.px(x - 1, y - 1, "#d9934e")
+    t.rosto(25, 8)
+    return t.fim()
+
+
+def imbuia():
+    t = Tela(56, 52, 5)
+    t.tronco(24, 28, 51, 8)
+    t.poli([(20, 51), (24, 44), (24, 51)], TRONCO[1]); t.poli([(35, 51), (31, 44), (31, 51)], TRONCO[0])
+    t.linha((27, 32, 14, 24), TRONCO[1], 3); t.linha((28, 32, 42, 23), TRONCO[0], 3)
+    for x, y, a, b in ((12, 22, 11, 8), (43, 22, 11, 8), (20, 12, 12, 9), (36, 11, 13, 9), (28, 20, 14, 9)):
+        t.copa(x, y, a, b)
+    t.rosto(26, 36)
+    return t.fim()
+
+
+def bracatinga():
+    t = Tela(34, 50, 7)
+    cinza = ("#6d625a", "#978a7d", "#beb2a2")
+    t.linha((17, 49, 16, 30, 17, 14), cinza[1], 3); t.linha((18, 49, 18, 14), cinza[0])
+    t.linha((17, 32, 8, 20), cinza[1], 2); t.linha((17, 28, 26, 18), cinza[0], 2)
+    prata = ("#517a58", "#7da373", "#abc795")
+    for x, y, a, b in ((8, 17, 7, 5), (26, 16, 7, 5), (17, 9, 10, 7)):
+        t.copa(x, y, a, b, prata)
+    for x, y in ((5, 15), (10, 19), (13, 5), (21, 7), (16, 12), (25, 13), (29, 17), (23, 18), (9, 12)):
+        t.d.rectangle((x, y, x + 1, y + 1), fill="#ffd94f")
+    t.rosto(14, 7, 5)
+    return t.fim()
+
+
+def fronde(t, x, y, dx, dy, tons, n=9, folha=3):
+    """Folha arqueada de samambaia ou palmeira, com folíolos pendentes."""
+    for i in range(n + 1):
+        q = i / n
+        a, b = x + dx * q, y + dy * math.sin(q * math.pi * .62) + abs(dx) * .55 * q * q
+        tam = round(folha * math.sin((q * .85 + .12) * math.pi))
+        t.linha((a, b, a - (1 if dx > 0 else -1), b + tam), tons[0])
+        t.linha((a + (1 if dx > 0 else -1), b, a, b + tam - 1), tons[1])
+        t.px(a, b, tons[2]); t.px(a + (1 if dx > 0 else -1), b, tons[2])
+
+
+def xaxim():
+    t = Tela(46, 44, 2)
+    marrom = ("#3f2a24", "#5e4034", "#7f5a45")
+    for y in range(18, 44):
+        w = 3 + (y - 18) // 9
+        t.linha((23 - w, y, 22 + w, y), marrom[1])
+        for x in range(23 - w, 23 + w):
+            if t.r.random() < .3:
+                t.px(x, y, marrom[t.r.choice((0, 2))])
+    for dx, dy in ((-20, -8), (20, -8), (-15, -13), (15, -13), (-9, -16), (9, -16)):
+        fronde(t, 23, 18, dx, dy, CLARO, 12, 4)
+    t.linha((23, 17, 23, 10, 25, 9, 25, 11), CLARO[2])  # broto enrolado
+    t.rosto(20, 29)
+    return t.fim()
+
+
+def erva_mate():
+    t = Tela(34, 38, 4)
+    t.tronco(15, 26, 37, 4, ("#7b756b", "#a59f92", "#c9c4b4"))
+    for x, y, a, b in ((10, 21, 9, 7), (24, 21, 9, 7), (17, 11, 11, 10), (17, 20, 12, 8)):
+        t.copa(x, y, a, b)
+    for x, y in ((8, 23), (9, 16), (22, 9), (27, 21), (14, 6), (20, 25), (25, 16)):
+        t.px(x, y, "#d8344e"); t.px(x + 1, y, "#8f1f3b")
+    t.rosto(15, 15)
+    return t.fim()
+
+
+def flor_px(t, x, y, petala, miolo):
+    for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        t.d.rectangle((x + dx * 2 - (dy != 0), y + dy * 2 - (dx != 0), x + dx * 2 + (dy != 0), y + dy * 2 + (dx != 0)), fill=petala)
+    t.d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=petala)
+    t.px(x, y, miolo)
+
+
+def goiabeira():
+    t = Tela(38, 36, 9)
+    t.linha((18, 35, 18, 24, 11, 18), TRONCO[1], 3); t.linha((19, 28, 26, 19), TRONCO[0], 2)
+    cinza = ("#4b7a63", "#75a383", "#a8c9a5")
+    for x, y, a, b in ((10, 17, 9, 7), (27, 17, 9, 7), (18, 10, 12, 9), (18, 18, 10, 7)):
+        t.copa(x, y, a, b, cinza)
+    for x, y in ((8, 15), (28, 11), (17, 4), (30, 20)):
+        flor_px(t, x, y, "#ffd9e4", "#c61f42")
+        t.px(x - 1, y - 1, "#c61f42"); t.px(x + 1, y - 1, "#c61f42")
+    for x, y in ((12, 22), (23, 21)):
+        t.elipse(x, y, 1.5, 2, "#9bcf4f")
+    t.rosto(16, 13)
+    return t.fim()
+
+
+# ---------- flora do litoral ----------
+def embauba():
+    t = Tela(50, 66, 6)
+    casca = ("#8f8b82", "#bdb9ad", "#e0dccd")
+    t.tronco(23, 11, 65, 4, casca)
+    for y in range(26, 64, 5):
+        t.linha((23, y, 26, y), casca[0])
+    t.linha((25, 32, 12, 21), casca[1], 2); t.linha((25, 28, 38, 18), casca[0], 2)
+    folha = ("#3f7d52", "#69ab6b", "#b5dcae")
+    for cx, cy, r in ((11, 18, 10), (39, 16, 10), (25, 9, 12)):
+        for g in range(-200, 21, 27):   # folhas em forma de mão aberta
+            a = math.radians(g)
+            fx, fy = cx + math.cos(a) * r, cy + math.sin(a) * r * .72 + 1
+            t.linha((cx, cy, fx, fy), folha[0], 4); t.linha((cx, cy - 1, fx, fy - 1), folha[1], 3)
+        for g in range(-186, 7, 54):
+            a = math.radians(g)
+            t.linha((cx, cy - 1, cx + math.cos(a) * r * .8, cy + math.sin(a) * r * .55), folha[2])
+    t.rosto(23, 9)
+    return t.fim()
+
+
+def guaimbe():
+    t = Tela(50, 38, 8)
+    t.tronco(22, 26, 37, 5)
+    for x in (18, 30):
+        t.linha((24, 28, x, 33, x, 37), TRONCO[2])
+    folha = ("#1f6a40", "#36944f", "#76c662")
+    for g, r in ((178, 19), (2, 19), (212, 21), (-32, 21), (244, 20), (-64, 20), (270, 16)):
+        a = math.radians(g)
+        cx, cy = 24, 24
+        fx, fy = cx + math.cos(a) * r, cy + math.sin(a) * r
+        t.linha((cx, cy, fx, fy), folha[2])
+        nx, ny = -math.sin(a), math.cos(a)
+        for i in range(7):            # lobos recortados dos dois lados da nervura
+            q = .38 + i * .105
+            bx, by = cx + math.cos(a) * r * q, cy + math.sin(a) * r * q
+            tam = (6.5, 7, 6.5, 5.5, 4.5, 3, 1.5)[i]
+            for s in (-1, 1):
+                ex, ey = bx + nx * s * tam + math.cos(a) * 2.4, by + ny * s * tam + math.sin(a) * 2.4
+                t.linha((bx, by, ex, ey), folha[1 if (s < 0) == (math.cos(a) >= 0) else 0], 2)
+        t.linha((cx + math.cos(a) * r * .3, cy + math.sin(a) * r * .3, fx, fy), folha[2])
+    t.elipse(24, 26, 5, 4, folha[1])
+    t.rosto(22, 25)
+    return t.fim()
+
+
+def manaca():
+    t = Tela(42, 48, 12)
+    t.tronco(19, 28, 47, 4)
+    t.linha((20, 32, 10, 24), TRONCO[1], 2); t.linha((21, 32, 31, 23), TRONCO[0], 2)
+    for x, y, a, b in ((10, 21, 9, 8), (31, 21, 9, 8), (20, 12, 14, 11), (20, 22, 12, 8)):
+        t.copa(x, y, a, b)
+    # a mesma árvore com flores brancas, rosa e roxas
+    cores = (("#ffffff", "#f1b9d5"), ("#f58bc0", "#fff0a8"), ("#a24fc0", "#ffe27a"))
+    for i, (x, y) in enumerate(((7, 18), (13, 8), (24, 4), (31, 11), (35, 20), (27, 25), (12, 26), (4, 24), (20, 27), (10, 13), (34, 27))):
+        flor_px(t, x, y, *cores[i % 3])
+    t.rosto(19, 15)
+    return t.fim()
+
+
+def bromelia():
+    t = Tela(34, 34, 1)
+    f = ("#2f7d46", "#4da656", "#93d169")
+    for s in (-1, 1):
+        for ex, ey in ((16, 21), (15, 14), (11, 9)):
+            t.poli([(16 - s * 2, 32), (16 + s * 4, 29), (16 + s * ex, ey), (16 + s * ex * .55, (ey + 24) / 2 - 2)], f[1 if s < 0 else 0])
+            t.linha((16, 30, 16 + s * ex * .55, (ey + 24) / 2 - 1, 16 + s * ex, ey), f[2])
+    for i, y in enumerate(range(24, 2, -3)):    # espiga de brácteas vermelhas
+        w = 4 - i // 3
+        t.poli([(16, y + 3), (16 - w - 1, y), (16, y + 1), (16 + w + 1, y)], "#e23a3f" if i % 2 else "#f4603f")
+        t.px(16 - w - 1, y - 1, "#ffd64f"); t.px(16 + w + 1, y - 1, "#ffd64f")
+    t.linha((16, 2, 16, 24), "#c02a3c")
+    t.elipse(16, 28, 5, 4, f[1])
+    t.rosto(14, 27)
+    return t.fim()
+
+
+def laelia():
+    return mapa("""
+.......PP..............
+......PppP.............
+..PP..PppP..PP.........
+.PpppPPppPPpppP........
+.PppppPppPppppP........
+..PpppppppppPP.........
+...PPpprrppPP..........
+..PpppRrrRpppP.........
+.PpppRRyyRRpppP........
+.PppPRRRRRRPppP........
+..PP.RVRRVR.PP.........
+.....RRVVRR............
+......RRRR....G........
+.......RR....Gg........
+.......g....Ggg........
+.......g...Gggd........
+.......gg..Gggd........
+........g.Ggggd........
+........ggGggd.........
+...G.....gGggd.........
+...Gg...GggGgd.........
+...Ggg..GeggegG........
+....Ggd.GggeggdGb......
+....Gggdbggggdbbb......
+.....bbbbbbbbbbb.......
+.......b..b..b.........
+""", {"P": "#e9a6dc", "p": "#fbdcf4", "R": "#a51d72", "r": "#d14f9f", "V": "#6f1156", "y": "#ffd65c",
+      "G": "#86c65c", "g": "#4f9f4f", "d": "#2f7341", "e": OLHO, "b": "#a97a55"})
+
+
+def jucara():
+    t = Tela(54, 74, 10)
+    t.tronco(25, 24, 73, 3, ("#8d7a68", "#b09c86", "#d3c1a8"))
+    for y in range(30, 72, 6):
+        t.linha((25, y, 27, y), "#8d7a68")
+    t.d.rectangle((25, 15, 27, 25), fill="#5fb04e"); t.linha((27, 15, 27, 25), "#3d7f3a")  # palmito
+    for dx, dy in ((-24, -8), (24, -8), (-20, -15), (20, -15), (-11, -17), (11, -17)):
+        fronde(t, 26, 17, dx, dy, MATA, 15, 6)
+    for x, y in ((22, 27), (21, 29), (23, 30), (22, 32), (30, 27), (31, 29), (29, 30), (30, 32)):
+        t.d.rectangle((x, y, x + 1, y + 1), fill="#43265f")
+    t.copa(26, 14, 6, 5, MATA, 3)
+    t.rosto(24, 13)
+    return t.fim()
+
+
+def muda():
+    t = Tela(12, 11)
+    t.linha((5, 10, 5, 5), "#4da656", 2)
+    t.elipse(2, 4, 2, 2, "#62b058"); t.elipse(9, 3, 2, 2, "#93d169")
+    t.linha((4, 5, 7, 5), "#4da656")
+    return t.fim()
+
+
+# ---------- fauna ----------
+def gralha():
+    return mapa("""
+......kkkk..............
+.....kkkkkk.............
+....kkkkkkkk............
+....kkwekkkk............
+.KKKkkeekkkkb...........
+KKKKkkkkkkkbbb..........
+....ckkkkkbbbbb.........
+.....kkkkbbbbbbbb.......
+.....kkkbbBBBBbbbb......
+.....bbbbBBBBBBbbbb.....
+.....bbbbBBBBBBBBbbb....
+......bbbbBBBBBBBBBbbb..
+.......bbbbbBBBBBBBBbbbb
+........bbbbbbbbb..bbbbb
+.........bbbbbb......bbb
+..........K..K..........
+.........KK.KK..........
+""", {"k": "#23263a", "K": "#3b4058", "w": "#ffffff", "e": "#0d0f18", "b": "#2f7fe0", "B": "#63aef5", "c": BOCHECHA})
+
+
+def cutia():
+    return mapa("""
+...oo...................
+..oooo..................
+.ooooooo................
+oooeooooo..mmmmmm.......
+nooooooooommmmmmmmm.....
+.oocoooooommmmmmmmmmm...
+..ooooooooommmmmmmmmmm..
+....oooooooommmmmmmmmdd.
+.....loooooooommmmmmddd.
+.....lloooooooommmmddd..
+......llllooooooodddd...
+......oo.oo.....oo.dd...
+......oo.oo.....oo.dd...
+.....ooo.ooo...ooo.ddd..
+""", {"o": "#c9823f", "m": "#a9632c", "d": "#7e4522", "l": "#f0c58a", "e": OLHO, "n": "#4a2b22", "c": BOCHECHA})
+
+
+def quati():
+    return mapa("""
+......................mm..
+.....................dddd.
+.....................mmmm.
+....m.m..............dddd.
+...mmmmm.............mmm..
+..mmwmmmm............ddd..
+.mmwemmmmmmmmmmmm...mmm...
+kdddmmmmmmmmmmmmmmmmddd...
+.ddcwmmmmmmmmmmmmmmmmm....
+...wwwmmmmmmmmmmmmmmm.....
+.....llmmmmmmmmmmmmm......
+.....lllllllllllmmmm......
+.....dd.dd.....dd.dd......
+.....dd.dd.....dd.dd......
+.....kk.kk.....kk.kk......
+""", {"m": "#a5653a", "d": "#57352a", "w": "#fff3e0", "l": "#d99a62", "e": OLHO, "k": "#2b1d1a", "c": BOCHECHA})
+
+
+def papagaio():
+    return mapa("""
+.....rrgg.........
+....rrgggg........
+...rrwegggg.......
+..RRggegggg.......
+..RRgcggggg.......
+...R.vvvvggg......
+.....vVvVvggg.....
+....vvVvVvgggg....
+....vVvVvvgGGgg...
+....vvVvvggGGGgg..
+.....vvvggGGGGgg..
+.....gggggGGGrgg..
+......gggggGGrrg..
+.......gggggGGbb..
+.....kk.kk.ggGbb..
+...........gggg...
+............ggg...
+.............gg...
+""", {"g": "#3f9f4c", "G": "#6cc760", "r": "#e0393f", "R": "#d9564e", "w": "#ffffff", "e": OLHO, "v": "#a56bc4",
+      "V": "#7a429e", "b": "#3a6fd0", "k": "#6b5a55", "c": BOCHECHA})
+
+
+def saira():
+    return mapa("""
+....tttt...........
+...tttttt..........
+..kttettyy.........
+kkktteetyyy........
+..kkttctyyyk.......
+...kkkkkyykkk......
+...bbbbbkkkkkkk....
+..bbbbbbbkkgggkk...
+..btttttbkgggggkk..
+..ttttttttkggggkkk.
+...gggggggokkkkkkkk
+....gggggoooo..kkkk
+.....ggggg.......kk
+......n.n..........
+.....nn.nn.........
+""", {"t": "#3fd0c4", "k": "#23263a", "e": "#0d0f18", "y": "#c9e34a", "b": "#2b62d9", "g": "#69c84f",
+      "o": "#ff9a35", "n": "#5b4a48", "c": BOCHECHA})
+
+
+def tucano():
+    return mapa("""
+..........kkkkk........
+.........kkkkkkk.......
+.........krrrkkkk......
+..GGGGGGkrrerkkkk......
+.GGGLLLGkrrrrkkkkk.....
+GGLLLGGGkyyykkkkkk.....
+GG.GGGG.yyycykkkkkk....
+G.......yyyyykkkkkkk...
+........oyyyyKkkkkkkk..
+.........ooookKKkkkkk..
+.........rrrrkkKKkkkkk.
+..........rrrrkkkkkkkkk
+...........rrrkkkkkkkkk
+............rrkk..kkkkk
+...........n.n......kkk
+..........nn.nn......kk
+""", {"k": "#23263a", "K": "#454b69", "G": "#5fa53c", "L": "#b0dc62", "r": "#e2403c", "e": "#0d0f18",
+      "y": "#ffd84f", "o": "#ff9a35", "n": "#5d7a9a", "c": "#f58fa0"})
+
+
+def tamandua():
+    return mapa("""
+......y.y.................
+....yyyyyy................
+..yyyeyyyyy...............
+yyyyycyyyyykkkk...........
+nyyy.yyyyyykkkkkkkk.......
+......yyyyyykkkkkkkkk.....
+.......yyyyyykkkkkkkkyy...
+.......yyyyyyykkkkkkyyyyy.
+.......yyyyyyyykkkkyyy.yyy
+.......yyyyyyyyyyyyyyy..yy
+.......yyy.yyy..yyyyyy..yy
+.......yy...yy..yy..yy.yy.
+.......yy...yy..yy..yy.y..
+......dyy..dyy.dyy.dyy....
+""", {"y": "#f0cf8a", "k": "#4a3530", "e": OLHO, "n": "#4a3530", "d": "#8a6a4c", "c": BOCHECHA})
+
+
+def bugio():
+    return mapa("""
+.....rrrrr..............
+...rrrrrrrrr............
+..rrrrrrrrrrr......ooo..
+..rrffffffrrr.....oo.oo.
+.rrfwffffwffrr....o...o.
+.rrfeffffeffrr........o.
+.rrcffnnffcrrr.......oo.
+..rrffnnffrrr........o..
+..drrrrrrrrrdd......oo..
+...ddrrrrrddoooo....o...
+....ddrrrddooooooo.oo...
+.....ddrddooooooooooo...
+.....oodddoooooooooo....
+.....ooooooooooooooo....
+....oooroooorooooooo....
+....oororooorrrrrooo....
+....rr.rr...rr...rrr....
+....nn.nn...nnn..nnn....
+""", {"o": "#d9803a", "r": "#ad4f29", "d": "#7d3520", "f": "#5b4340", "w": "#ffffff", "e": "#16100f", "n": "#2b1d1a", "c": BOCHECHA})
+
+
+# ---------- insetos ----------
+def espelho(texto, cores):
+    """Desenha só a metade esquerda e espelha."""
+    ls = texto.strip("\n").split("\n")
+    w = max(map(len, ls))
+    return mapa("\n".join(l.ljust(w, ".") + l.ljust(w, ".")[::-1] for l in ls), cores)
+
+
+def borboleta():
+    return espelho("""
+.......k..
+kkkkk...k.
+kbbbbkk..d
+kbBBBbbk.e
+.kBBBBBbkd
+.kbBBBBBbd
+..kbBBBBbd
+...kkbbbbd
+..kbbBBbbd
+..kbBBBbkd
+..kwbbbk.d
+...kkkk...
+""", {"k": "#23305c", "b": "#2f8fe8", "B": "#7cd0ff", "d": "#5b4a48", "e": OLHO, "w": "#ffffff"})
+
+
+def jatai():
+    return mapa("""
+.......www..www...
+......wwwwwwwww...
+......wwwwwwww....
+.k.....wwwwww.....
+..k.yyy.wwww......
+...yyyyyyyoooo....
+..yeyyyyyyoyyoyo..
+..yyycyyyyoyyoyyo.
+...yyyyyyyoyyoyo..
+.....y..y..oo.....
+....y..y..y.......
+""", {"w": "#dff3fb", "y": "#ffc93d", "o": "#a8622f", "e": OLHO, "k": "#5b4a48", "c": BOCHECHA})
+
+
+def formiga():
+    return mapa("""
+.k..k.................
+..k..k................
+...rrrr.......rrrrr...
+..rrrrrr.rrr.rrrrrrr..
+..rwerrrrrrrrrrRRrrrr.
+..reerrrrrrrrrrrrrrrr.
+..rrcrrr.rrrr.rrrrrr..
+...rrr..r.r.r..rrrr...
+.......r..r..r........
+......r...r...r.......
+""", {"r": "#8a4030", "R": "#c97a58", "k": "#5b2a22", "e": OLHO, "w": "#ffffff", "c": BOCHECHA})
+
+
+def vagalume():
+    return mapa("""
+.k.....................
+..k....................
+...ooo.kkkkkkkk........
+..oooookkKKKkkkkk...g..
+.oeooookkkkkkkkkkgg....
+.oocoookkkkkkkkkgGGg.g.
+..oooo.mmmmmmmmgGGGg...
+.......m..m..m.ggGgg...
+......m..m..m....g..g..
+""", {"o": "#f08a3e", "k": "#3a3550", "K": "#625c86", "m": "#6b4a43", "g": "#d9f25a", "G": "#fbffd0", "e": OLHO, "c": BOCHECHA})
+
+
+def donzelinha():
+    return mapa("""
+.......ww......ww.......
+......wWWw....wWWw......
+.......wWWw..wWWw.......
+........wWWwwWWw........
+.bb......wWWWWw.........
+bebbbbbbbbwWWw..........
+bbcbbbbbbbbttttttttttrr.
+.bb..n.n.n.TTTTTTTTTTrr.
+.....n.n.n..............
+""", {"b": "#2fa9a0", "t": "#2a7f8c", "T": "#1f5f6e", "w": "#a9dff0", "W": "#e6f8ff", "r": "#f0603f", "n": "#4a5a5e", "e": OLHO, "c": BOCHECHA})
+
+
+def louva():
+    return mapa("""
+..k..k...............
+...kk................
+.ggggg...............
+.egggeg..............
+..gcgg...............
+...gG................
+.gg.gG...............
+g.gggG...............
+g.g.gGG..............
+gg...gGg.............
+......ggGGGGg........
+......ggggggGGGGg....
+.......gdddggggGGGGg.
+......g.g.dddddddgg..
+.....g...g...g.......
+....g....g...g.......
+...gg...gg..gg.......
+""", {"g": "#69b84a", "G": "#a5dd70", "d": "#3f8a3c", "k": "#5b7a3a", "e": OLHO, "c": BOCHECHA})
+
+
+def bicho_pau():
+    return mapa("""
+k.k..........................
+.k.k.........................
+..ppp........................
+.pepPp.......................
+.ppcppp.........p............
+....pPpp.......p.............
+..p..pPppp....p..p...........
+.p....ppPppppp..p............
+p...pp..ppPPpppp.............
+...p......pppPPpppp..........
+..p........p.pppPPppppp......
+...........p...pppppPPpppp...
+..........p......p..pppppppp.
+..........p......p......ppp..
+.........p......p............
+""", {"p": "#96653f", "P": "#c79763", "k": "#6e4830", "e": OLHO, "c": BOCHECHA})
+
+
+def cigarra():
+    return espelho("""
+......kk
+....gggg
+...reggg
+....gggG
+...ggggG
+..wwggGG
+.wwWgkkk
+.wWWwggG
+wwWWwkkk
+wWWWwggG
+wWWWwwkk
+wWWww.gG
+wWWw...k
+.ww.....
+""", {"g": "#5f9a4c", "G": "#a3cf6d", "k": "#3d5a35", "r": "#e2603c", "e": OLHO, "w": "#a9cfd8", "W": "#e3f4f6"})
+
+
+ESPECIES = {
+    "bracatinga": bracatinga, "xaxim": xaxim, "erva-mate": erva_mate, "goiabeira-serrana": goiabeira,
+    "imbuia": imbuia, "araucaria": araucaria,
+    "embauba": embauba, "guaimbe": guaimbe, "manaca-da-serra": manaca, "bromelia": bromelia,
+    "laelia": laelia, "palmito-jucara": jucara,
+    "cutia": cutia, "gralha-azul": gralha, "quati": quati, "papagaio-de-peito-roxo": papagaio,
+    "saira-sete-cores": saira, "tucano-de-bico-verde": tucano, "tamandua-mirim": tamandua, "bugio-ruivo": bugio,
+    "borboleta-morfo": borboleta, "jatai": jatai, "formiga-da-embauba": formiga, "vaga-lume": vagalume,
+    "donzelinha": donzelinha, "louva-a-deus": louva, "bicho-pau": bicho_pau, "cigarra": cigarra,
+    "muda": muda,
+}
+
+if __name__ == "__main__":
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    ims = {n: f() for n, f in ESPECIES.items()}
+    for n, im in ims.items():
+        im.save(SAIDA / f"{n}.png", optimize=True)
+        print(n, im.size)
+    if len(sys.argv) > 1:
+        folha = Image.new("RGBA", (8 * 60, 4 * 80), "#8fc98a")
+        for i, im in enumerate(ims.values()):
+            folha.alpha_composite(im, (i % 8 * 60 + (60 - im.width) // 2, i // 8 * 80 + 78 - im.height))
+        folha.resize((folha.width * 3, folha.height * 3), Image.NEAREST).save(sys.argv[1])
