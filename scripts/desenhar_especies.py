@@ -492,27 +492,35 @@ nyyy.yyyyyykkkkkkkk.......
 """, {"y": "#f0cf8a", "k": "#4a3530", "e": OLHO, "n": "#4a3530", "d": "#8a6a4c", "c": BOCHECHA})
 
 
-def bugio():
+def bugio(cores=("#a8471f", "#cf6a2c", "#e8963f", "#7d3218")):
+    """Sentado de lado no galho, com barba cheia e o rabo pendurado."""
+    r, o, l, d = cores
     return mapa("""
-.....rrrrr..............
-...rrrrrrrrr............
-..rrrrrrrrrrr......ooo..
-..rrffffffrrr.....oo.oo.
-.rrfwffffwffrr....o...o.
-.rrfeffffeffrr........o.
-.rrcffnnffcrrr.......oo.
-..rrffnnffrrr........o..
-..drrrrrrrrrdd......oo..
-...ddrrrrrddoooo....o...
-....ddrrrddooooooo.oo...
-.....ddrddooooooooooo...
-.....oodddoooooooooo....
-.....ooooooooooooooo....
-....oooroooorooooooo....
-....oororooorrrrrooo....
-....rr.rr...rr...rrr....
-....nn.nn...nnn..nnn....
-""", {"o": "#d9803a", "r": "#ad4f29", "d": "#7d3520", "f": "#5b4340", "w": "#ffffff", "e": "#16100f", "n": "#2b1d1a", "c": BOCHECHA})
+.....rrrrrr.............
+....rrooooorr...........
+...rroffffoorr..........
+...rffffffforr..........
+...fwffffwfforr.........
+...fefffeffforrr........
+...cffnnffcfdorrrr......
+....fnnnnffddoorrrrr....
+....dffffdddooorrrrrr...
+....dddddddoolloorrrrr..
+.....dddddoollllorrrrr..
+......dddooolllloorrrr..
+.......oorooolloorrrrr..
+......oorroooooorrrrrr..
+......oor.roooorrrrrrr..
+.....oorr.rroorrrrrrrr..
+.....nnn..nnnnnnnrrrrrr.
+gggggggggggggggggggggrrg
+GGGGGGGGGGGGGGGGGGGGGrrG
+.....................rr.
+.....................rr.
+................rr..rrr.
+................rrrrrr..
+.................rrrr...
+""", {"o": o, "r": r, "l": l, "d": d, "f": "#4a3533", "w": "#ffffff", "e": "#16100f", "n": "#2b1d1a", "c": BOCHECHA, "g": "#a97a55", "G": "#7c5039"})
 
 
 # ---------- insetos ----------
@@ -524,20 +532,23 @@ def espelho(texto, cores):
 
 
 def borboleta():
+    """Morpho helenor: base preta, faixa azul e borda preta larga com pontinhos."""
     return espelho("""
-.......k..
-kkkkk...k.
-kbbbbkk..d
-kbBBBbbk.e
-.kBBBBBbkd
-.kbBBBBBbd
-..kbBBBBbd
-...kkbbbbd
-..kbbBBbbd
-..kbBBBbkd
-..kwbbbk.d
-...kkkk...
-""", {"k": "#23305c", "b": "#2f8fe8", "B": "#7cd0ff", "d": "#5b4a48", "e": OLHO, "w": "#ffffff"})
+........k...
+.kkkkk...k..
+kwkkbbkk..kd
+kkkbBBbkk.kd
+kwkbBBBbkkke
+.kkkBBBbbkkd
+.kwkbBBBbkkd
+..kkkbBBbkkd
+...kkbBBbkkd
+..kkbBBBbkkd
+..kkbBBbbkkd
+..kwkbbbkk.d
+...kkwkkk...
+....kkk.....
+""", {"k": "#262b45", "b": "#2f8fe8", "B": "#7cd0ff", "d": "#5b4a48", "e": "#5b4a48", "w": "#ffffff"})
 
 
 def jatai():

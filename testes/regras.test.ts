@@ -99,3 +99,14 @@ test('quase toda palavra comum tem significado', () => {
   }
   assert.ok(tem / total > 0.95, `${tem}/${total}`);
 });
+
+test('toda espécie tem guia de identificação com desenho de cada parte', () => {
+  const guia = JSON.parse(readFileSync('src/dados/identificacao.json', 'utf8'));
+  assert.deepEqual(Object.keys(guia).sort(), ESPECIES.map((e) => e.id).sort());
+  for (const e of ESPECIES) {
+    const g = guia[e.id];
+    assert.ok(g.chave && g.partes.length >= 3 && g.parecidas.length && g.fontes.length, e.id);
+    g.partes.forEach((_: unknown, i: number) => assert.ok(existsSync(`public/especies/partes/${e.id}-${i + 1}.png`) || (e.id === 'goiabeira-serrana' && i === 3), `${e.id} ${i + 1}`));
+    for (const [, url] of g.fontes) assert.match(url, /^https?:/);
+  }
+});

@@ -11,6 +11,8 @@ restaurar um pedaço da Mata Atlântica catarinense.
 - `src/jogo/`: regras (`regras.ts`), tela (`anagramas.ts`), espécies e progressão
   (`especies.ts`), cena em pixel art (`cena.ts`) e caderno de campo (`caderno.ts`).
 - `public/especies/`: pixel arts originais, geradas por `scripts/desenhar_especies.py`.
+- `src/dados/identificacao.json`: guia de identificação de cada espécie, com as fontes; os
+  desenhos das partes saem de `scripts/desenhar_partes.py`.
 - `public/dados/anagramas/`: desafios prontos, gerados por `scripts/gerar_anagramas.py`.
 - `scripts/bloqueio.txt`: palavras que nunca são exigidas (continuam valendo como raras).
 

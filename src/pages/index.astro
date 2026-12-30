@@ -69,7 +69,7 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
         </section>
         <div id="grupos"></div>
         <div id="raras"></div>
-        <p class="rodape">Passe o mouse em uma palavra para ver o significado. Clique para abrir no Dicio.</p>
+        <p class="rodape"><span class="no-mouse">Passe o mouse em uma palavra para ver o significado. Clique para abrir no Dicio.</span><span class="no-toque">Toque em uma palavra para ver o significado.</span></p>
       </section>
     </main>
 
@@ -108,8 +108,11 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
     </dialog>
 
     <dialog id="dlg-caderno" aria-label="Caderno de campo">
-      <div id="caderno"></div>
-      <div class="botoes"><button type="button" id="fechar-caderno" class="forte">Fechar</button></div>
+      <div class="barra">
+        <div id="barra-caderno"></div>
+        <button type="button" id="fechar-caderno" class="fechar" aria-label="Fechar"></button>
+      </div>
+      <div id="caderno" tabindex="-1"></div>
     </dialog>
 
     <dialog id="dlg-progresso" aria-labelledby="t-progresso">

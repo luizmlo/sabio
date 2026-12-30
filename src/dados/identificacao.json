@@ -1,0 +1,1965 @@
+{
+ "bracatinga": {
+  "chave": "Árvore sem espinhos, de folha miudinha e áspera ao toque, coberta de pompons amarelos no inverno.",
+  "partes": [
+   {
+    "nome": "Folha",
+    "dica": "Parece uma pena dupla: 3 a 9 pares de ramos, cada um cheio de folhinhas de 4 a 7 mm. Passe o dedo: é áspera, por causa de pelos curtos em forma de estrela."
+   },
+   {
+    "nome": "Flor",
+    "dica": "Bolinhas amarelas de 6 a 8 mm, com jeito de pompom. O fofo são os estames, os fios que carregam o pólen. Surgem junto às folhas, de junho a setembro."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "Vagem curta e áspera, de até 5 cm por 9 mm. Madura, ela se parte em 2 ou 3 pedaços, cada um com sua semente escura e brilhante."
+   },
+   {
+    "nome": "Casca",
+    "dica": "Marrom na árvore jovem, castanho-acinzentada na adulta: áspera, com verruguinhas e fendas no sentido do comprimento."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Acácia-negra",
+    "cientifico": "Acacia mearnsii",
+    "diferenca": "Na acácia, o eixo da folha tem glândulas (bolinhas salientes), há 8 a 21 pares de ramos e a vagem é fina, de 5 a 15 cm. Na bracatinga não há glândulas e a vagem tem até 5 cm."
+   },
+   {
+    "nome": "Maricá",
+    "cientifico": "Mimosa bimucronata",
+    "diferenca": "O maricá quase sempre tem espinhos curtos nos ramos e flores brancas a bege em cachos grandes na ponta. A bracatinga não tem espinhos e suas flores são amarelas."
+   },
+   {
+    "nome": "Bracatinga-de-campo-mourão",
+    "cientifico": "Mimosa flocculosa",
+    "diferenca": "Tem flores cor-de-rosa, folhagem verde-prateada e porte de arvoreta, em geral até 5 m. A bracatinga da serra tem flor amarela e passa fácil dessa altura."
+   }
+  ],
+  "epoca": "Flor: junho a setembro. Fruto: dezembro a março.",
+  "cuidado": "",
+  "fontes": [
+   [
+    "Bracatinga, Espécies Arbóreas Brasileiras v. 1 (Carvalho, Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1139712/1/Especies-Arboreas-Brasileiras-vol-1-Bracatinga.pdf"
+   ],
+   [
+    "Flora of Espírito Santo: Mimosa (Rodriguésia, SciELO)",
+    "https://www.scielo.br/j/rod/a/H9NFkrm5Qr7DxLNTC5zzmmg/?lang=en"
+   ],
+   [
+    "Acacia mearnsii (Embrapa Florestas)",
+    "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/290709/1/AcaciaMearnsii0001.pdf"
+   ],
+   [
+    "Acacia mearnsii (VicFlora)",
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/a72a846c-7a92-4a4a-8dca-e2582a0f393e"
+   ],
+   [
+    "Maricá, Espécies Arbóreas Brasileiras v. 1 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140098/1/Especies-Arboreas-Brasileiras-vol-1-Marica.pdf"
+   ],
+   [
+    "Bracatinga de Campo Mourão (Embrapa)",
+    "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/306463/1/CT0061.pdf"
+   ],
+   [
+    "Bracatinga-do-banhado, Espécies Arbóreas Brasileiras v. 5 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140459/1/Especies-Arboreas-Brasileiras-vol-5-Bracatinga-do-Banhado.pdf"
+   ]
+  ]
+ },
+ "erva-mate": {
+  "chave": "Folha firme, mais larga perto da ponta arredondada, com dentinhos rasos de pontinha escura a partir do terço de baixo.",
+  "partes": [
+   {
+    "nome": "Folha",
+    "dica": "Tem 5 a 10 cm, base estreita e ponta arredondada. A borda ondula em dentinhos rasos, cada um com um pontinho escuro, mas é lisa perto do cabinho."
+   },
+   {
+    "nome": "Flor",
+    "dica": "Branca e pequenina, com uns 5 mm e em geral 4 pétalas, em grupinhos colados à base das folhas. Há árvores com flores fêmeas e outras com flores machos."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "Bolinha lustrosa de 5 a 8 mm, que passa a vermelha e depois roxo-escura. Fica agrupada nos ramos, só nas árvores fêmeas."
+   },
+   {
+    "nome": "Casca",
+    "dica": "Cinza-clara a acastanhada, áspera, cheia de lenticelas (pontinhos salientes por onde o tronco respira), às vezes enfileiradas."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Caúna",
+    "cientifico": "Ilex theezans",
+    "diferenca": "Olhe a borda. Na caúna ela é lisa, ou só tem 2 ou 3 dentinhos bem na ponta da folha. Na erva-mate os dentinhos começam já no terço de baixo e seguem até a ponta."
+   },
+   {
+    "nome": "Congonha-miúda",
+    "cientifico": "Ilex dumosa",
+    "diferenca": "A folha da congonha é menor (2 a 8 cm), elíptica, e os dentinhos podem vir desde a base. Na erva-mate, é mais larga perto da ponta e tem a base lisa, de borda virada para baixo."
+   },
+   {
+    "nome": "Caúna-da-serra ou voadeira",
+    "cientifico": "Ilex brevicuspis",
+    "diferenca": "A folha é elíptica, afilada nas duas extremidades, e termina numa pontinha aguda. A da erva-mate é mais larga perto da ponta, que é arredondada."
+   }
+  ],
+  "epoca": "Flor: setembro a dezembro. Fruto: dezembro a março.",
+  "cuidado": "Não faça chá com folha do mato sem identificação segura: caúnas e congonhas parecidas são misturadas à erva-mate e podem deixar o chimarrão mais amargo.",
+  "fontes": [
+   [
+    "Erva-mate, Espécies Arbóreas Brasileiras v. 1 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1139739/1/Especies-Arboreas-Brasileiras-vol-1-Erva-Mate.pdf"
+   ],
+   [
+    "Aquifoliaceae, Flora Fanerogâmica de São Paulo (Groppo e Pirani)",
+    "https://www.infraestruturameioambiente.sp.gov.br/institutodebotanica/wp-content/uploads/sites/235/2016/02/Aquifoliaceae.pdf"
+   ],
+   [
+    "Flórula do Morro dos Perdidos: Aquifoliaceae (Brotto et al. 2007)",
+    "https://periodicos.pucpr.br/estudosdebiologia/article/download/22760/21866/40095"
+   ],
+   [
+    "Caúna, Espécies Arbóreas Brasileiras v. 3 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140520/1/Especies-Arboreas-Brasileiras-vol-3-Cauna.pdf"
+   ],
+   [
+    "Congonha-miúda, Espécies Arbóreas Brasileiras v. 4 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1139865/1/Especies-Arboreas-Brasileiras-vol-4-Congonha-Miuda.pdf"
+   ],
+   [
+    "Voadeira, Espécies Arbóreas Brasileiras v. 5 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140601/1/Especies-Arboreas-Brasileiras-vol-5-Voadeira.pdf"
+   ],
+   [
+    "Hollies of North America north of Mexico (Phytoneuron 2023)",
+    "https://www.phytoneuron.net/wp-content/uploads/2023/02/13PhytoN-AquifoliaceaeNA.pdf"
+   ]
+  ]
+ },
+ "goiabeira-serrana": {
+  "chave": "Folhas aos pares, brilhantes em cima e esbranquiçadas embaixo; flor de pétalas carnudas com um tufo de estames vermelhos.",
+  "partes": [
+   {
+    "nome": "Folha",
+    "dica": "Duas a duas, frente a frente no ramo, com 2 a 6 cm. Em cima é verde-escura e brilhante; embaixo, clara, com pelinhos brancos. A borda é lisa."
+   },
+   {
+    "nome": "Flor",
+    "dica": "Quatro pétalas grossas, curvadas como capuz, brancas por fora e púrpuras por dentro. No meio, uns 60 estames (fios com pólen) vermelho-púrpura."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "Redondo a comprido, verde mesmo maduro, com as 4 sépalas (restos da flor) formando uma coroinha na ponta. A polpa é cor de gelo e perfumada."
+   },
+   {
+    "nome": "Jeito da planta",
+    "dica": "Arbusto ou arvoreta muito ramificada, de 2 a 6 m. A casca vai do cinza ao marrom-avermelhado e solta lasquinhas."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Araçá",
+    "cientifico": "Psidium cattleyanum",
+    "diferenca": "No araçá, a folha não tem pelos embaixo, os estames são brancos e o fruto redondinho fica vermelho-escuro ou amarelo. Na goiabeira-serrana, o verso é claro e os estames são vermelhos."
+   },
+   {
+    "nome": "Goiabeira comum",
+    "cientifico": "Psidium guajava",
+    "diferenca": "A goiabeira tem folha maior (7 a 15 cm), com 10 a 20 pares de nervuras bem marcadas, flor de estames brancos e fruto que amarela. O da serrana segue verde, com polpa cor de gelo."
+   }
+  ],
+  "epoca": "Flor: outubro a dezembro. Fruto: fim de fevereiro a fim de maio.",
+  "cuidado": "",
+  "fontes": [
+   [
+    "Orientações para o cultivo da goiabeira-serrana, Boletim Técnico 153 (Epagri)",
+    "https://publicacoes.epagri.sc.gov.br/BT/article/download/2599/2347/20631"
+   ],
+   [
+    "Acca sellowiana, NZ Myrtaceae Key (Manaaki Whenua)",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Acca_sellowiana.htm"
+   ],
+   [
+    "Psidium cattleyanum, NZ Myrtaceae Key",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Psidium_cattleyanum.htm"
+   ],
+   [
+    "Psidium guajava, NZ Myrtaceae Key",
+    "https://keys.landcareresearch.co.nz/nzmyrtaceae/key/nzmyrtaceae/Media/Html/entities/Psidium_guajava.htm"
+   ]
+  ]
+ },
+ "xaxim": {
+  "chave": "Na base das folhas novas, procure pelos longos e macios, marrom-avermelhados. Se houver escamas ou espinhos, não é xaxim.",
+  "partes": [
+   {
+    "nome": "Tronco",
+    "dica": "Grosso e fibroso, coberto por uma capa de raízes finas e pela base das folhas velhas. As folhas secas ficam penduradas como uma saia."
+   },
+   {
+    "nome": "Folha",
+    "dica": "A folha chega a 2 m ou mais e quase não tem cabo: menos de 20 cm. Por isso os folíolos começam quase junto ao tronco."
+   },
+   {
+    "nome": "Verso da folha",
+    "dica": "No verso, as bolsinhas de esporos (soros) ficam bem na beirada dos folíolos, cada uma fechada por duas abinhas, como uma conchinha de 1 mm."
+   },
+   {
+    "nome": "Broto",
+    "dica": "Teste do broto: a folha nova, enrolada, é coberta de pelos, fios finos de até 2,5 cm. Escama é diferente: chata e larguinha, como lasca de papel."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Samambaiaçu-de-espinho",
+    "cientifico": "Alsophila setosa",
+    "diferenca": "Tem espinhos no cabo da folha, ao menos na base, escamas em vez de pelos e folhinhas recortadas junto ao tronco. O xaxim tem cabo curto, sem espinhos e só com pelos."
+   },
+   {
+    "nome": "Outros samambaiaçus",
+    "cientifico": "Cyathea spp.",
+    "diferenca": "Nos samambaiaçus, a base do cabo tem escamas chatas, como papel, e às vezes espinhos. No xaxim há só pelos finos, e as bolsinhas de esporos têm duas abas na beirada da folha."
+   }
+  ],
+  "epoca": "",
+  "cuidado": "Em perigo de extinção na lista nacional de 2026. É proibido coletar, cortar, transportar ou vender plantas da mata. Prefira vasos de fibra de coco.",
+  "fontes": [
+   [
+    "Noben et al. 2018, revisão de Dicksonia nos Neotrópicos (Plazi)",
+    "https://tb.plazi.org/GgServer/xml/03BC831EBE28FFEAFF5DFD16FB7872E3"
+   ],
+   [
+    "A synopsis of the Cyatheaceae of Brazil (Acta Botanica Brasilica, SciELO)",
+    "https://scielo.br/j/abb/a/DtH9N5y6Kh8rPTG6bVYTTpy/?lang=en"
+   ],
+   [
+    "Crescimento do cáudice e fenologia de Dicksonia sellowiana (SciELO)",
+    "https://www.scielo.br/j/abb/a/KR6GxYkcGLwYs5x9FMhkqbd/"
+   ],
+   [
+    "Dicksoniaceae, guia da UNNE",
+    "https://www.exa.unne.edu.ar/biologia/diversidadv/documentos/Clase%20Filicatae/Dicksoniaceae.pdf"
+   ],
+   [
+    "Xaxim e alternativas (Assembleia Legislativa de SP)",
+    "https://www.al.sp.gov.br/noticia/?id=359335"
+   ],
+   [
+    "Portaria GM/MMA nº 1.783, de 26/10/2026 (cópia do DOU no Atlas Público)",
+    "https://atlaspublico.com.br/regulacao/dou/portaria-gm-mma-n-1-783-de-26-de-outubro-de-2026-881635"
+   ],
+   [
+    "Portaria MMA nº 443/2014, cópia do IDAF-ES",
+    "https://idaf.es.gov.br/Media/idaf/Documentos/Legisla%C3%A7%C3%A3o/GELCOF/PORTARIA%20MMA%20N%C2%BA%20443,%20DE%2017%20DE%20DEZEMBRO%20DE%202014.pdf"
+   ]
+  ]
+ },
+ "imbuia": {
+  "chave": "Vire a folha: na base das nervuras há bolsinhas com pelos cor de ferrugem. Tronco velho tem calombos, os papos-de-imbuia.",
+  "partes": [
+   {
+    "nome": "Folha",
+    "dica": "Estreita, de 3 a 10 cm e borda lisa. No verso, veja perto da base 2 ou 3 bolsinhas (domácias) com pelos ferrugem; em cima viram bolinhas salientes."
+   },
+   {
+    "nome": "Tronco",
+    "dica": "Grosso, torto e irregular, com calombos arredondados chamados papos-de-imbuia. Nas árvores velhas a casca solta placas e deixa marcas côncavas."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "Bolinha de 1,2 cm ou pouco mais, roxo-escura a preta, apoiada num pratinho raso e carnudo. A semente é redonda e castanha."
+   },
+   {
+    "nome": "Flor",
+    "dica": "Miúda, branca a creme, em cachinhos de 2 a 4 cm que nascem junto às folhas. Por fora, tem pelinhos dourados ou ferrugem."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Canela-preta",
+    "cientifico": "Ocotea catharinensis",
+    "diferenca": "Tem as mesmas bolsinhas, mas com pelos brancos, e as folhas ficam quase em pares na ponta do ramo. Na imbuia, os pelos são ferrugem e as folhas se alternam no ramo todo."
+   },
+   {
+    "nome": "Canela-lageana",
+    "cientifico": "Ocotea pulchella",
+    "diferenca": "As bolsinhas têm pelos brancos, e o fruto é menor e oval, com cúpula avermelhada. Na imbuia, os pelos são ferrugem e o fruto é redondo."
+   },
+   {
+    "nome": "Canela-guaicá",
+    "cientifico": "Ocotea puberula",
+    "diferenca": "A folha é maior (7 a 15 cm), com a base bem enrolada para baixo e só às vezes com bolsinhas. Na imbuia, a folha é mais curta e as bolsinhas são comuns."
+   }
+  ],
+  "epoca": "Flor: outubro a dezembro. Fruto: fevereiro a abril (dado do Paraná).",
+  "cuidado": "Nada de cortar ou tirar lascas: é árvore nativa da Mata Atlântica, e sair da lista nacional em 2026 não significa que as populações se recuperaram.",
+  "fontes": [
+   [
+    "Imbuia, Espécies Arbóreas Brasileiras v. 1 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140081/1/Especies-Arboreas-Brasileiras-vol-1-Imbuia.pdf"
+   ],
+   [
+    "O gênero Ocotea no estado do Paraná (Brotto et al., Rodriguésia, SciELO)",
+    "https://www.scielo.br/j/rod/a/9djG845c6RMq8PVXkXbLVSN/"
+   ],
+   [
+    "Domácias em Ocotea do Sul do Brasil (Insula, UFSC)",
+    "https://periodicos.ufsc.br/index.php/insula/article/download/22034/19975/70843"
+   ],
+   [
+    "Lei nº 4.984/1973 (ALESC)",
+    "http://leis.alesc.sc.gov.br/html/1973/4984_1973_Lei.html"
+   ],
+   [
+    "Portaria GM/MMA nº 1.783, de 26/10/2026 (cópia do DOU no Atlas Público)",
+    "https://atlaspublico.com.br/regulacao/dou/portaria-gm-mma-n-1-783-de-26-de-outubro-de-2026-881635"
+   ],
+   [
+    "MMA atualiza lista nacional de plantas ameaçadas (Portal Amazônia)",
+    "https://portalamazonia.com/meio-ambiente/lista-nacional-planta-extincao-26/"
+   ]
+  ]
+ },
+ "araucaria": {
+  "chave": "Adulta, tem tronco reto e copa em taça no alto. As folhas são lanças duras, de ponta que espeta, com 3 a 6 cm.",
+  "partes": [
+   {
+    "nome": "Jeito da planta",
+    "dica": "Jovem, parece um cone. Adulta, tem tronco reto e copa achatada em taça, com galhos em andares e tufos de folhas nas pontas, como um candelabro."
+   },
+   {
+    "nome": "Folha",
+    "dica": "Dura, verde-escura, em forma de lança, com 3 a 6 cm por até 1 cm. A ponta espeta de verdade. As folhas rodeiam o ramo em espiral."
+   },
+   {
+    "nome": "Pinhão",
+    "dica": "O pinhão tem 3 a 8 cm, é marrom, mais largo numa ponta e termina num espinho achatado e curvo. Por dentro, a amêndoa é branca ou rosada."
+   },
+   {
+    "nome": "Pinha",
+    "dica": "Não é fruto, é pinha: bola de 10 a 25 cm, só nas árvores fêmeas. As árvores machos têm cones compridos, de 10 a 22 cm, que soltam pólen."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Pinus (pinheiro-americano)",
+    "cientifico": "Pinus elliottii e Pinus taeda",
+    "diferenca": "O pinus tem agulhas finas e compridas, de 10 a 23 cm, em feixes de 2 ou 3, e sementes de menos de 1 cm com asa. A araucária tem folhas largas e soltas, e pinhões grandes."
+   },
+   {
+    "nome": "Bunya",
+    "cientifico": "Araucaria bidwillii",
+    "diferenca": "Na bunya, a copa vira uma cúpula e a folha brilhante tem muitas linhas finas, sem nervura central. Na araucária, a copa é achatada, em taça, e a folha mostra uma nervura no meio."
+   },
+   {
+    "nome": "Pinheiro-de-norfolk e pinheiro-de-cook",
+    "cientifico": "Araucaria heterophylla e A. columnaris",
+    "diferenca": "São os pinheiros de jardim em cone ou coluna. A folha adulta é uma escama curva de 4 a 7 mm, e a jovem, uma agulhinha de até 12 mm. Na araucária, a folha tem 3 a 6 cm e espeta."
+   }
+  ],
+  "epoca": "Não tem flor; o pólen voa de agosto a outubro. Pinhões de abril a julho.",
+  "cuidado": "Em perigo de extinção. Em SC, é proibido colher, transportar ou vender pinhão antes de 1º de abril (Lei 15.457/2011). As folhas espetam.",
+  "fontes": [
+   [
+    "Pinheiro-do-paraná, Espécies Arbóreas Brasileiras v. 1 (Embrapa)",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140113/1/Especies-Arboreas-Brasileiras-vol-1-Pinheiro-do-Parana.pdf"
+   ],
+   [
+    "Araucaria angustifolia (Gymnosperm Database)",
+    "https://conifers.org/ar/Araucaria_angustifolia.php"
+   ],
+   [
+    "Araucaria bidwillii (Gymnosperm Database)",
+    "https://conifers.org/ar/Araucaria_bidwillii.php"
+   ],
+   [
+    "Araucaria heterophylla (Gymnosperm Database)",
+    "https://conifers.org/ar/Araucaria_heterophylla.php"
+   ],
+   [
+    "Araucaria columnaris (Gymnosperm Database)",
+    "https://conifers.org/ar/Araucaria_columnaris.php"
+   ],
+   [
+    "Pinus taeda (Gymnosperm Database)",
+    "https://conifers.org/pi/Pinus_taeda.php"
+   ],
+   [
+    "Pinus elliottii (Gymnosperm Database)",
+    "https://conifers.org/pi/Pinus_elliottii.php"
+   ],
+   [
+    "IMA explica: defeso do pinhão",
+    "https://www.ima.sc.gov.br/ima-explica-defeso-do-pinhao-ajuda-a-preservar-a-flora-a-fauna-e-os-beneficios-socioeconomicos-do-extrativismo/"
+   ],
+   [
+    "Lei nº 15.457/2011 (ALESC)",
+    "http://leis.alesc.sc.gov.br/html/2011/15457_2011_Lei.html"
+   ],
+   [
+    "Portaria GM/MMA nº 1.783, de 26/10/2026 (cópia do DOU no Atlas Público)",
+    "https://atlaspublico.com.br/regulacao/dou/portaria-gm-mma-n-1-783-de-26-de-outubro-de-2026-881635"
+   ]
+  ]
+ },
+ "embauba": {
+  "chave": "Folha enorme em guarda-chuva, com dedos cortados só até a metade, e um capuz vermelho-escuro na ponta do ramo.",
+  "partes": [
+   {
+    "nome": "Folha",
+    "dica": "Redonda, com 25 a 80 cm e 8 a 12 dedos. Os cortes vão só de um terço à metade do caminho até o centro. O cabo é longo, de 55 a 80 cm."
+   },
+   {
+    "nome": "Capuz da ponta",
+    "dica": "Na ponta do ramo, procure a estípula: um capuz vermelho-escuro de 8 a 15 cm que protege a folha nova. Quando cai, fica no chão como pista."
+   },
+   {
+    "nome": "Tronco",
+    "dica": "Reto, liso, oco e cheio de anéis, que são as marcas das folhas caídas. Na base costuma haver raízes de apoio, como escoras."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "Lembra um punhado de dedos pendurados: 4 a 8 espigas de 7 a 28 cm, presas juntas em um cabo comum. Só as árvores fêmeas dão fruto."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Embaúba-branca",
+    "cientifico": "Cecropia pachystachya",
+    "diferenca": "Vire a folha: nela o verso é bem esbranquiçado e os dedos se separam quase até o cabo, que tem 16 a 25 cm. Na embaúba-vermelha, os cortes param na metade e o cabo passa de 50 cm."
+   },
+   {
+    "nome": "Embaúba-prateada",
+    "cientifico": "Cecropia hololeuca",
+    "diferenca": "Tem as duas faces da folha cobertas de pelos brancos, e a copa parece prateada de longe. Não é nativa de SC: a Flora do Brasil a registra na BA, ES, MG, RJ e SP."
+   }
+  ],
+  "epoca": "Flor: agosto a dezembro (Santa Catarina). Fruto: novembro a fevereiro (dado do Paraná).",
+  "cuidado": "Não bata no tronco nem quebre os ramos: formigas do gênero Azteca moram dentro deles e defendem a árvore.",
+  "fontes": [
+   [
+    "Embrapa Florestas, Espécies Arbóreas Brasileiras vol. 4: Embaúba-Vermelha",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1139867/1/Especies-Arboreas-Brasileiras-vol-4-Embauba-Vermelha.pdf"
+   ],
+   [
+    "Embrapa Florestas, Espécies Arbóreas Brasileiras vol. 2: Embaúba",
+    "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/232390/1/Especies-Arboreas-Brasileiras-vol-2-Embauba.pdf"
+   ],
+   [
+    "Embrapa Florestas, Espécies Arbóreas Brasileiras vol. 1: Embaúba-Prateada",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1139738/1/Especies-Arboreas-Brasileiras-vol-1-Embauba-Prateada.pdf"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Cecropia glaziovii",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Cecropia%20glaziovii"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Cecropia hololeuca",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Cecropia%20hololeuca"
+   ]
+  ]
+ },
+ "manaca-da-serra": {
+  "chave": "Flores brancas, rosas e roxas na mesma árvore, e folhas com nervuras curvas que correm da base à ponta.",
+  "partes": [
+   {
+    "nome": "Flor",
+    "dica": "Tem cinco pétalas soltas. Abre branca e escurece até o roxo ao envelhecer. Os 10 estames têm dois tamanhos e parecem ganchinhos."
+   },
+   {
+    "nome": "Folha",
+    "dica": "Elíptica e firme, com 3,5 a 10,5 cm. Conte as nervuras que saem da base: são 5, curvas como as linhas de um melão."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "É uma cápsula seca, de até 1 cm, que se abre sozinha e solta sementes minúsculas, levadas pelo vento."
+   },
+   {
+    "nome": "Jeito da planta",
+    "dica": "É árvore pequena a média, de 7 a 12 m, comum em encostas e na mata que está voltando a crescer."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Quaresmeira",
+    "cientifico": "Pleroma granulosum",
+    "diferenca": "As flores já abrem roxas ou róseas e não mudam de cor. Vêm em cachos de 9 a 30, e os ramos novos são quadrados, com abas finas nas quinas. No manacá, a flor abre branca."
+   },
+   {
+    "nome": "Quaresmeira (outra espécie)",
+    "cientifico": "Pleroma sellowianum",
+    "diferenca": "Também muda de cor, mas a folha tem só 3 nervuras saindo da base, não 5, e a flor é menor. Em SC, floresce de fevereiro a junho."
+   },
+   {
+    "nome": "Manacá-de-cheiro",
+    "cientifico": "Brunfelsia uniflora e parentes",
+    "diferenca": "A cor muda ao contrário: abre violeta e desbota até o branco. É um arbusto, e a flor é uma peça só, com tubo fino. No manacá-da-serra as pétalas são soltas e vão do branco ao roxo."
+   }
+  ],
+  "epoca": "Flor: novembro a fevereiro (dado de São Paulo). Fruto: fevereiro e março (dado de São Paulo).",
+  "cuidado": "Não confunda com o manacá-de-cheiro (Brunfelsia), que é tóxico para animais.",
+  "fontes": [
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Pleroma mutabile",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Pleroma%20mutabile"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Pleroma raddianum",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Pleroma%20raddianum"
+   ],
+   [
+    "Meyer, Guimarães e Goldenberg 2010, Tibouchina do estado do Paraná, Rodriguésia 61(4)",
+    "https://archive.org/download/biostor-177794/biostor-177794.pdf"
+   ],
+   [
+    "Silva e Affonso 2005, Tibouchina no Núcleo Curucutu, Rev. Inst. Florestal 17(2)",
+    "https://rif.emnuvens.com.br/revista/article/download/482/448/447"
+   ],
+   [
+    "Embrapa Florestas, Espécies Arbóreas Brasileiras vol. 4: Quaresmeira",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140068/1/Especies-Arboreas-Brasileiras-vol-4-Quaresmeira.pdf"
+   ],
+   [
+    "Prefeitura de Poá (SP), ficha Manacá-da-serra",
+    "https://poa.sp.gov.br/wp-content/uploads/2024/09/014-Manaca-da-Serra.pdf"
+   ],
+   [
+    "Soares e Mentz 2007, Brunfelsia no Rio Grande do Sul, Pesquisas Botânica 58",
+    "https://www.anchietano.unisinos.br/publicacoes/botanica/volumes/058/artigo09.pdf"
+   ],
+   [
+    "Meyer e Lubow 2026, Phytotaxa 766(1), resumo",
+    "https://phytotaxa.mapress.com/pt/article/view/phytotaxa.766.1.1"
+   ]
+  ]
+ },
+ "guaimbe": {
+  "chave": "Caule grosso marcado por cicatrizes ovais e folha gigante recortada, com lobos que também podem ser recortados.",
+  "partes": [
+   {
+    "nome": "Folha",
+    "dica": "Tem 45 a 65 cm, com cabo quase do mesmo tamanho. É toda cortada em lobos, e muitos deles têm recortes próprios. Não tem furos."
+   },
+   {
+    "nome": "Tronco",
+    "dica": "O caule tem 8 a 12 cm de grossura e grandes cicatrizes ovais, de uns 5 cm, que lembram olhos. Entre elas há pontas triangulares de 2 cm."
+   },
+   {
+    "nome": "Flor",
+    "dica": "Uma folha em forma de barco, a espata, de 17 a 30 cm, verde por fora e creme por dentro, abraça uma espiga clara cheia de florzinhas."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "As bagas têm cerca de 2 cm e ficam grudadas em volta da espiga, como milho. Ainda verdes, são de um branco alaranjado."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Cipó-preto",
+    "cientifico": "Thaumatophyllum corcovadense",
+    "diferenca": "A folha não tem recortes: é inteira, em forma de seta, com até 41 cm. O caule é fino, de até 4 cm. No guaimbê, a folha é toda recortada e o caule chega a 12 cm."
+   },
+   {
+    "nome": "Costela-de-adão",
+    "cientifico": "Monstera deliciosa",
+    "diferenca": "A folha adulta tem furos fechados no meio da lâmina, além dos cortes, e a planta sobe agarrada ao apoio. No guaimbê só há recortes abertos na borda. Ela é exótica, de origem mexicana."
+   }
+  ],
+  "epoca": "Flor: agosto a fevereiro (coletas do Paraná). Fruto: janeiro, fevereiro e julho (coletas do Paraná).",
+  "cuidado": "Não prove nem mastigue nenhuma parte. O oxalato de cálcio queima e incha a boca e a garganta, e também faz mal a cães e gatos. Lave as mãos se tocar na seiva.",
+  "fontes": [
+   [
+    "Buturi, Temponi e Sakuragui 2016, Philodendron no Paraná, Rodriguésia",
+    "https://www.scielo.br/j/rod/a/8LDPDTxSwxchKzszh3jVSqd/?lang=pt"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Thaumatophyllum bipinnatifidum",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Thaumatophyllum%20bipinnatifidum"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Thaumatophyllum corcovadense",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Thaumatophyllum%20corcovadense"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Monstera deliciosa",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Monstera%20deliciosa"
+   ],
+   [
+    "NC State Extension, Monstera deliciosa",
+    "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/common-name/swiss-cheese-plant/"
+   ],
+   [
+    "MedlinePlus, Philodendron poisoning",
+    "https://medlineplus.gov/ency/article/002872.htm"
+   ],
+   [
+    "ESALQ/USP, dicionário de plantas: banana-de-macaco",
+    "https://www.esalq.usp.br/d-plant/bananademacaco"
+   ]
+  ]
+ },
+ "bromelia": {
+  "chave": "Espiga única e achatada de brácteas vermelhas com borda amarela, infladas e de ponta curvada para dentro.",
+  "partes": [
+   {
+    "nome": "Espiga e flor",
+    "dica": "As brácteas vermelhas, de 6 cm, têm uma quilha, como a de um barco, da base à ponta. A flor de verdade é o tubo amarelo de ponta verde que sai de dentro."
+   },
+   {
+    "nome": "Folha",
+    "dica": "São cerca de 28 folhas lisas e verdes, de 2,7 cm de largura, em roseta que forma um funil. Não têm manchas."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "É uma cápsula verde de 4,5 cm que solta sementes de 3 mm com plumas, prontas para voar com o vento."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Vriésia inflata",
+    "cientifico": "Vriesea inflata",
+    "diferenca": "É a mais parecida. Nela a quilha aparece só perto da ponta da bráctea, que se curva pouco, e a espiga é mais compacta. Na incurvata, a quilha vai da base à ponta, bem curvada."
+   },
+   {
+    "nome": "Vriésia carinata",
+    "cientifico": "Vriesea carinata",
+    "diferenca": "É menor, com uns 30 cm em flor. A espiga é chata, sem brácteas infladas, e as pontas são amarelas e viradas para fora. Na incurvata, as brácteas são infladas e curvam para dentro."
+   },
+   {
+    "nome": "Vriésia ensiformis",
+    "cientifico": "Vriesea ensiformis",
+    "diferenca": "As brácteas não têm quilha: o dorso é liso e a borda se enrola quando a flor abre. As folhas são mais largas, de até 5 cm. Na incurvata, passe o olho no dorso e verá a dobra."
+   }
+  ],
+  "epoca": "Flor: janeiro a dezembro (dado do Paraná). Fruto: março a junho e setembro (dado do Paraná).",
+  "cuidado": "Admire no lugar: não retire bromélias da mata.",
+  "fontes": [
+   [
+    "Malagón Martínez, Vriesea seção Vriesea no Paraná, dissertação UEPG",
+    "https://ri.uepg.br/bitstreams/39dd73be-08cb-44ad-89c4-f85d994ff736/download"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Vriesea incurvata",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Vriesea%20incurvata"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Vriesea inflata",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Vriesea%20inflata"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Vriesea carinata",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Vriesea%20carinata"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Vriesea ensiformis",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Vriesea%20ensiformis"
+   ],
+   [
+    "Falkenberg 1999, Restinga de Santa Catarina, Insula 28",
+    "https://periodicos.ufsc.br/index.php/insula/article/download/21771/19743"
+   ]
+  ]
+ },
+ "laelia": {
+  "chave": "Uma só folha dura em cada bulbo e flor grande, clara, com um labelo roxo em forma de corneta.",
+  "partes": [
+   {
+    "nome": "Flor",
+    "dica": "Tem até uns 20 cm. Sépalas e pétalas vão do branco ao rosa. O labelo, a pétala diferente, é roxo, com garganta amarela riscada."
+   },
+   {
+    "nome": "Folha",
+    "dica": "Conte as folhas de cada bulbo: é só uma, ereta, de 21 a 36 cm. É o melhor sinal sem flor. Na base dela sai a capa dos botões, a “bainha-de-faca”."
+   },
+   {
+    "nome": "Bulbo",
+    "dica": "Vive sobre árvores ou pedras. O bulbo, que guarda água, tem 16 a 19 cm, é fino embaixo e mais grosso em cima, como uma clava."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Catléia-intermédia",
+    "cientifico": "Cattleya intermedia",
+    "diferenca": "Conte as folhas: ela tem duas em cada bulbo, que é fino e cilíndrico. A flor é menor, e só a ponta do labelo é roxa. A laélia tem uma folha só e flor bem maior."
+   },
+   {
+    "nome": "Laélia-tenebrosa",
+    "cientifico": "Cattleya tenebrosa",
+    "diferenca": "As sépalas e pétalas são cor de cobre ou bronze, e não brancas ou rosadas. É nativa só da Bahia e do Espírito Santo, então em SC aparece apenas em cultivo."
+   }
+  ],
+  "epoca": "Flor: novembro e dezembro (aproximado).",
+  "cuidado": "Espécie ameaçada: não colete na natureza. A lei proíbe coletar, transportar e vender plantas retiradas da mata. Compre só mudas de cultivo legalizado.",
+  "fontes": [
+   [
+    "O gênero Cattleya no Rio Grande do Sul, Revista Brasileira de Biociências 8(4), 2010",
+    "https://seer.ufrgs.br/index.php/rbrasbioci/article/download/114961/62257/475403"
+   ],
+   [
+    "Governo de SC, Símbolos do estado",
+    "https://estado.sc.gov.br/conheca-sc/simbolos/"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Cattleya purpurata",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Cattleya%20purpurata"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Cattleya tenebrosa",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Cattleya%20tenebrosa"
+   ],
+   [
+    "American Orchid Society, Cattleya tenebrosa",
+    "https://aos.org/orchids/collectors-items/cattleya-tenebrosa.aspx"
+   ],
+   [
+    "Chadwick & Son Orchids, Cattleya purpurata",
+    "https://chadwickorchids.com/content/cattleya-purpurata-laelia"
+   ],
+   [
+    "Klein, Bresolin e Reis 1978, Orquídeas da Ilha de Santa Catarina, Insula",
+    "https://periodicos.ufsc.br/index.php/insula/article/download/13262/19060/67092"
+   ],
+   [
+    "TCC de William Santos Cabral, UFSC: estruturas secretoras das flores de Cattleya purpurata",
+    "https://repositorio.ufsc.br/handle/123456789/228710"
+   ],
+   [
+    "Portaria MMA 148/2022, lista nacional de espécies ameaçadas",
+    "https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/cemave/arquivos/portaria-148-2022.pdf"
+   ],
+   [
+    "Portaria MMA 443/2014",
+    "https://faolex.fao.org/docs/pdf/bra205470.pdf"
+   ]
+  ]
+ },
+ "palmito-jucara": {
+  "chave": "Palmeira fina de tronco único, com um trecho liso, verde ou alaranjado, entre o tronco e as folhas.",
+  "partes": [
+   {
+    "nome": "Tronco",
+    "dica": "É um só por planta, liso, com 10 a 18 cm de grossura. No topo há um cilindro liso de 1 a 2 m, verde ou alaranjado, feito das bases das folhas."
+   },
+   {
+    "nome": "Folha",
+    "dica": "Parece uma pena com os folíolos alinhados em um só plano e as pontas caídas. São 40 a 78 pares por folha."
+   },
+   {
+    "nome": "Fruto",
+    "dica": "São bolinhas de 1 a 2 cm, roxo-escuras ou pretas, com polpa fina e uma semente só. O cacho nasce no tronco, abaixo das folhas."
+   },
+   {
+    "nome": "Flor",
+    "dica": "Os cachos de florzinhas amareladas, de 3 a 7 mm, também saem abaixo das folhas, com dezenas de fios finos."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Palmeira-real-australiana",
+    "cientifico": "Archontophoenix cunninghamiana",
+    "diferenca": "Olhe o cacho: ela tem frutos vermelhos ou alaranjados e flores lilases. Na juçara, os frutos são roxo-escuros e as flores, amareladas. A palmeira-real é exótica e invade a mata."
+   },
+   {
+    "nome": "Açaí",
+    "cientifico": "Euterpe oleracea",
+    "diferenca": "Olhe a base: o açaí costuma ter vários troncos saindo juntos, em touceira. A juçara quase sempre tem um só tronco e não rebrota se cortada. O açaí é nativo do Norte e do Maranhão."
+   },
+   {
+    "nome": "Jerivá",
+    "cientifico": "Syagrus romanzoffiana",
+    "diferenca": "Não tem o cilindro liso no topo. A folha é arrepiada, com folíolos em vários ângulos, o tronco é mais grosso e os coquinhos são amarelos ou laranja, com 2 a 4 cm."
+   }
+  ],
+  "epoca": "Flor: setembro a dezembro (Santa Catarina). Fruto: abril a novembro (Santa Catarina).",
+  "cuidado": "Espécie ameaçada: é proibido cortar juçara nativa sem autorização. Ao comprar palmito, confira a origem legal.",
+  "fontes": [
+   [
+    "Elias et al. 2018, Palmeiras nativas em Santa Catarina, Iheringia 73(2)",
+    "https://isb.emnuvens.com.br/iheringia/article/download/417/437/2717"
+   ],
+   [
+    "Embrapa Florestas, Espécies Arbóreas Brasileiras vol. 1: Palmiteiro",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140101/1/Especies-Arboreas-Brasileiras-vol-1-Palmiteiro.pdf"
+   ],
+   [
+    "Embrapa Florestas 2022, Documentos 372: Juçara",
+    "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/246059/1/EmbrapaFlorestas-2022-Documentos372-atualizado.pdf"
+   ],
+   [
+    "Embrapa Florestas, Espécies Arbóreas Brasileiras vol. 2: Jerivá",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1140835/1/Especies-Arboreas-Brasileiras-vol-2-Jeriva.pdf"
+   ],
+   [
+    "GISD/IUCN, Archontophoenix cunninghamiana",
+    "https://www.iucngisd.org/gisd/speciesname/Archontophoenix+cunninghamiana"
+   ],
+   [
+    "Charlo et al. 2006, Archontophoenix alexandrae, Revista Árvore 30(6)",
+    "https://www.redalyc.org/pdf/488/48863008.pdf"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Euterpe edulis",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Euterpe%20edulis"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Euterpe oleracea",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Euterpe%20oleracea"
+   ],
+   [
+    "Flora e Funga do Brasil (JBRJ), serviço de dados: Archontophoenix cunninghamiana",
+    "https://servicos.jbrj.gov.br/v2/flora/taxon/Archontophoenix%20cunninghamiana"
+   ],
+   [
+    "Elias et al., Threatened flora from Santa Catarina: Arecaceae, Hoehnea",
+    "https://www.scielo.br/j/hoehnea/a/YHb4H6z9Jq4yhbb7D46PFFF/"
+   ],
+   [
+    "Portaria MMA 148/2022, lista nacional de espécies ameaçadas",
+    "https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/cemave/arquivos/portaria-148-2022.pdf"
+   ],
+   [
+    "Portaria MMA 443/2014",
+    "https://faolex.fao.org/docs/pdf/bra205470.pdf"
+   ]
+  ]
+ },
+ "borboleta-morfo": {
+  "chave": "Asas pretas por cima, com uma faixa azul brilhante no meio e pontinhos claros na borda. Por baixo, marrons com olhos desenhados.",
+  "partes": [
+   {
+    "nome": "Asas por cima",
+    "dica": "O azul é uma faixa, não a asa toda: a base e a borda larga são pretas. Na ponta das asas da frente há uma fileira de pontinhos brancos."
+   },
+   {
+    "nome": "Asas por baixo",
+    "dica": "Com as asas fechadas ela fica marrom-escura, com manchas redondas em forma de olho, de aro amarelado, e linhas claras perto da borda."
+   },
+   {
+    "nome": "Voo",
+    "dica": "Passa baixo, a cerca de 1 metro do chão, com batidas bruscas e em zigue-zague. O azul pisca: aparece com a asa aberta e some com ela fechada."
+   },
+   {
+    "nome": "Pouso",
+    "dica": "Pousada, costuma ficar de asas fechadas e se confunde com folhas secas. Procure os olhos desenhados, não o azul."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Outra morfo-azul (macho)",
+    "cientifico": "Morpho aega",
+    "diferenca": "No macho, o azul metálico cobre a asa quase inteira, sem a faixa entre áreas pretas. Por baixo é bege-acinzentada, sem olhos grandes. É menor. A fêmea pode ser laranja e marrom."
+   },
+   {
+    "nome": "Morfo-azul gigante",
+    "cientifico": "Morpho anaxibia",
+    "diferenca": "É bem maior e quase toda azul-celeste, com preto só na ponta e na borda fina das asas da frente. Na helenor, o azul é uma faixa cercada por muito preto."
+   },
+   {
+    "nome": "Morfo-branca",
+    "cientifico": "Morpho epistrophus",
+    "diferenca": "Tem o mesmo jeito e tamanho parecido, mas é branca-azulada bem clara dos dois lados, com poucas marcas escuras. A helenor tem fundo preto por cima e marrom por baixo."
+   }
+  ],
+  "epoca": "De dia. No Sul, a maioria dos registros vai de outubro a março; no inverno há poucos.",
+  "cuidado": "Observe sem segurar.",
+  "fontes": [
+   [
+    "ICMBio, Guia de identificação de tribos de borboletas frugívoras, Mata Atlântica Sul",
+    "https://www.gov.br/icmbio/pt-br/assuntos/monitoramento/guia_identificacao_de_borboletas_mata_atlantica_sul.pdf"
+   ],
+   [
+    "Biotemas (UFSC), Borboletas frugívoras no Parque Estadual da Serra do Tabuleiro",
+    "https://periodicos.ufsc.br/index.php/biotemas/article/download/2175-7925.2012v25n4p139/23254/88856"
+   ],
+   [
+    "Pesquisa FAPESP, Borboletas Morpho parecem desaparecer graças ao azul iridescente",
+    "https://revistapesquisa.fapesp.br/borboletas-morpho-parecem-desaparecer-gracas-ao-azul-iridescente"
+   ],
+   [
+    "Giraldo e Stavenga 2016, Brilliant iridescence of Morpho butterfly wing scales",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4841846"
+   ],
+   [
+    "GBIF, registros de Morpho no Sul do Brasil",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "jatai": {
+  "chave": "Abelhinha dourada de 4 a 5 mm, com ninho de entrada em canudo de cera e guardas paradas no ar bem em frente.",
+  "partes": [
+   {
+    "nome": "Entrada do ninho",
+    "dica": "Procure um canudo fino de cera clara saindo de um oco, muro ou poste, às vezes curvado para cima. É o sinal mais fácil de ver de longe."
+   },
+   {
+    "nome": "Guardas",
+    "dica": "Algumas abelhas ficam pairando em frente ao canudo, e outras na boca dele. As guardas são maiores que as que saem para buscar comida."
+   },
+   {
+    "nome": "Tamanho e cor",
+    "dica": "Tem só 4 a 5 mm, menos que um grão de arroz, e corpo esguio com barriga amarelo-dourada. A cabeça e o alto do peito são escuros."
+   },
+   {
+    "nome": "Lado do peito",
+    "dica": "Com lupa ou foto ampliada, olhe a lateral do peito, abaixo da asa. Na jataí Tetragonisca angustula ela é preta."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Jataí (a outra espécie)",
+    "cientifico": "Tetragonisca fiebrigi",
+    "diferenca": "Quase igual, e comum em Santa Catarina. Na foto ampliada, a lateral do peito é cor de ferrugem ou amarelada; na angustula é preta. A olho nu não dá para ter certeza."
+   },
+   {
+    "nome": "Mirins",
+    "cientifico": "Plebeia spp.",
+    "diferenca": "São do mesmo tamanho ou menores, em geral pretas e sem barriga dourada. A mirim-guaçu não faz canudo na entrada; a mirim-emerina faz. Olhe canudo e cor juntos."
+   }
+  ],
+  "epoca": "O ano todo, de dia.",
+  "cuidado": "Não tem ferrão funcional. Se mexerem no ninho, as guardas podem morder e grudar resina, mas não ferroam. Olhe sem tampar nem tocar o canudo.",
+  "fontes": [
+   [
+    "Apidologie 2024, Morphological differences between Tetragonisca angustula and T. fiebrigi",
+    "https://link.springer.com/article/10.1007/s13592-024-01062-y"
+   ],
+   [
+    "Epagri, folder Importância das abelhas sem ferrão",
+    "https://ciram.epagri.sc.gov.br/ciram_arquivos/apicultura/acervo/abelhas_sem_ferrao/folder-importancia-abelhas-sem-ferrao.pdf"
+   ],
+   [
+    "Agência FAPESP, Espécie de abelha tem soldados especializados",
+    "https://agencia.fapesp.br/especie-de-abelha-tem-soldados-especializados/15039"
+   ],
+   [
+    "TCC UFFS, abelhas nativas (Peres)",
+    "https://rd.uffs.edu.br/bitstream/prefix/6403/1/PERES.pdf"
+   ],
+   [
+    "Mirim-guaçu na meliponicultura (periódico UFSC)",
+    "https://ojs.sites.ufsc.br/index.php/am/article/view/7912/6943"
+   ],
+   [
+    "USP, Jardim Botânico, Jataí",
+    "https://sites.usp.br/jardimdabotanicausprp/jatai-tetragonisca-angustula/"
+   ],
+   [
+    "Wikipedia, Tetragonisca angustula",
+    "https://en.wikipedia.org/wiki/Tetragonisca_angustula"
+   ],
+   [
+    "GBIF, registros de Tetragonisca no Sul",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "formiga-da-embauba": {
+  "chave": "Formiguinha marrom que entra e sai de furos no tronco oco da embaúba e corre pela árvore quando alguém mexe nela.",
+  "partes": [
+   {
+    "nome": "A árvore",
+    "dica": "Comece pela planta: embaúba, de folhas enormes em forma de mão e tronco oco com anéis. Esta formiga vive dentro dela, um formigueiro por árvore."
+   },
+   {
+    "nome": "Furos no tronco",
+    "dica": "Veja se há furinhos redondos nos gomos do tronco e dos galhos, com formigas passando. São as portas que elas abrem com as mandíbulas."
+   },
+   {
+    "nome": "Bolinhas de comida",
+    "dica": "Na base do cabo de cada folha há uma almofadinha aveludada com bolinhas claras. São o alimento que a árvore oferece, e as formigas vêm colher."
+   },
+   {
+    "nome": "Corpo",
+    "dica": "É pequena, com uns 3 a 4 mm, marrom, de cabeça larga em forma de coração. A cintura tem um único nozinho, visível só com lupa."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Formiga-acrobata",
+    "cientifico": "Crematogaster spp.",
+    "diferenca": "Pode morar em árvores e em embaúbas jovens. Tem dois nozinhos na cintura e barriga em forma de coração, que levanta quando se assusta. A Azteca tem um nozinho só."
+   },
+   {
+    "nome": "Outra formiga-da-embaúba",
+    "cientifico": "Azteca alfari",
+    "diferenca": "Também vive em embaúbas e é muito parecida. A olho nu não dá para separar: especialistas examinam principalmente a rainha. Anote como “Azteca” se não tiver certeza."
+   }
+  ],
+  "epoca": "O ano todo, porque a colônia mora na árvore.",
+  "cuidado": "Não ferroa, mas defende a árvore com muita agressividade. Observe sem bater no tronco, encostar ou quebrar galhos.",
+  "fontes": [
+   [
+    "Dear enemy effect in an Azteca-Cecropia system",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7970830/"
+   ],
+   [
+    "Ant-plant sociometry in the Azteca-Cecropia mutualism",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6299286"
+   ],
+   [
+    "Longino, The Cecropia-Azteca association in Costa Rica",
+    "https://ants.biology.utah.edu/ANTPLANTS/CECROPIA/Cecropia.html"
+   ],
+   [
+    "MacGown, Key to the subfamilies of Formicidae",
+    "https://www.mississippientomologicalmuseum.org.msstate.edu/Researchtaxapages/Formicidaepages/ant.publications/Ant_Key_subfamilies_USA.pdf"
+   ],
+   [
+    "Wikipedia, Crematogaster",
+    "https://en.wikipedia.org/wiki/Crematogaster"
+   ],
+   [
+    "AntWiki, Azteca muelleri",
+    "https://antwiki.org/wiki/Azteca_muelleri"
+   ],
+   [
+    "GBIF, Azteca muelleri em Santa Catarina",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "vaga-lume": {
+  "chave": "Besouro mole e achatado, de cabeça escondida sob um “capacete”, com a luz na parte de baixo da barriga.",
+  "partes": [
+   {
+    "nome": "Lanterna",
+    "dica": "A luz sai da ponta da barriga, por baixo. De dia, vire o olhar para lá: os últimos anéis são amarelados ou esbranquiçados."
+   },
+   {
+    "nome": "Cabeça escondida",
+    "dica": "Visto de cima, quase não se vê a cabeça: uma placa arredondada, como a aba de um boné, cobre tudo. Só aparecem as antenas."
+   },
+   {
+    "nome": "Asas duras, mas nem tanto",
+    "dica": "O corpo é comprido e as capas das asas são flexíveis, menos rígidas que as de outros besouros."
+   },
+   {
+    "nome": "Ritmo da luz",
+    "dica": "Muitos piscam em lampejos curtos, e cada espécie tem seu ritmo. Outros acendem de modo contínuo, então luz parada também pode ser vaga-lume."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Tec-tec, salta-martim ou pirilampo",
+    "cientifico": "Elateridae, tribo Pyrophorini",
+    "diferenca": "Tem duas luzes esverdeadas no peito, como dois faróis, e outra na barriga ao voar. Brilha sem piscar. Dá um estalo para saltar. O vaga-lume não estala."
+   },
+   {
+    "nome": "Trenzinho",
+    "cientifico": "Phengodidae",
+    "diferenca": "Larvas e fêmeas parecem uma lagarta com uma fila de luzes de cada lado do corpo; em algumas, a cabeça brilha em amarelo a vermelho. O vaga-lume adulto comum tem luz só na barriga."
+   }
+  ],
+  "epoca": "Do fim da tarde ao começo da noite, mais de outubro a dezembro; alguns seguem até abril (dados da Mata Atlântica de São Paulo).",
+  "cuidado": "Não morde nem pica. Observe com a lanterna apagada, porque a luz forte atrapalha a conversa entre eles.",
+  "fontes": [
+   [
+    "Biota Neotropica, besouros bioluminescentes da Estação Biológica de Boracéia (SP)",
+    "https://www.scielo.br/j/bn/a/VT7CggVfBbCZp8BnrZdTC4M/?lang=en"
+   ],
+   [
+    "Biota Neotropica, besouros bioluminescentes em Campinas, Sorocaba e Rio Claro",
+    "https://www.scielo.br/j/bn/a/CGGMwRxZDQqtYRNMcSxVbrP/"
+   ],
+   [
+    "NC State University, Family Lampyridae",
+    "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-lampyridae/"
+   ],
+   [
+    "NC State University, Family Elateridae",
+    "https://genent.cals.ncsu.edu/insect-identification/order-coleoptera/family-elateridae/"
+   ],
+   [
+    "Penn State Extension, Nature's Quiet Fireworks",
+    "https://extension.psu.edu/natures-quiet-fireworks"
+   ],
+   [
+    "GBIF, Lampyridae em Santa Catarina",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "donzelinha": {
+  "chave": "Libelinha finíssima, de olhos separados e asas fechadas sobre as costas, quase sempre perto de bromélias.",
+  "partes": [
+   {
+    "nome": "Asas no pouso",
+    "dica": "Pousada, junta as asas para trás, por cima do corpo. As quatro têm formato igual, estreitas na base, como remos."
+   },
+   {
+    "nome": "Olhos",
+    "dica": "De frente, os olhos ficam bem separados, um em cada ponta da cabeça, como um halter. Nas libélulas grandes eles quase se encostam ou se tocam."
+   },
+   {
+    "nome": "Abdome",
+    "dica": "É comprido e fino como um palito. Na Leptagrion macrurum, a espécie confirmada em SC, é escuro com anéis claros."
+   },
+   {
+    "nome": "Bromélia por perto",
+    "dica": "Olhe dentro e em volta das bromélias que guardam água. As larvas vivem ali, no tanque entre as folhas, e não em rios ou lagoas."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Libélulas",
+    "cientifico": "Odonata, subordem Anisoptera",
+    "diferenca": "Pousam de asas abertas para os lados, como um avião. As asas de trás são mais largas na base. Têm corpo mais grosso e olhos quase juntos. A donzelinha fecha as asas."
+   },
+   {
+    "nome": "Outras donzelinhas",
+    "cientifico": "Zygoptera, vários gêneros",
+    "diferenca": "Muito parecidas; várias vivem em riachos e lagoas. A bromélia é boa pista, mas não prova: a certeza vem de detalhes na ponta do abdome do macho, vistos com lupa."
+   }
+  ],
+  "epoca": "De dia. Os poucos registros do Sul se concentram de outubro a fevereiro.",
+  "cuidado": "Não tem ferrão. Se for segurada pode tentar beliscar, sem perigo. Não esvazie a água das bromélias: é o berçário dela.",
+  "fontes": [
+   [
+    "Biota Neotropica 2024, Preliminary checklist of dragonflies of Santa Catarina",
+    "https://www.scielo.br/scielo.php?script=sci_arttext&pid=S1676-06032024000100302&lng=en&tlng=en"
+   ],
+   [
+    "Costa e Garrison 2001, revisão de Leptagrion",
+    "https://natuurtijdschriften.nl/pub/592369/OJIOS2001030004002.pdf"
+   ],
+   [
+    "USP, Guia on-line de larvas de insetos aquáticos: Odonata",
+    "https://sites.ffclrp.usp.br/aguadoce/guia_online/Guia_on-line_Odonata_Vers%C3%A3o_1%C3%9F2.0.pdf"
+   ],
+   [
+    "NC State University, Order Odonata",
+    "https://genent.cals.ncsu.edu/insect-identification/order-odonata/"
+   ],
+   [
+    "Lencioni 2022, Zootaxa 5105",
+    "https://www.mapress.com/zt/article/view/45283"
+   ],
+   [
+    "Tese UFV sobre Leptagrion",
+    "https://locus.ufv.br/bitstreams/dac7941c-116c-4213-8250-16a54505a9a4/download"
+   ],
+   [
+    "Missouri Department of Conservation, Damselflies",
+    "https://mdc.mo.gov/discover-nature/field-guide/damselflies"
+   ],
+   [
+    "GBIF, Leptagrion no Sul e fotos",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "louva-a-deus": {
+  "chave": "Cabeça em triângulo que gira, “pescoço” comprido e patas da frente dobradas, com espinhos, prontas para agarrar.",
+  "partes": [
+   {
+    "nome": "Patas da frente",
+    "dica": "São grossas, com fileiras de espinhos, e dobram como um canivete. Ele anda com as outras quatro."
+   },
+   {
+    "nome": "Cabeça",
+    "dica": "É um triângulo com um olho grande em cada canto de cima. Mexa-se devagar para o lado: ele costuma virar a cabeça para acompanhar."
+   },
+   {
+    "nome": "Pescoço falso",
+    "dica": "Entre a cabeça e as asas há uma parte alongada que parece pescoço. É a frente do peito, e dela saem as patas de caçar."
+   },
+   {
+    "nome": "Asas",
+    "dica": "Nos adultos, as asas da frente são mais grossas, verdes ou marrons, e cobrem as de trás. Filhotes não têm asas, e em várias fêmeas elas são curtas."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Mantispídeo",
+    "cientifico": "Mantispidae",
+    "diferenca": "Tem as mesmas patas de agarrar, mas é pequeno e tem quatro asas transparentes cheias de nervuras, como renda. No louva-a-deus, as asas da frente são mais grossas e opacas."
+   },
+   {
+    "nome": "Bicho-pau",
+    "cientifico": "Phasmatodea",
+    "diferenca": "Alguns louva-a-deus são finos como graveto. Olhe as patas da frente: no bicho-pau são finas, só para andar; no louva-a-deus são grossas, dobradas e com espinhos."
+   }
+  ],
+  "epoca": "Há registros o ano todo no Sul, com mais adultos no verão e no outono. Muitos ficam ativos à noite.",
+  "cuidado": "É inofensivo para pessoas e não tem veneno. Grandes podem abrir as asas e mostrar cores para assustar: é só pose.",
+  "fontes": [
+   [
+    "TCC UFSC, Profetas da Ilha: checklist dos louva-a-deus da Ilha de Santa Catarina",
+    "https://repositorio.ufsc.br/bitstream/123456789/266525/1/tcc_Profetas_da_Ilha.pdf"
+   ],
+   [
+    "NC State University, Order Mantodea",
+    "https://genent.cals.ncsu.edu/insect-identification/order-mantodea/"
+   ],
+   [
+    "Missouri Department of Conservation, Mantidflies",
+    "https://mdc.mo.gov/discover-nature/field-guide/mantidflies-mantis-flies"
+   ],
+   [
+    "NC State University, Family Mantispidae",
+    "https://genent.cals.ncsu.edu/insect-identification/order-neuroptera/family-mantispidae/"
+   ],
+   [
+    "GBIF, Mantodea e Mantispidae no Sul",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "bicho-pau": {
+  "chave": "Graveto enorme com pernas finas e parecidas entre si: a fêmea passa de 20 cm e não tem asas; o macho é menor e tem.",
+  "partes": [
+   {
+    "nome": "Tamanho",
+    "dica": "É gigante: a fêmea chega a 23 cm (há fonte que fala em 26) e o macho fica entre 13 e 15 cm. Compare com a sua mão aberta."
+   },
+   {
+    "nome": "Asas",
+    "dica": "Tem asas? É macho. A fêmea adulta não tem nenhuma, e o corpo dela é mais grosso."
+   },
+   {
+    "nome": "Pernas",
+    "dica": "As seis são compridas e de tamanho parecido, feitas para andar. Ele não salta: balança e se agarra ao galho."
+   },
+   {
+    "nome": "Antenas e disfarce",
+    "dica": "As antenas são longas e finas. O corpo é marrom, com cara de galho seco, e fica alinhado com os ramos."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Falso bicho-pau ou taquarinha",
+    "cientifico": "Proscopiidae",
+    "diferenca": "É um gafanhoto. As pernas de trás são bem maiores que as outras, feitas para saltar, e a cabeça é alongada. No bicho-pau as seis pernas são parecidas e a cabeça é arredondada."
+   },
+   {
+    "nome": "Louva-a-deus fino",
+    "cientifico": "Mantodea",
+    "diferenca": "Também há louva-a-deus com cara de graveto. As patas da frente entregam: grossas, dobradas e com espinhos. No bicho-pau elas são finas e servem para andar."
+   }
+  ],
+  "epoca": "Tem hábitos noturnos. De dia fica imóvel nos galhos. Não há registros suficientes no Sul para dizer a melhor estação.",
+  "cuidado": "",
+  "fontes": [
+   [
+    "Animals 2023, ninfas de Cladomorphus phyllinus",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10668846"
+   ],
+   [
+    "EntomoBrasilis 2018, Biologia de Cladomorphus phyllinus em goiabeira",
+    "https://www.entomobrasilis.org/index.php/ebras/article/view/762"
+   ],
+   [
+    "Costa e colaboradores 2022, Cladomorphus petropolisensis",
+    "https://pubmed.ncbi.nlm.nih.gov/36290257/"
+   ],
+   [
+    "Hennemann e Conle 2024, Cladomorphus phyllinus (Plazi)",
+    "https://publication.plazi.org/GgServer/html/03FD87D9FF8DD848FF55F15B28E8E2E1"
+   ],
+   [
+    "EntomoBrasilis, fasmídeos de Minas Gerais",
+    "https://dialnet.unirioja.es/descarga/articulo/5509361.pdf"
+   ],
+   [
+    "Portal Amazônia, Gafanhoto ou bicho-pau?",
+    "https://portalamazonia.com/meio-ambiente/gafanhoto-bicho-pau-especie-adaptada/"
+   ],
+   [
+    "GBIF, Cladomorphus phyllinus e Proscopiidae em SC",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "cigarra": {
+  "chave": "Cigarra grande que começa aos soluços, acelera e termina num apito longo e contínuo, sobretudo ao entardecer.",
+  "partes": [
+   {
+    "nome": "Canto",
+    "dica": "Tem duas partes: uns 12 segundos de chamados curtos que vão se juntando, e depois uns 8 segundos de apito contínuo. Muitas cantam juntas."
+   },
+   {
+    "nome": "Asas",
+    "dica": "São transparentes. Nas da frente, procure só duas manchinhas escuras perto da ponta, sobre as nervuras."
+   },
+   {
+    "nome": "Corpo",
+    "dica": "O corpo mede de 3,5 a 5,5 cm, fora as asas. É escuro, entre marrom e esverdeado, com manchas pretas nas costas. O macho é maior."
+   },
+   {
+    "nome": "Casca vazia",
+    "dica": "A casca presa no tronco é a pele da ninfa: leve, oca, sem asas e com um rasgo nas costas. As patas da frente são grossas, de cavar."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Outra cigarra-gigante",
+    "cientifico": "Quesada sodalis",
+    "diferenca": "É a mais parecida e também vive em SC. Tem uma fileira de cinco manchinhas escuras perto da ponta da asa da frente; a Quesada gigas tem só duas."
+   },
+   {
+    "nome": "Outras cigarras",
+    "cientifico": "Carineta, Dorisiana, Fidicina e outras",
+    "diferenca": "Várias cantam na mesma época. A maioria se separa por detalhes de lupa. Em campo, use o canto: chamados curtos que aceleram e viram um apito longo indicam Quesada gigas."
+   },
+   {
+    "nome": "Casca de cigarra",
+    "cientifico": "exúvia de ninfa",
+    "diferenca": "Não é cigarra morta nem estourada. A casca é oca, sem asas e aberta nas costas. O inseto adulto tem asas compridas e transparentes."
+   }
+  ],
+  "epoca": "No Sul, principalmente de novembro a janeiro. Canta ao amanhecer, de dia em intervalos e com mais força ao entardecer.",
+  "cuidado": "O adulto é inofensivo para pessoas.",
+  "fontes": [
+   [
+    "Embrapa 2026, Quesada gigas, capítulo 56",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1186201/1/Embrapa-2026-Quesada-gigas-cap-56.pdf"
+   ],
+   [
+    "SciELO, Cigarras associadas ao cafeeiro: chave para as espécies",
+    "https://www.scielo.br/j/aseb/a/wLXHwNHqNgZ3vxGKFpm8GSF/?lang=pt"
+   ],
+   [
+    "Tese USP Ribeirão Preto, cigarras e som",
+    "https://www.ffclrp.usp.br/imagens_defesas/02_05_2013__16_12_59__45.pdf"
+   ],
+   [
+    "Mississippi State Extension, Cicada exuviae",
+    "https://extension.msstate.edu/newsletters/bugs-eye-view/2019/cicada-exuviae-vol-5-no-21"
+   ],
+   [
+    "Texas Entomology, Giant Cicada",
+    "https://www.texasento.net/Cicada.htm"
+   ],
+   [
+    "GBIF, Quesada no Sul do Brasil",
+    "https://api.gbif.org/v1/occurrence/search"
+   ]
+  ]
+ },
+ "cutia": {
+  "chave": "Roedor de pernas finas, do porte de um coelho grande, sem rabo aparente e sem pintas, andando de dia no chão da mata.",
+  "partes": [
+   {
+    "nome": "Corpo e rabo",
+    "dica": "Mede de 42 a 57 cm e parece não ter rabo: ele tem só 1,4 a 3 cm. As pernas de trás são mais compridas que as da frente."
+   },
+   {
+    "nome": "Pelo sem pintas",
+    "dica": "Olhe o lado do corpo: o pelo mistura cinza, dourado e esverdeado, sem nenhuma fileira de pintas brancas. O traseiro é mais escuro."
+   },
+   {
+    "nome": "Jeito de comer",
+    "dica": "Pega sementes e frutos com as patas da frente e os manuseia com agilidade, sentada sobre as patas de trás."
+   },
+   {
+    "nome": "Pegada",
+    "dica": "A pata de trás marca 3 dedos paralelos, o do meio maior. A pegada tem cerca de 4 a 4,5 cm de comprimento por 2,5 a 3 cm de largura."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Paca",
+    "cientifico": "Cuniculus paca",
+    "diferenca": "A paca tem fileiras de pintas brancas nos lados, é bem mais pesada (5 a 15 kg) e sai à noite. A cutia não tem pintas, pesa até uns 4 kg e anda de dia."
+   },
+   {
+    "nome": "Preá",
+    "cientifico": "Cavia aperea",
+    "diferenca": "O preá é bem menor: 26 a 32 cm e no máximo 700 g. A cutia passa de 40 cm, pesa de 1,3 a 4 kg e tem pernas mais altas."
+   },
+   {
+    "nome": "Capivara",
+    "cientifico": "Hydrochoerus hydrochaeris",
+    "diferenca": "A capivara adulta passa de 1 m e de 35 kg, vive em grupo e perto da água. A cutia pesa até uns 4 kg e costuma estar só ou em par, na mata."
+   }
+  ],
+  "epoca": "De dia, principalmente no começo da manhã e no fim da tarde. Na mata com araucária, vale procurar na época do pinhão, de março a julho.",
+  "cuidado": "Não dê comida: isso atrai o bicho para perto de cães, carros e pessoas. Caçar, vender ou manter cutia sem autorização é crime.",
+  "fontes": [
+   [
+    "Guia de pegadas de mamíferos, RPPN Pró-Mata/PUCRS 2019",
+    "https://crabgrass.riseup.net/assets/679700/Guia-de-pegadas-de-mami%CC%81feros-do-Pro%CC%81-Mata-versa%CC%83o-para-celular.pdf"
+   ],
+   [
+    "Carvalho Jr & Luz 2008, Pegadas (EDUFPA)",
+    "https://livroaberto.ufpa.br/jspui/bitstream/prefix/146/1/Livro_Pegadas.pdf"
+   ],
+   [
+    "Ribeiro & Vieira 2014, Austral Ecology 39: 279-287",
+    "https://zendy.io/title/10.1111/aec.12077"
+   ],
+   [
+    "Forest fragmentation and selective logging affect the seed survival and recruitment of a relictual conifer, Forest Ecology and Management 408, 2018",
+    "https://repositorio.unesp.br/bitstream/11449/179300/1/2-s2.0-85032376429.pdf"
+   ],
+   [
+    "Dasyprocta azarae, Handbook of the Mammals of the World (Plazi)",
+    "https://tb.plazi.org/GgServer/html/515387FCFFC20D25FF66F441F7EFF831"
+   ],
+   [
+    "Cuniculus paca, Handbook of the Mammals of the World (Zenodo)",
+    "https://zenodo.org/records/6594729"
+   ],
+   [
+    "Lei nº 9.605/1998, arts. 29 e 29-A (este incluído pela Lei nº 15.587/2026)",
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "gralha-azul": {
+  "chave": "Gralha toda azul da barriga à ponta do rabo, com cabeça, garganta e alto do peito pretos. Nenhuma parte branca.",
+  "partes": [
+   {
+    "nome": "Barriga e ponta do rabo",
+    "dica": "É o teste que decide: na gralha-azul, a barriga e a ponta do rabo são azuis. Se aparecer branco ou creme, é a gralha-picaça."
+   },
+   {
+    "nome": "Capuz preto",
+    "dica": "O preto cobre a cabeça, a frente do pescoço e o alto do peito. Na testa há um topete curto e arrepiado."
+   },
+   {
+    "nome": "Olho",
+    "dica": "O olho é castanho-escuro e quase some no preto da cabeça. Macho e fêmea são iguais na cor."
+   },
+   {
+    "nome": "Voz e bando",
+    "dica": "Anda em grupos de umas 6 a 8 aves e grita um 'quiáá, quiáá' agudo. Tem pelo menos 14 chamados diferentes."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Gralha-picaça",
+    "cientifico": "Cyanocorax chrysops",
+    "diferenca": "A picaça tem peito, barriga e ponta do rabo brancos ou creme, olho amarelo e topete arredondado. A gralha-azul é azul por baixo, com olho escuro."
+   }
+  ],
+  "epoca": "No outono, quando os bandos juntam pinhões. A reprodução vai de outubro a março.",
+  "cuidado": "Não dê comida: isso atrai o bicho para perto de cães, carros e pessoas. Capturar ou manter gralha sem autorização é crime.",
+  "fontes": [
+   [
+    "WikiAves, gralha-azul",
+    "https://www.wikiaves.com.br/wiki/gralha-azul"
+   ],
+   [
+    "WikiAves, gralha-picaça",
+    "https://www.wikiaves.com.br/wiki/gralha-picaca"
+   ],
+   [
+    "Azure jay, Wikipedia",
+    "https://en.wikipedia.org/wiki/Azure_jay"
+   ],
+   [
+    "Plush-crested jay, Wikipedia",
+    "https://en.wikipedia.org/wiki/Plush-crested_jay"
+   ],
+   [
+    "Reinert & Bornschein 1998, Ornitologia Neotropical 9: 213-217",
+    "https://sora.unm.edu/sites/default/files/journals/on/v009n02/p0213-p0218.pdf"
+   ],
+   [
+    "Reportagem do portal UAI, 22/12/2026 (imprensa, último recurso)",
+    "https://www.uai.com.br/curiosidades/2026/12/22/uma-ave-azul-carrega-pinhoes-para-comer-longe-da-arvore-e-parte-desse-alimento-acaba-tendo-outro-destino/"
+   ],
+   [
+    "Uejima, Boesing & Anjos 2012, Wilson Journal of Ornithology 124",
+    "https://bioone.org/journals/The-Wilson-Journal-of-Ornithology/volume-124/issue-1/11-027.1/Breeding-and-Foraging-Variation-of-the-Plush-Crested-Jay-Cyanocorax/10.1676/11-027.1.full"
+   ],
+   [
+    "Forest fragmentation and selective logging affect the seed survival and recruitment of a relictual conifer, Forest Ecology and Management 408, 2018",
+    "https://repositorio.unesp.br/bitstream/11449/179300/1/2-s2.0-85032376429.pdf"
+   ],
+   [
+    "Tella et al. 2016, Scientific Reports 6: 31709",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4992845/"
+   ],
+   [
+    "Lei nº 9.605/1998, arts. 29 e 29-A (este incluído pela Lei nº 15.587/2026)",
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "quati": {
+  "chave": "Focinho comprido e móvel, rabo longo com anéis quase sempre em pé, andando de dia e muitas vezes em bando.",
+  "partes": [
+   {
+    "nome": "Focinho",
+    "dica": "É comprido, fino, virado para cima na ponta e muito flexível. Ele o enfia nas folhas do chão para achar comida."
+   },
+   {
+    "nome": "Rabo",
+    "dica": "Tem quase o tamanho do corpo e costuma ficar erguido. Os anéis podem ser bem marcados ou quase apagados, então não dependa só deles."
+   },
+   {
+    "nome": "Bando ou sozinho",
+    "dica": "Fêmeas e filhotes andam em bandos de até 30. O macho adulto vive quase sempre só: um quati grande e sozinho não é outra espécie."
+   },
+   {
+    "nome": "Pegada",
+    "dica": "Marca 5 dedos com unhas longas bem à frente. A pegada tem de 4 a 11 cm de comprimento, e a de trás é maior."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Mão-pelada",
+    "cientifico": "Procyon cancrivorus",
+    "diferenca": "Os dois têm rabo com anéis. O mão-pelada não tem o focinho comprido, usa máscara preta nos olhos, anda só e à noite, perto da água, e deixa pegada como mãozinha aberta."
+   },
+   {
+    "nome": "Irara",
+    "cientifico": "Eira barbara",
+    "diferenca": "A irara tem corpo escuro, cabeça mais clara e rabo comprido e peludo, sem anéis. O quati tem focinho longo e, em geral, rabo com anéis e erguido."
+   }
+  ],
+  "epoca": "De dia, o ano todo. À noite dorme nas árvores. Na época de acasalamento, os machos se juntam aos bandos.",
+  "cuidado": "Não dê comida nem tente tocar: quati acostumado com gente pode morder e arranhar. Se for mordido, lave com água e sabão e procure um posto de saúde.",
+  "fontes": [
+   [
+    "Animal Diversity Web, Nasua nasua",
+    "https://animaldiversity.org/accounts/Nasua_nasua/"
+   ],
+   [
+    "South American coati, Wikipedia",
+    "https://en.wikipedia.org/wiki/South_American_coati"
+   ],
+   [
+    "Nasua nasua, Handbook of the Mammals of the World (Plazi)",
+    "https://tb.plazi.org/GgServer/html/6A61FC4EFFAE014E19AAF3A36E11D5C1"
+   ],
+   [
+    "Animal Diversity Web, Procyon cancrivorus",
+    "https://animaldiversity.org/accounts/Procyon_cancrivorus/"
+   ],
+   [
+    "Carvalho Jr & Luz 2008, Pegadas (EDUFPA)",
+    "https://livroaberto.ufpa.br/jspui/bitstream/prefix/146/1/Livro_Pegadas.pdf"
+   ],
+   [
+    "Guia de pegadas de mamíferos, RPPN Pró-Mata/PUCRS 2019",
+    "https://crabgrass.riseup.net/assets/679700/Guia-de-pegadas-de-mami%CC%81feros-do-Pro%CC%81-Mata-versa%CC%83o-para-celular.pdf"
+   ],
+   [
+    "Animal Diversity Web, Eira barbara",
+    "https://animaldiversity.org/accounts/Eira_barbara"
+   ],
+   [
+    "Tribuna de Minas, sobre mordida de quati (imprensa)",
+    "https://tribunademinas.com.br/?p=560427"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "papagaio-de-peito-roxo": {
+  "chave": "Papagaio verde de peito arroxeado que parece escamado, com vermelho só na testa e na base do bico.",
+  "partes": [
+   {
+    "nome": "Peito",
+    "dica": "As penas são roxas com borda escura e formam um desenho de escamas. A intensidade muda de ave para ave."
+   },
+   {
+    "nome": "Testa e bico",
+    "dica": "O vermelho fica na testa, entre o olho e o bico e na base do bico, que tem a ponta clara. Ele não dá a volta no olho."
+   },
+   {
+    "nome": "Nuca",
+    "dica": "Atrás do pescoço há penas azuladas, alongadas e de borda escura, que lembram uma gola."
+   },
+   {
+    "nome": "Tamanho e sexo",
+    "dica": "Tem cerca de 35 cm. Macho e fêmea são iguais, e o filhote já mostra peito roxo e testa vermelha por volta de 28 dias."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Papagaio-charão",
+    "cientifico": "Amazona pretrei",
+    "diferenca": "No charão, o vermelho forma uma máscara em volta dos olhos e aparece no encontro da asa. O bico é amarelado e o peito é verde, sem escamas roxas."
+   },
+   {
+    "nome": "Papagaio-verdadeiro",
+    "cientifico": "Amazona aestiva",
+    "diferenca": "O verdadeiro tem amarelo na cabeça, azul na testa e bico preto. O peito-roxo tem testa vermelha, bico avermelhado e nada de amarelo na cara."
+   },
+   {
+    "nome": "Maitaca-verde",
+    "cientifico": "Pionus maximiliani",
+    "diferenca": "A maitaca é menor (25 a 29 cm), com bico amarelado e vermelho embaixo do rabo. Ela pode ter faixa roxa abaixo do pescoço: confira o bico e a testa."
+   }
+  ],
+  "epoca": "Ao amanhecer e ao entardecer, quando sai e volta ao dormitório. Num dormitório do oeste de SC, os bandos foram maiores de janeiro a maio.",
+  "cuidado": "Não compre papagaio sem origem legal. O tráfico é crime, com pena maior para espécie ameaçada. Se achar um ninho, não mexa nem divulgue o local.",
+  "fontes": [
+   [
+    "Manual de identificação dos papagaios, PAN Papagaios/ICMBio 2021",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-papagaios/2-ciclo/produtos/2021-pan-papagaios-manual-de-identificacao-dos-papagaios-do-programa-papagaios-do-brasil.pdf"
+   ],
+   [
+    "WikiAves, papagaio-de-peito-roxo",
+    "https://www.wikiaves.com.br/wiki/papagaio-de-peito-roxo"
+   ],
+   [
+    "WikiAves, papagaio-charão",
+    "https://www.wikiaves.com.br/wiki/papagaio-charao"
+   ],
+   [
+    "WikiAves, maitaca-verde",
+    "https://www.wikiaves.com.br/wiki/maitaca-verde"
+   ],
+   [
+    "Vinaceous-breasted amazon, Wikipedia",
+    "https://en.wikipedia.org/wiki/Vinaceous-breasted_amazon"
+   ],
+   [
+    "Red-spectacled amazon, Wikipedia",
+    "https://en.wikipedia.org/wiki/Red-spectacled_amazon"
+   ],
+   [
+    "Zulian et al. 2022, Ornitología Neotropical 33: 89-95",
+    "https://ornneo.journals.publicknowledgeproject.org/index.php/ornneo/article/download/647/617/6599"
+   ],
+   [
+    "((o))eco, prêmio ao projeto de reintrodução (imprensa ambiental)",
+    "https://www.oeco.org.br/wp-content/uploads/wp-post-to-pdf-enhanced-cache/1/reintroducao-do-ameacado-papagaio-de-peito-roxo-leva-premio-ambiental.pdf"
+   ],
+   [
+    "Lei nº 9.605/1998, arts. 29 e 29-A (este incluído pela Lei nº 15.587/2026)",
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "saira-sete-cores": {
+  "chave": "Passarinho de cabeça azul-turquesa, nuca verde-limão e alaranjado vivo acima do rabo, sem faixa vermelha no pescoço.",
+  "partes": [
+   {
+    "nome": "Cabeça e nuca",
+    "dica": "A cabeça e o queixo são turquesa. Logo atrás vem uma faixa verde-amarelada clara, na nuca e nos lados do pescoço."
+   },
+   {
+    "nome": "Costas do macho",
+    "dica": "O macho adulto tem o alto das costas todo preto. Na fêmea, as costas são esverdeadas, com ar de escamas, e as cores são mais apagadas."
+   },
+   {
+    "nome": "Mancha acima do rabo",
+    "dica": "Quando a ave vira de costas, procure o amarelo-alaranjado logo acima do rabo. No jovem ele falta ou é fraco."
+   },
+   {
+    "nome": "Onde olhar",
+    "dica": "Tem uns 13,5 cm. Busca comida entre 9 e 25 m de altura, com acrobacias, em casal ou grupo. Também visita frutas em quintais."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Saíra-militar",
+    "cientifico": "Tangara cyanocephala",
+    "diferenca": "A militar tem faixa vermelha viva em volta do pescoço (mais canela na fêmea) e corpo verde. Na sete-cores, a nuca é verde-limão. As duas andam juntas."
+   },
+   {
+    "nome": "Saíra-preciosa",
+    "cientifico": "Tangara preciosa",
+    "diferenca": "A preciosa tem a cabeça marrom-clara, também na fêmea, e corpo esverdeado. Se a cabeça for turquesa, é a sete-cores."
+   }
+  ],
+  "epoca": "",
+  "cuidado": "Capturar ou manter em gaiola sem autorização é crime. Prefira plantar árvores nativas de frutos pequenos a pôr comida.",
+  "fontes": [
+   [
+    "WikiAves, saíra-sete-cores",
+    "https://www.wikiaves.com.br/wiki/saira-sete-cores"
+   ],
+   [
+    "WikiAves, saíra-militar",
+    "https://www.wikiaves.com.br/wiki/saira-militar"
+   ],
+   [
+    "WikiAves, saíra-preciosa",
+    "https://www.wikiaves.com.br/wiki/saira-preciosa"
+   ],
+   [
+    "BirdForum, Green-headed Tanager",
+    "https://www.birdforum.net/opus/Green-headed_Tanager"
+   ],
+   [
+    "Lei nº 9.605/1998, arts. 29 e 29-A (este incluído pela Lei nº 15.587/2026)",
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "tucano-de-bico-verde": {
+  "chave": "Tucano de bico esverdeado com risca preta na base, papo amarelo e barriga vermelha.",
+  "partes": [
+   {
+    "nome": "Bico",
+    "dica": "É verde a verde-amarelado, com uma linha preta em pé onde encosta na cara. Os dentinhos da borda são vermelhos."
+   },
+   {
+    "nome": "Papo e barriga",
+    "dica": "Garganta e peito são amarelos. Embaixo vem uma área vermelha grande, que desce pela barriga."
+   },
+   {
+    "nome": "Pele do olho",
+    "dica": "A pele sem penas em volta do olho mistura vermelho, azul e verde-amarelado."
+   },
+   {
+    "nome": "Tamanho e sexo",
+    "dica": "Tem de 42 a 48 cm, com boa parte no bico. Macho e fêmea têm as mesmas cores, mas o bico dela é mais curto."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Tucano-de-bico-preto",
+    "cientifico": "Ramphastos vitellinus",
+    "diferenca": "Olhe o bico: neste é preto com faixa amarela na base. No bico-verde é esverdeado com risca preta. Os dois podem andar juntos, até na Ilha de SC."
+   },
+   {
+    "nome": "Tucanuçu",
+    "cientifico": "Ramphastos toco",
+    "diferenca": "O tucanuçu é maior (uns 56 cm), com bico laranja de ponta preta e papo branco. O bico-verde tem papo amarelo e barriga vermelha."
+   }
+  ],
+  "epoca": "De dia, nas copas. No sul, parte das aves desce para áreas mais baixas no inverno, o que ajuda a vê-las perto do litoral.",
+  "cuidado": "Não dê comida: isso atrai o bicho para perto de cães, carros e pessoas. Comprar ou manter tucano sem autorização é crime.",
+  "fontes": [
+   [
+    "WikiAves, tucano-de-bico-verde",
+    "https://www.wikiaves.com.br/wiki/tucano-de-bico-verde"
+   ],
+   [
+    "Red-breasted toucan, Wikipedia",
+    "https://en.wikipedia.org/wiki/Red-breasted_toucan"
+   ],
+   [
+    "WikiAves, tucano-de-bico-preto",
+    "https://www.wikiaves.com.br/wiki/tucano-de-bico-preto"
+   ],
+   [
+    "WikiAves, tucanuçu",
+    "https://www.wikiaves.com.br/wiki/tucanucu"
+   ],
+   [
+    "Lei nº 9.605/1998, arts. 29 e 29-A (este incluído pela Lei nº 15.587/2026)",
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "tamandua-mirim": {
+  "chave": "Bicho amarelado de focinho fino e comprido, em geral com colete preto e rabo pelado na ponta.",
+  "partes": [
+   {
+    "nome": "Colete preto",
+    "dica": "No sul costuma ser bem marcado, dos ombros ao traseiro, sobre pelo amarelo-claro. Pode ser parcial ou faltar, então confira o focinho."
+   },
+   {
+    "nome": "Focinho e rabo",
+    "dica": "A cabeça é fina e alongada, com boca pequena. O rabo é grosso, quase do tamanho do corpo, sem pelo embaixo e na ponta, e agarra galhos."
+   },
+   {
+    "nome": "Garras e pegada",
+    "dica": "São 4 garras na mão e 5 na pata de trás. A mão pisa de lado, virada para dentro, e a garra marca um risco curvo. O pé lembra o de uma criança."
+   },
+   {
+    "nome": "Defesa",
+    "dica": "Se assustado, fica em pé apoiado nas pernas e no rabo, de braços abertos. Também pode soltar cheiro forte. É aviso, não convite para abraço."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Tamanduá-bandeira",
+    "cientifico": "Myrmecophaga tridactyla",
+    "diferenca": "O bandeira chega a 2,20 m e tem rabo enorme, de pelos longos. O mirim fica entre 0,85 e 1,40 m, com rabo fino de ponta pelada. Em SC, só o mirim é esperado."
+   },
+   {
+    "nome": "Irara",
+    "cientifico": "Eira barbara",
+    "diferenca": "A irara é o contrário nas cores: corpo escuro e cabeça mais clara, com rabo comprido e peludo. O mirim tem focinho em tubo e rabo pelado na ponta."
+   }
+  ],
+  "epoca": "Mais à noite e no crepúsculo, mas às vezes aparece de dia. Descansa em ocos de árvores e tocas.",
+  "cuidado": "Não encurrale nem toque: as garras ferem. Segure os cães e dirija devagar perto da mata, porque atropelamento e cães são ameaças para ele.",
+  "fontes": [
+   [
+    "Animal Diversity Web, Tamandua tetradactyla",
+    "https://animaldiversity.org/accounts/Tamandua_tetradactyla"
+   ],
+   [
+    "Museu de Zoologia João Moojen/UFV, Bicho da Vez nº 23",
+    "https://museudezoologia.ufv.br/wp-content/uploads/2021/03/edicao23.pdf"
+   ],
+   [
+    "IUCN Anteater, Sloth and Armadillo Specialist Group, Southern tamandua",
+    "https://www.xenarthrans.org/species/anteaters/southern-tamandua/"
+   ],
+   [
+    "Carvalho Jr & Luz 2008, Pegadas (EDUFPA)",
+    "https://livroaberto.ufpa.br/jspui/bitstream/prefix/146/1/Livro_Pegadas.pdf"
+   ],
+   [
+    "Guia de pegadas de mamíferos, RPPN Pró-Mata/PUCRS 2019",
+    "https://crabgrass.riseup.net/assets/679700/Guia-de-pegadas-de-mami%CC%81feros-do-Pro%CC%81-Mata-versa%CC%83o-para-celular.pdf"
+   ],
+   [
+    "ICMBio, ficha de Myrmecophaga tridactyla",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/programa-de-manejo-populacional/tamandua-bandeira/ficha-myrmecophaga-tridactyla.pdf"
+   ],
+   [
+    "Instituto Pró-Carnívoros, irara",
+    "https://procarnivoros.org.br/?p=4605"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ },
+ "bugio-ruivo": {
+  "chave": "Macaco grande e calmo, de ronco grave e contínuo. O macho adulto é ruivo; fêmeas e filhotes são escuros.",
+  "partes": [
+   {
+    "nome": "Cor de cada um",
+    "dica": "Só o macho adulto é ruivo vivo. Fêmeas e filhotes vão do marrom-escuro ao preto. Um grupo com as duas cores é ótimo sinal."
+   },
+   {
+    "nome": "Ronco",
+    "dica": "É um rugido grave e contínuo, não um guincho. No Paraná, durou em média 13 minutos, quase sempre feito pelo macho principal."
+   },
+   {
+    "nome": "Rabo",
+    "dica": "O rabo comprido segura galhos como outra mão. Tem até uns 75 cm, tanto quanto ou mais que o corpo."
+   },
+   {
+    "nome": "Grupo e ritmo",
+    "dica": "Vive em grupos pequenos, em geral de 4 a 5, e descansa muito, ainda mais depois de comer folhas."
+   }
+  ],
+  "parecidas": [
+   {
+    "nome": "Bugio-preto",
+    "cientifico": "Alouatta caraya",
+    "diferenca": "Aqui as cores se invertem: no bugio-preto, o macho adulto é preto e a fêmea é clara, amarelada. No ruivo, o macho é ruivo e a fêmea é escura."
+   },
+   {
+    "nome": "Macaco-prego",
+    "cientifico": "Sapajus nigritus",
+    "diferenca": "O macaco-prego é menor (2,6 a 4,8 kg) e tem dois topetes na cabeça, como chifrinhos. O bugio não tem topetes, em geral é mais pesado e ronca grave."
+   },
+   {
+    "nome": "Muriqui-do-sul",
+    "cientifico": "Brachyteles arachnoides",
+    "diferenca": "O muriqui é bege, maior e de braços muito longos. Vive do Paraná para o norte, sem registro em SC. Por aqui, macaco grande e ruivo é bugio."
+   }
+  ],
+  "epoca": "De dia. Num estudo no Paraná, os roncos foram mais comuns à tarde, entre 15h e 17h, e no verão.",
+  "cuidado": "Bugio não passa febre amarela para gente: quem transmite é o mosquito. Nunca machuque. Se achar um doente ou morto, não toque e avise a saúde do município.",
+  "fontes": [
+   [
+    "ICMBio, Programa de Manejo Populacional de Alouatta guariba, 2026",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/programa-de-manejo-populacional/pmp-do-bugio-ruivo/programa_manejo_alouatta_guariba_atualizado_03_2026.pdf"
+   ],
+   [
+    "Estudo genético em Frontiers in Genetics, 2024 (fgene.2024.1453005)",
+    "https://frontiersin.org/journals/genetics/articles/10.3389/fgene.2024.1453005/full"
+   ],
+   [
+    "ICMBio, ficha de Alouatta guariba clamitans",
+    "https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/primatas-brasileiros/arquivos/fichas_primatas/ATELIDAE/ficha_alouatta_guariba_clamitans.pdf"
+   ],
+   [
+    "Estudo do CEPESBI/Projeto Bugio/FURB sobre o ato de se coçar",
+    "https://primate.socgen.ucla.edu/index.php/multivitaminic/article/download/46/6/63"
+   ],
+   [
+    "Neotropical Primates, estudo no Paraná",
+    "https://primate.socgen.ucla.edu/index.php/multivitaminic/article/download/537/490/1041"
+   ],
+   [
+    "Agência FAPESP, 2026",
+    "https://agencia.fapesp.br/58616"
+   ],
+   [
+    "Animal Diversity Web, Alouatta caraya",
+    "https://animaldiversity.org/accounts/Alouatta_caraya/"
+   ],
+   [
+    "Black capuchin, Wikipedia",
+    "https://en.wikipedia.org/wiki/Black_capuchin"
+   ],
+   [
+    "Sapajus nigritus, Handbook of the Mammals of the World (Plazi)",
+    "https://tb.plazi.org/GgServer/html/560F8786B72C285E0806FE6C38E5F354"
+   ],
+   [
+    "ICMBio, ficha de Brachyteles arachnoides",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/programa-de-manejo-populacional/muriqui-do-sul/ficha-brachyteles-arachnoides.pdf"
+   ],
+   [
+    "Ministério da Saúde, Nota Técnica nº 86/2026",
+    "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2026/nota-tecnica-no-86-2026.pdf"
+   ],
+   [
+    "Lei nº 9.605/1998, arts. 29 e 29-A (este incluído pela Lei nº 15.587/2026)",
+    "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+   ],
+   [
+    "Resolução CONSEMA nº 315, de 26/06/2026 (lista de fauna ameaçada de SC)",
+    "https://www.ima.sc.gov.br/wp-content/uploads/2026/08/RESOLUCAO-CONSEMA-No-315-%E2%80%93-Atualiza-a-Lista-Oficial-de-Especies-da-Fauna-Ameacadas-de-Extincao-no-Estado-de-Santa-Catarina-e-da-outras-providencias.pdf"
+   ],
+   [
+    "Portaria MMA nº 1.704, de 16/06/2026 (lista nacional de fauna ameaçada)",
+    "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+   ]
+  ]
+ }
+}

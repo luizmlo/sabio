@@ -292,7 +292,7 @@ const LOCAL = { serra: 'na serra', litoral: 'no litoral' };
 const encontros = new Map<string, Set<string>>();
 /** descobertas cuja ficha ainda não foi aberta */
 const novas = new Set<string>();
-const abrirCaderno = criarCaderno(el<HTMLDialogElement>('dlg-caderno'), el('caderno'), base, () => encontros, novas);
+const abrirCaderno = criarCaderno(el<HTMLDialogElement>('dlg-caderno'), el('caderno'), el('barra-caderno'), base, () => encontros, novas);
 
 const vivosEm = (d: Desafio, e: Estado, n: number, num: number) =>
   presentes(areaDe(n, num), e.a.length, d.c.length, e.x.length);
