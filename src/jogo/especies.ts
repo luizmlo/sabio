@@ -158,5 +158,26 @@ export function presentes(a: Area, achadas: number, total: number, raras: number
     bichos: total > 0 && achadas >= total ? [a.bicho] : [],
   };
 }
+
+export interface Meta {
+  especie: Especie; voltou: boolean;
+  /** quantas palavras (comuns ou raras) ainda faltam */ faltam: number;
+  /** quanto do caminho desde a meta anterior já foi andado, de 0 a 1 */ andado: number;
+}
+/** As oito espécies da área, com o que falta para cada uma voltar. */
+export function metas(a: Area, achadas: number, total: number, raras: number): Meta[] {
+  const trilha = (lista: Especie[], alvos: number[], tem: number) => lista.map((especie, i) => {
+    const antes = i ? alvos[i - 1] : 0;
+    return {
+      especie, voltou: tem >= alvos[i], faltam: Math.max(0, alvos[i] - tem),
+      andado: Math.min(1, Math.max(0, (tem - antes) / (alvos[i] - antes))),
+    };
+  });
+  return [
+    ...trilha(a.plantas, PARTE_PLANTAS.map((t) => Math.floor(t * total) + 1), achadas),
+    ...trilha(a.insetos, RARAS_INSETOS, raras),
+    ...trilha([a.bicho], [total], achadas),
+  ];
+}
 export type Presentes = ReturnType<typeof presentes>;
 export const todas = (p: Presentes) => [...p.plantas, ...p.insetos, ...p.bichos];

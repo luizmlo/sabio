@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 
 SAIDA = Path(__file__).resolve().parent.parent / "public/especies"
 CONTORNO = (38, 46, 44, 255)
+CREME = (255, 251, 232, 255)
 OLHO, BOCHECHA = "#262e2c", "#f58fa0"
 MATA = ("#235c3c", "#36844c", "#62b058")
 CLARO = ("#3d7f3a", "#62a942", "#9bd05a")
@@ -60,7 +61,7 @@ class Tela:
         self.px(x - 1, y + 2, BOCHECHA)
         self.px(x + vao + 2, y + 2, BOCHECHA)
 
-    def fim(self):
+    def fim(self, contorno=CONTORNO):
         """Contorno escuro de um pixel, para ler bem sobre qualquer fundo."""
         g = Image.new("RGBA", (self.w + 2, self.h + 2))
         g.paste(self.im, (1, 1))
@@ -72,19 +73,19 @@ class Tela:
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     a, b = x + dx, y + dy
                     if 0 <= a < g.width and 0 <= b < g.height and g.getpixel((a, b))[3]:
-                        fora.putpixel((x, y), CONTORNO)
+                        fora.putpixel((x, y), contorno)
                         break
         return fora.crop(fora.getbbox())
 
 
-def mapa(texto, cores):
+def mapa(texto, cores, contorno=CONTORNO):
     ls = [l for l in texto.strip("\n").split("\n")]
     t = Tela(max(map(len, ls)), len(ls))
     for y, l in enumerate(ls):
         for x, c in enumerate(l):
             if c not in " .":
                 t.px(x, y, cores[c])
-    return t.fim()
+    return t.fim(contorno)
 
 
 # ---------- flora da serra ----------
@@ -315,6 +316,24 @@ def jucara():
     t.copa(26, 14, 6, 5, MATA, 3)
     t.rosto(24, 13)
     return t.fim()
+
+
+def livro():
+    return mapa("""
+.vvvvvvvvvvv..
+vVVVVVVVVVVVp.
+vVVVVVVVVVVVp.
+vVVVVggVVVVVp.
+vVVVggGGgVVVp.
+vVVggGGgGVVVp.
+vVVgGGgGGVVVp.
+vVVVGgGGVVVVp.
+vVVVVgVVVVVVp.
+vVVVVgVVVVVVp.
+vVVVVVVVVVVVp.
+vvvvvvvvvvvvp.
+.pppppppppppp.
+""", {"v": "#8f3f2c", "V": "#c9623f", "p": "#fff3dc", "g": "#2f7d46", "G": "#93d169"})
 
 
 def muda():
@@ -641,6 +660,107 @@ wWWw...k
 """, {"g": "#5f9a4c", "G": "#a3cf6d", "k": "#3d5a35", "r": "#e2603c", "e": OLHO, "w": "#a9cfd8", "W": "#e3f4f6"})
 
 
+# ---------- marca ----------
+CARA = """
+....BBBBBBB....
+..BBBBBBBBBBB..
+.BBBFFFFFFFBBB.
+.BBFkkkFkkkFBB.
+BBFkwwwkwwwkFBB
+BBFkwekFkwekFBB
+BBFkwekFkwekFBB
+BBFFkkkFkkkFFBB
+bbFccFFFFFccFbb
+bbFFFkFFFkFFFbb
+.bbFFFkkkFFFbb.
+.bbbFFFFFFFbbb.
+..bbbbbbbbbbb..
+....bbbbbbb....
+"""
+CORES_MARCA = {"s": "#1d4a33", "B": "#36944f", "b": "#287340", "l": "#4da656", "L": "#a5dd70", "t": "#287340",
+               "F": "#ffe9a6", "k": "#262e2c", "w": "#ffffff", "e": "#262e2c", "c": BOCHECHA}
+
+
+def lado_a_lado(blocos, vao=1):
+    """Junta desenhos em ASCII alinhados pela base."""
+    bs = [b.strip("\n").split("\n") for b in blocos]
+    alto = max(map(len, bs))
+    bs = [["." * len(b[0])] * (alto - len(b)) + b for b in bs]
+    return "\n".join(("." * vao).join(b[y] for b in bs) for y in range(alto))
+
+
+def marca():
+    return mapa(lado_a_lado(["""
+..sssssss
+.ssssssss
+sss......
+sss......
+ssssssss.
+.ssssssss
+......sss
+......sss
+ssssssss.
+sssssss..
+""", """
+.sssssss.
+.ssssssss
+......sss
+......sss
+.ssssssss
+sssssssss
+sss...sss
+sss...sss
+sssssssss
+.ssssssss
+""", """
+BBBBBBBB..
+BBBBBBBBB.
+BBB...BBBB
+BBB....BBB
+BBB...BBBB
+BBBBBBBBB.
+BBBBBBBBB.
+bbb...bbbb
+bbb....bbb
+bbb....bbb
+bbb...bbbb
+bbbbbbbbbb
+bbbbbbbbb.
+bbbbbbbb..
+""", """
+lll...lll
+lLLl.lLLl
+.lLLtLLl.
+..llttl..
+....t....
+.BBBBBBB.
+.BBBBBBB.
+...BBB...
+...BBB...
+...BBB...
+...BBB...
+...bbb...
+...bbb...
+...bbb...
+...bbb...
+...bbb...
+...bbb...
+.bbbbbbb.
+.bbbbbbb.
+""", CARA], 2), CORES_MARCA, CREME)
+
+
+def icone():
+    broto = """
+..lll.....lll..
+.lLLLl...lLLLl.
+..lLLLltlLLLl..
+...llll.llll...
+.......t.......
+"""
+    return mapa(broto.replace("llll.llll", "lllltllll").strip("\n") + "\n" + CARA.strip("\n"), CORES_MARCA, CREME)
+
+
 ESPECIES = {
     "bracatinga": bracatinga, "xaxim": xaxim, "erva-mate": erva_mate, "goiabeira-serrana": goiabeira,
     "imbuia": imbuia, "araucaria": araucaria,
@@ -650,7 +770,7 @@ ESPECIES = {
     "saira-sete-cores": saira, "tucano-de-bico-verde": tucano, "tamandua-mirim": tamandua, "bugio-ruivo": bugio,
     "borboleta-morfo": borboleta, "jatai": jatai, "formiga-da-embauba": formiga, "vaga-lume": vagalume,
     "donzelinha": donzelinha, "louva-a-deus": louva, "bicho-pau": bicho_pau, "cigarra": cigarra,
-    "muda": muda,
+    "muda": muda, "caderno": livro, "marca": marca, "icone": icone,
 }
 
 if __name__ == "__main__":

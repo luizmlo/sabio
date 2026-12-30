@@ -1,3 +1,3 @@
 import { defineConfig } from 'astro/config';
 
-export default defineConfig({ base: '/sabetudo', trailingSlash: 'ignore' });
+export default defineConfig({ base: '/sabio', trailingSlash: 'ignore' });

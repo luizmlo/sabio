@@ -18,7 +18,7 @@ function no<K extends keyof HTMLElementTagNameMap>(tag: K, classe = '', texto = 
   return e;
 }
 
-export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, base: string, encontros: () => Map<string, Set<string>>) {
+export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, base: string, encontros: () => Map<string, Set<string>>, novas: Set<string>) {
   const vezes = (id: string) => encontros().get(id)?.size ?? 0;
   const mostrar = (...nos: Node[]) => {
     corpo.replaceChildren(...nos);
@@ -40,6 +40,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, base: s
   const cartao = (e: Especie, voltar: () => void) => {
     const b = botao('cartao', '', () => ficha(e, voltar));
     b.dataset.especie = e.id;
+    if (novas.has(e.id)) b.append(no('em', 'selo', 'Nova'));
     b.append(arte(e), no('span', '', vezes(e.id) ? e.nome : 'Não descoberta'));
     return b;
   };
@@ -63,6 +64,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, base: s
 
   function ficha(e: Especie, voltar: () => void) {
     const n = vezes(e.id);
+    novas.delete(e.id);
     const topo = no('div', 'ficha-topo');
     const moldura = no('div', 'moldura');
     moldura.append(arte(e));

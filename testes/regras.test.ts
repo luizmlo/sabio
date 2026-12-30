@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { avaliar, cabe, chave, desafioDoDia, juntar, lerProgresso, novoEstado } from '../src/jogo/regras.ts';
 
-import { ESPECIES, GRUPOS, areaDe, presentes, todas } from '../src/jogo/especies.ts';
+import { ESPECIES, GRUPOS, areaDe, metas, presentes, todas } from '../src/jogo/especies.ts';
 
 const indice = JSON.parse(readFileSync('src/dados/anagramas.json', 'utf8'));
 const d = { l: 'oarmocd', c: ['roça/roca', 'cordão'], r: ['açor'] };
@@ -76,4 +76,26 @@ test('a área se recupera aos poucos', () => {
   assert.equal(presentes(a, 2, 20, 1).insetos.length, 1);
   assert.equal(presentes(a, 19, 20, 0).bichos.length, 0);
   assert.equal(presentes(a, 20, 20, 0).bichos.length, 1);
+});
+
+test('as metas mostradas batem com as espécies que voltam', () => {
+  for (const total of [12, 20, 25, 57, 80]) for (let achadas = 0; achadas <= total; achadas++) {
+    const a = areaDe(8, achadas), raras = achadas % 12;
+    const lista = metas(a, achadas, total, raras);
+    assert.deepEqual(lista.filter((m) => m.voltou).map((m) => m.especie.id), todas(presentes(a, achadas, total, raras)).map((e) => e.id));
+    assert.ok(lista.every((m) => m.voltou === (m.faltam === 0) && m.andado >= 0 && m.andado <= 1));
+  }
+});
+
+test('quase toda palavra comum tem significado', () => {
+  let tem = 0, total = 0;
+  const cache = new Map<string, Record<string, string[][]>>();
+  for (let b = 0; b < 20; b++) for (const x of JSON.parse(readFileSync(`public/dados/anagramas/7-${b}.json`, 'utf8'))) for (const w of x.c) {
+    const p = w.split('/')[0], g = chave(w).slice(0, 2);
+    if (!cache.has(g)) cache.set(g, existsSync(`public/dados/significados/${g}.json`) ? JSON.parse(readFileSync(`public/dados/significados/${g}.json`, 'utf8')) : {});
+    const ls = cache.get(g)![p];
+    total++;
+    if (ls) { tem++; assert.ok(ls.length <= 2 && ls.every(([, d]) => d.length > 2 && d.length <= 152), p); }
+  }
+  assert.ok(tem / total > 0.95, `${tem}/${total}`);
 });

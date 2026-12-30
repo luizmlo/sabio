@@ -1,6 +1,7 @@
-# Sabetudo
+# Sabio
 
-Site estático de jogos em português. O primeiro jogo é o de anagramas.
+saBIO, de sábio e de biologia: um jogo de anagramas em que cada palavra ajuda a
+restaurar um pedaço da Mata Atlântica catarinense.
 
     npm install
     npm run dev      # desenvolvimento
@@ -20,4 +21,10 @@ Gerar os desafios de novo muda a numeração e invalida o progresso salvo.
 - [PortiLexicon-UD](https://github.com/LuceleneL/PortiLexicon-UD), MIT, © 2023 Lucelene Lopes.
 - [fserb/pt-br](https://github.com/fserb/pt-br), © 2021 Fernando Serboncini, MIT.
 
-Os textos das licenças estão em `licencas/`.
+- Significados: [Wikcionário](https://pt.wiktionary.org/), extraído por
+  [kaikki.org](https://kaikki.org/) / wiktextract. Os arquivos de `public/dados/significados/`
+  são resumos desses verbetes e seguem a licença
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br). São gerados por
+  `scripts/gerar_significados.py`.
+
+Os textos das outras licenças estão em `licencas/`.

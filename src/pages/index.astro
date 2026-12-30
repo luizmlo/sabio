@@ -10,10 +10,10 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anagramas | Sabetudo</title>
-    <meta name="description" content="Forme todas as palavras possíveis com as letras do desafio." />
+    <title>Sabio: anagramas na Mata Atlântica</title>
+    <meta name="description" content="Ache palavras, restaure a mata e descubra as espécies da Mata Atlântica catarinense." />
     <meta name="theme-color" content="#8fd3ec" />
-    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}especies/icone.png`} type="image/png" />
   </head>
   <body data-base={import.meta.env.BASE_URL}>
     <main>
@@ -21,15 +21,16 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
         <div class="palco">
         <canvas id="cena" role="img" aria-label="Área em regeneração"></canvas>
         <header>
-          <h1>
-            <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}especies/muda.png`} alt="" width="28" height="24" />
-            Sabetudo
-          </h1>
+          <h1><img src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}especies/marca.png`} alt="Sabio" /></h1>
           <nav aria-label="Quantidade de letras">
             {niveis.map((n) => <button type="button" data-nivel={n} aria-label={`${n} letras`}>{n}</button>)}
             <span aria-hidden="true">letras</span>
           </nav>
         </header>
+        <button type="button" id="abrir-caderno">
+          <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}especies/caderno.png`} alt="" />
+          <span>Caderno <b id="colecao"></b></span>
+        </button>
         <button type="button" id="descoberta" hidden></button>
         </div>
 
@@ -47,9 +48,8 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
 
         <footer>
           <button type="button" id="hoje">Desafio do dia</button>
-          <button type="button" id="outro">Outro desafio</button>
+          <button type="button" id="outro">Próxima área</button>
           <button type="button" id="relogio">Jogar em 5 minutos</button>
-          <button type="button" id="abrir-caderno">Caderno</button>
           <button type="button" id="abrir-progresso">Progresso</button>
         </footer>
       </section>
@@ -63,11 +63,17 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
             <button type="button" id="copiar">Copiar resultado</button>
           </div>
         </div>
+        <section id="area" aria-label="Espécies desta área">
+          <ul id="metas"></ul>
+          <p id="proxima"></p>
+        </section>
         <div id="grupos"></div>
         <div id="raras"></div>
-        <p class="rodape">Clique em uma palavra achada para ver o significado no Dicio.</p>
+        <p class="rodape">Passe o mouse em uma palavra para ver o significado. Clique para abrir no Dicio.</p>
       </section>
     </main>
+
+    <div id="balao" role="tooltip" hidden><div class="balao-corpo"></div></div>
 
     <dialog id="dlg-desistir" aria-labelledby="t-desistir">
       <form method="dialog">
@@ -92,6 +98,15 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
       </form>
     </dialog>
 
+    <dialog id="dlg-restaurada" aria-labelledby="t-restaurada">
+      <h2 id="t-restaurada">Área restaurada!</h2>
+      <div id="restaurada"></div>
+      <div class="botoes">
+        <button type="button" id="seguir" autofocus>Continuar atrás das raras</button>
+        <button type="button" id="proxima-area" class="forte">Próxima área</button>
+      </div>
+    </dialog>
+
     <dialog id="dlg-caderno" aria-label="Caderno de campo">
       <div id="caderno"></div>
       <div class="botoes"><button type="button" id="fechar-caderno" class="forte">Fechar</button></div>
@@ -112,6 +127,8 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
       </div>
       <p class="creditos">
         Palavras: <a href="https://github.com/LuceleneL/PortiLexicon-UD">PortiLexicon-UD</a>{' e '}<a href="https://github.com/fserb/pt-br">fserb/pt-br</a>.
+        Significados: <a href="https://pt.wiktionary.org/">Wikcionário</a>, via <a href="https://kaikki.org/">kaikki.org</a>,
+        resumidos e sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.
       </p>
     </dialog>
 
