@@ -1609,23 +1609,18 @@ def algodoeiro_fruto():
 
 def mare_pinca():
     t = T()
-    t.elipse(14, 24, 13, 13, "#d9482f"); t.elipse(11, 19, 7, 5, "#ff8a62")
-    t.poli([(17, 12), (31, 5), (43, 14), (30, 13), (22, 20)], "#f3e3d0"); t.poli([(20, 27), (31, 27), (43, 17), (38, 31), (22, 37)], "#f3e3d0")
-    t.linha((6, 22, 21, 17), "#7a2a1e", 2); t.linha((8, 23, 19, 19), LAMA)
-    for x in (27, 32):
+    t.elipse(10, 21, 10, 8, "#d9482f"); t.elipse(8, 18, 6, 3, "#ff8a62")
+    t.poli([(14, 14), (24, 9), (34, 10), (43, 18), (33, 14), (24, 14), (18, 20)], "#f3e3d0")
+    t.poli([(16, 23), (25, 25), (34, 24), (43, 20), (35, 28), (25, 30), (13, 28)], "#f3e3d0")
+    t.linha((4, 22, 15, 18), "#7a2a1e", 2); t.linha((6, 22, 13, 19), LAMA)
+    for x in (24, 29):
         t.px(x, 14, "#a88a72"); t.px(x + 1, 25, "#a88a72")
     return t
 
 
 def mare_femea():
-    im = ESPECIES["chama-mare"]()
-    f = im.copy()
-    for y in range(11):         # a fêmea não tem a pinça grande
-        for x in range(13 if y < 4 else 12 if y < 7 else 8):
-            f.putpixel((x, y), (0, 0, 0, 0))
-    t = Tela(9, 7)
-    pinca(t, 4, 5, 3, "#e39a52", "#ffc98a")
-    return juntos((im, 0, 0), (f, 14, 18), (t.fim(), 14, 21), w=44, h=40)
+    macho, f = ESPECIES["chama-mare"](), ESPECIES["chama-mare"](macho=False)
+    return juntos((macho, 0, 0), (f, 12, 19), w=44, h=40)
 
 
 def mare_bolinhas():
