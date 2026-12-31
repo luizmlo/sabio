@@ -2,67 +2,59 @@
   <a href="https://sa-bio.pages.dev"><img src="docs/capa.gif" width="100%" alt="Uma área desmatada volta a ser mata conforme as palavras são escritas: nascem embaúbas, guaimbês e bromélias, chegam uma borboleta-azul e uma saíra, e o dia vira noite"></a>
 </p>
 
-<h1 align="center">Cada palavra faz a mata voltar</h1>
+<h1 align="center">Sabio</h1>
 
 <p align="center">
-  <b>saBIO</b>, de sábio e de biologia, é um jogo de anagramas em pixel art.<br>
-  Você acha palavras, restaura a Mata Atlântica catarinense e descobre 44 espécies de verdade.
+  Jogo de anagramas em português, com plantas e bichos de Santa Catarina.<br>
+  <a href="https://sa-bio.pages.dev">sa-bio.pages.dev</a>
 </p>
-
-<h3 align="center"><a href="https://sa-bio.pages.dev">Jogar em sa-bio.pages.dev</a></h3>
-
-<p align="center">De graça, sem conta e sem anúncio, no computador ou no celular.</p>
 
 ## Como se joga
 
 <img src="docs/partida.gif" width="100%" alt="Uma partida inteira: as palavras entram sozinhas, as espécies aparecem na cena e a saíra-sete-cores volta quando a área é restaurada">
 
-São sete letras embaralhadas e um pedaço de terra vazio. Digite e a palavra certa entra sozinha, sem Enter.
+Cada desafio dá de 6 a 10 letras embaralhadas, e o objetivo é formar palavras com elas. Palavras certas entram sozinhas, sem Enter. A cena começa desmatada e se recompõe conforme você joga:
 
-| Você acha | Volta para a mata |
+| Palavras | O que aparece |
 |---|---|
-| Palavras comuns | As plantas, das pioneiras às da mata madura |
-| Palavras raras | Os miúdos: abelhas, cigarras, vaga-lumes, caranguejos |
-| Todas as comuns de uma área | Um bicho maior, como a coruja, o bugio ou o guará |
+| Comuns | Plantas |
+| Raras | Insetos e caranguejos |
+| Todas as comuns do desafio | Um bicho maior, como a coruja ou o guará |
 
-São **2.000 áreas**, de 6 a 10 letras, com um desafio novo por dia em cada tamanho. Travou? Peça uma dica. Está com pressa? Jogue contra o relógio, em 5 minutos.
+São 2.000 desafios, e todo dia um de cada tamanho é o desafio do dia. Há também dicas e um modo de 5 minutos.
 
-## Quatro pedaços de Santa Catarina
+## Regiões
 
-O céu acompanha o seu relógio: amanhece, entardece e enche de estrelas junto com você.
+Cada desafio se passa em uma de quatro regiões. O céu muda com a hora do seu relógio.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/cena-restinga.png" width="100%" alt="Restinga de manhã, com butiás, pitangueiras, salsa-da-praia e uma maria-farinha"><br><b>Restinga</b>, de manhã. Areia, sal e vento logo atrás da praia.</td>
-    <td width="50%"><img src="docs/cena-litoral.png" width="100%" alt="Litoral ao entardecer, com embaúbas, manacás, bromélias, orquídeas e uma saíra"><br><b>Litoral</b>, ao entardecer. A mata úmida das encostas da Serra do Mar.</td>
+    <td width="50%"><img src="docs/cena-restinga.png" width="100%" alt="Restinga de manhã, com butiás, pitangueiras, salsa-da-praia e uma maria-farinha"><br><b>Restinga</b>, de manhã. Vegetação de areia, logo atrás da praia.</td>
+    <td width="50%"><img src="docs/cena-litoral.png" width="100%" alt="Litoral ao entardecer, com embaúbas, manacás, bromélias, orquídeas e uma saíra"><br><b>Litoral</b>, ao entardecer. Mata úmida das encostas da Serra do Mar.</td>
   </tr>
   <tr>
-    <td><img src="docs/cena-serra.png" width="100%" alt="Serra à noite, com araucárias, xaxins, bracatingas e um papagaio-de-peito-roxo"><br><b>Serra</b>, à noite. A mata com araucárias do planalto.</td>
-    <td><img src="docs/cena-manguezal.png" width="100%" alt="Manguezal de dia, com raízes em arco, caranguejos e um mão-pelada"><br><b>Manguezal</b>, de dia. Só abre depois de cinco áreas restauradas.</td>
+    <td><img src="docs/cena-serra.png" width="100%" alt="Serra à noite, com araucárias, xaxins, bracatingas e um papagaio-de-peito-roxo"><br><b>Serra</b>, à noite. Mata com araucárias do planalto.</td>
+    <td><img src="docs/cena-manguezal.png" width="100%" alt="Manguezal de dia, com raízes em arco, caranguejos e um mão-pelada"><br><b>Manguezal</b>, de dia. Abre depois de cinco desafios completos.</td>
   </tr>
 </table>
 
-## O caderno de campo
+## Caderno de campo
 
 <img src="docs/caderno.gif" width="100%" alt="O caderno de campo: as abas de cada região, a foto real do guará e as fichas do guará e do mão-pelada">
 
-Tudo o que volta ganha uma página. Cada ficha mostra o sinal que decide a identificação, as partes para observar, com quem a espécie se confunde, quando procurar e de onde veio a informação. Passe o mouse e aparece uma foto real. O Diário guarda o dia e a palavra que trouxe cada uma.
+As espécies que aparecem na cena ficam registradas no caderno. São 44, todas reais. Cada ficha explica como reconhecer a espécie, com quais ela se confunde e quando procurar, e cita as fontes. Passar o mouse mostra uma foto. O Diário registra a data e a palavra que trouxe cada uma.
 
-### Quem é?
-
-O que ainda não voltou fica em silhueta. Quantas você reconhece?
+As que você ainda não encontrou ficam em silhueta:
 
 <p align="center"><img src="docs/quem-e.gif" width="640" alt="Dezesseis silhuetas que se revelam uma a uma, do tucano-de-bico-verde à coruja-buraqueira"></p>
 
-## Bem de perto
+## Desenhos
 
 <img src="docs/closes.png" width="100%" alt="Closes em pixel art: araucária, coruja-buraqueira, maria-farinha, bugio-ruivo, borboleta-azul, guará, laélia e mão-pelada">
 
-Araucária, coruja-buraqueira, maria-farinha e bugio-ruivo. Borboleta-azul, guará, laélia e mão-pelada. Quase todo mundo tem bochecha rosa.
+Em cima: araucária, coruja-buraqueira, maria-farinha e bugio-ruivo. Embaixo: borboleta-azul, guará, laélia e mão-pelada.
 
-## A coleção inteira
-
-São 44 espécies e mais de 170 desenhos de folhas, flores, bicos, pegadas e tocas. Nenhum foi copiado de outro lugar: todos saem de código, pixel por pixel.
+Além das 44 espécies, há 173 desenhos de partes usadas na identificação, como folhas, flores, bicos e pegadas. Todos são gerados por scripts em Python.
 
 <details open>
 <summary><b>Restinga</b>, 8 espécies</summary>
@@ -94,15 +86,14 @@ São 44 espécies e mais de 170 desenhos de folhas, flores, bicos, pegadas e toc
 <img src="docs/prancha-miudos.png" width="100%" alt="Prancha dos insetos: borboleta-azul, jataí, formiga-da-embaúba, vaga-lume, donzelinha-das-bromélias, louva-a-deus, bicho-pau e cigarra, cada um com suas partes">
 </details>
 
-## No bolso também
+## No celular
 
 <table>
   <tr>
     <td width="42%"><img src="docs/celular.gif" width="100%" alt="O jogo no celular: letras tocadas com o dedo, bracatingas nascendo e a ficha da goiabeira-serrana"></td>
     <td>
-      <b>Dá para jogar com o polegar.</b><br><br>
-      Toque nas letras, toque na espécie nova e leia a ficha ali mesmo.<br><br>
-      O progresso fica guardado no navegador. Para levar sua floresta a outro aparelho, exporte em Progresso e importe lá.
+      No celular, as palavras são formadas tocando nas letras.<br><br>
+      O progresso fica salvo no navegador. Para passar a outro aparelho, exporte em Progresso e importe lá.
     </td>
   </tr>
 </table>
@@ -187,4 +178,4 @@ npm run build    # gera dist/
 - **Significados:** [Wikcionário](https://pt.wiktionary.org/), via [kaikki.org](https://kaikki.org/) e wiktextract. Os arquivos de `public/dados/significados/` são resumos desses verbetes, sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br).
 - **Fotos:** iNaturalist, sob a licença de cada autor (CC0, CC BY ou CC BY-SA), recortadas e com cores ajustadas. Autoria e licença de todas estão em [`src/dados/fotos.json`](src/dados/fotos.json) e na ficha de cada espécie. As que aparecem nesta página trazem o crédito na própria imagem.
 
-<p align="center"><br><img src="public/especies/icone.png" width="51" alt=""><br>Feito com carinho pela mata de Santa Catarina.</p>
+<p align="center"><br><img src="public/especies/icone.png" width="51" alt=""></p>
