@@ -43,13 +43,17 @@ lexico = set(linhas("pt-br/lexico"))
 bloqueio = {norm(p.strip().lower()) for p in linhas("pt-br/listas/negativas")}
 bloqueio |= set((RAIZ / "scripts/bloqueio.txt").read_text(encoding="utf-8").split())
 
+# curadoria feita à mão: cada palavra tem a mesma classificação em todas as áreas
+curadoria = {c: set(ps) for c, ps in json.loads((RAIZ / "src/dados/curadoria.json").read_text(encoding="utf-8")).items()}
+NOMES = {"marques", "veras", "file", "las"}  # têm a mesma escrita de marquês, verás, filé e lãs
+
 lemas = defaultdict(set)
 for classe in "NOUN ADJ VERB ADV PRON DET NUM ADP CCONJ SCONJ INTJ AUX".split():
     for l in linhas(f"PortiLexicon-UD/{classe}.tsv"):
         c = l.split("\t")
         if len(c) >= 3 and "Abbr" not in c[2] and valida(c[0]):
             lemas[c[0]].add(c[1])
-aceitas = set(lemas) | {p for p in lexico if p in raridade and valida(p)}
+aceitas = (set(lemas) | {p for p in lexico if p in raridade and valida(p)}) - NOMES
 
 
 def lusitana(p):
@@ -90,7 +94,7 @@ for n, (minimo, limite, de, ate) in NIVEIS.items():
         comuns, raras = [], []
         for s in subs:
             for chave, m, formas in por_letras.get(s, ()):
-                comum = m < limite and chave not in bloqueio
+                comum = chave in curadoria["comuns"] or (m < limite and chave not in bloqueio | curadoria["raras"])
                 (comuns if comum else raras).append("/".join(formas))
         if de <= len(comuns) <= ate:
             ordem = lambda w: (len(w.split("/")[0]), norm(w))

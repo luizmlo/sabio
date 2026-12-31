@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { avaliar, cabe, chave, desafioDoDia, juntar, juntarDiario, lerDiario, lerProgresso, novoEstado } from '../src/jogo/regras.ts';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { atualizar, avaliar, cabe, chave, completo, desafioDoDia, juntar, juntarDiario, lerDiario, lerProgresso, novoEstado } from '../src/jogo/regras.ts';
 
 import { momento } from '../src/jogo/momento.ts';
 import { ESPECIES, GRUPOS, abertas, areaDe, daRegiao, metas, presentes, sortearRegiao, todas } from '../src/jogo/especies.ts';
@@ -47,7 +47,7 @@ test('todos os desafios têm solução coerente', () => {
         const todas = [...x.c, ...x.r].map(chave);
         assert.equal(new Set(todas).size, todas.length);
         assert.ok(todas.every((w) => w.length >= minimo && cabe(w, x.l)));
-        assert.ok(x.c.some((w: string) => chave(w).length === Number(n)));
+        assert.ok(todas.some((w) => w.length === Number(n)));
       }
     }
     assert.equal(vistos, total);
@@ -141,4 +141,32 @@ test('toda espécie tem guia de identificação com desenho de cada parte', () =
     g.partes.forEach((_: unknown, i: number) => assert.ok(existsSync(`public/especies/partes/${e.id}-${i + 1}.png`) || (e.id === 'goiabeira-serrana' && i === 3), `${e.id} ${i + 1}`));
     for (const [, url] of g.fontes) assert.match(url, /^https?:/);
   }
+});
+
+const lista = (n: number, b: number) => JSON.parse(readFileSync(`public/dados/anagramas/${n}-${b}.json`, 'utf8'));
+test('cada palavra tem a mesma classificação em todas as áreas', () => {
+  const c = new Set<string>(), r = new Set<string>();
+  for (const f of readdirSync('public/dados/anagramas')) for (const x of JSON.parse(readFileSync(`public/dados/anagramas/${f}`, 'utf8'))) {
+    x.c.forEach((w: string) => c.add(chave(w)));
+    x.r.forEach((w: string) => r.add(chave(w)));
+  }
+  assert.deepEqual([...c].filter((w) => r.has(w)), []);
+  assert.ok(!c.has('girl') && !c.has('paloma') && c.has('mel') && c.has('nela') && c.has('blog') && c.has('internet'));
+});
+
+test('progresso de antes da curadoria não perde palavras, áreas nem espécies', () => {
+  const cur = JSON.parse(readFileSync('src/dados/curadoria.json', 'utf8'));
+  for (const n of [6, 7, 8, 9, 10]) lista(n, 0).forEach((d: any, i: number) => {
+    const antiga = (parte: string[]) => parte.map(chave);
+    // tudo o que era exigido, do jeito que ficava salvo: sem as que subiram, com as que desceram
+    const a = antiga(d.c).filter((w) => !cur.comuns.includes(w)).concat(antiga(d.r).filter((w) => cur.raras.includes(w)));
+    const ler = (e: object, extra = {}) => lerProgresso(JSON.stringify({ jogo: 'anagramas', ...extra, desafios: { [`${n}-${i}`]: e } }))![`${n}-${i}`];
+    const novo = atualizar(d, ler({ a, x: [] }));
+    assert.equal(completo(d, novo), true, `${n}-${i}`);
+    assert.ok(!novo.v && antiga(d.c).every((w) => novo.a.includes(w)));
+    const depois = ler({ a: antiga(d.c).slice(0, 3), x: [] }, { lista: 2 });
+    assert.equal(atualizar(d, depois).a.length, 3); // progresso novo não ganha nada
+  });
+  const e = lerProgresso('{"jogo":"anagramas","desafios":{"6-1":{"a":["gato","girl"],"x":["aios","nela"]}}}')!['6-1'];
+  assert.deepEqual([e.a, e.x], [['gato', 'nela'], ['aios', 'nela', 'girl']]);
 });

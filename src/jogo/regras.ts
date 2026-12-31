@@ -1,4 +1,9 @@
 /** Regras puras do jogo de anagramas (sem DOM). */
+import curadoria from '../dados/curadoria.json' with { type: 'json' };
+
+/** Palavras que trocaram de lista na curadoria. Serve para ler progresso salvo antes dela. */
+const VIROU_COMUM = new Set<string>(curadoria.comuns), VIROU_RARA = new Set<string>(curadoria.raras);
+const LISTA = 2; // versão das listas gravada no progresso
 export interface Desafio { l: string; c: string[]; r: string[] }
 export interface Estado {
   /** palavras comuns achadas, sem acento */ a: string[];
@@ -6,6 +11,7 @@ export interface Estado {
   /** quantas letras foram reveladas por palavra */ d: Record<string, number>;
   /** 1 quando as respostas foram abertas */ f: 0 | 1;
   /** horário em que o tempo acaba, no modo de 5 minutos */ t: number;
+  /** área jogada com as listas antigas, ainda por atualizar */ v?: 1;
   /** região da área, gravada na primeira jogada; as áreas de antes das regiões novas não têm */ r?: Regiao;
 }
 export type Regiao = 'serra' | 'litoral' | 'restinga' | 'manguezal';
@@ -73,10 +79,28 @@ export function lerProgresso(texto: string): Record<string, Estado> | null {
     if (!/^(6|7|8|9|10)-\d{1,3}$/.test(id) || !e) continue;
     const d: Record<string, number> = {};
     for (const [k, v] of Object.entries(e.d ?? {})) if (/^[a-z]{3,10}$/.test(k) && Number.isInteger(v)) d[k] = v as number;
-    saida[id] = { a: palavras(e.a), x: palavras(e.x), d, f: e.f ? 1 : 0, t: Number(e.t) || 0 };
+    // A palavra achada segue valendo na lista nova. As que viraram comuns ficam também nas raras,
+    // porque os bichinhos que elas trouxeram não podem ir embora.
+    const a = palavras(e.a), x = palavras(e.x);
+    saida[id] = {
+      a: [...new Set([...a, ...x.filter((p) => VIROU_COMUM.has(p))])].filter((p) => !VIROU_RARA.has(p)),
+      x: [...new Set([...x, ...a.filter((p) => VIROU_RARA.has(p))])], d, f: e.f ? 1 : 0, t: Number(e.t) || 0 };
     if (REGIOES.includes(e.r)) saida[id].r = e.r;
+    if ((bruto.lista !== LISTA || e.v) && (saida[id].a.length || saida[id].x.length)) saida[id].v = 1;
   }
   return saida;
+}
+
+/** Texto que vai para o navegador e para o arquivo exportado. */
+export const escreverProgresso = (desafios: Record<string, Estado>, diario: Diario) =>
+  JSON.stringify({ jogo: 'anagramas', lista: LISTA, desafios, diario });
+
+/** Em áreas jogadas com as listas antigas, dá de presente as palavras que viraram comuns, para o que já voltou não ir embora. */
+export function atualizar(d: Desafio, e: Estado): Estado {
+  if (!e.v) return e;
+  const { v, ...resto } = e;
+  const novas = d.c.map(chave).filter((p) => VIROU_COMUM.has(p));
+  return { ...resto, a: [...new Set([...e.a, ...novas])] };
 }
 
 /** Junta dois progressos do mesmo desafio sem perder palavras. */
@@ -84,6 +108,7 @@ export const juntar = (p: Estado, q: Estado): Estado => ({
   a: [...new Set([...p.a, ...q.a])], x: [...new Set([...p.x, ...q.x])],
   d: { ...p.d, ...q.d }, f: p.f || q.f ? 1 : 0, t: p.t || q.t,
   ...(p.r ?? q.r ? { r: p.r ?? q.r } : {}),
+  ...(p.v && q.v ? { v: 1 as const } : {}),
 });
 
 export function lerDiario(texto: string): Diario {

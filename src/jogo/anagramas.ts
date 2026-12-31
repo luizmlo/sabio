@@ -1,6 +1,6 @@
 import indice from '../dados/anagramas.json';
 import {
-  avaliar, chave, completo, desafioDoDia, embaralhar, juntar, juntarDiario, lerDiario, lerProgresso, novoEstado, semAcento,
+  atualizar, avaliar, chave, completo, desafioDoDia, embaralhar, escreverProgresso, juntar, juntarDiario, lerDiario, lerProgresso, novoEstado, semAcento,
   type Desafio, type Estado, type Regiao,
 } from './regras';
 import { ABRE_COM, areaDe, ESPECIES, metas, porId, sortearRegiao, presentes, todas, type Especie } from './especies';
@@ -26,15 +26,20 @@ let numero = 0;
 let desafio: Desafio | null = null;
 let fichas: { letra: string; usada: boolean }[] = [];
 let escrita: number[] = []; // posições das fichas, na ordem digitada
+let horas: number[] = []; // quando cada letra da mesa entrou
+let marca = 0; // tamanho da palavra recusada no Enter que continua na mesa
+let chaves: string[] = []; // todas as palavras do desafio, sem acento
+let raras = new Set<string>();
 let recente = '';
 let pedido = 0;
 let limpaAviso = 0;
-/** Pausa que dá a palavra por terminada; com o mouse, cada letra demora mais. */
+/** Pausa antes de responder a uma rara ou repetida; com o mouse, cada letra demora mais. */
 const PAUSA = { teclado: 700, mouse: 1500 };
-let espera = 0; // temporizador ativo enquanto o que está escrito já é uma palavra
+let espera = 0;
 let pousou = -1; // ficha que acabou de entrar na palavra, para animar só ela
 let embalo = 0, ultimoAcerto = 0; // acertos seguidos sobem o tom
-let aceita = false; // a palavra escrita já foi contada, mas ainda pode crescer (casa, casal)
+/** Resposta já dada à palavra da mesa. A aceita sai sozinha depois da pausa; a repetida e a recusada ficam. */
+let situacao: '' | 'aceita' | 'repetida' | 'recusada' = '';
 
 const id = () => `${nivel}-${numero}`;
 const estado = () => salvos[id()] ?? novoEstado();
@@ -51,7 +56,7 @@ function areaEm(n: number, num: number) {
   const e = salvos[`${n}-${num}`];
   return areaDe(n, num, e ? e.r : sortearRegiao(n, num, completos.size));
 }
-const emTexto = () => JSON.stringify({ jogo: 'anagramas', desafios: salvos, diario });
+const emTexto = () => escreverProgresso(salvos, diario);
 
 function salvar(e?: Estado) {
   // Relê antes de gravar para não apagar o que outra aba salvou.
@@ -63,19 +68,21 @@ function salvar(e?: Estado) {
   catch { avisar('Não foi possível salvar o progresso neste navegador.', 'erro'); }
 }
 
-function avisar(texto: string, tipo = '') {
+let avisoPreso = false; // fica até a palavra da mesa mudar
+function avisar(texto: string, tipo = '', preso = false) {
+  avisoPreso = preso;
   const a = el('aviso');
   a.textContent = texto;
   a.className = tipo;
   clearTimeout(limpaAviso);
-  if (texto && !encerrado()) limpaAviso = window.setTimeout(() => (a.textContent = ''), 3500);
+  if (texto && !preso && !encerrado()) limpaAviso = window.setTimeout(() => (a.textContent = ''), 3500);
 }
 
 // ---------- abrir desafio ----------
 async function abrir(n: number, num: number) {
   const meu = ++pedido;
   cancelarEspera();
-  nivel = n; numero = num; desafio = null; escrita = []; fichas = []; recente = '';
+  nivel = n; numero = num; desafio = null; escrita = []; horas = []; marca = 0; fichas = []; chaves = []; raras.clear(); recente = '';
   mostrarDescoberta(null);
   avisar('');
   history.replaceState(null, '', `#${n}-${num + 1}`);
@@ -90,6 +97,9 @@ async function abrir(n: number, num: number) {
     if (meu === pedido) avisar('O desafio não carregou. Confira a conexão e recarregue a página.', 'erro');
     return;
   }
+  if (salvos[id()]?.v) { salvos[id()] = atualizar(desafio, salvos[id()]); salvar(); }
+  raras = new Set(desafio.r.map(chave));
+  chaves = [...desafio.c.map(chave), ...raras];
   fichas = [...desafio.l].map((letra) => ({ letra, usada: false }));
   desenhar();
   verificarTempo();
@@ -117,60 +127,107 @@ function lerEndereco(): [number, number] | null {
 
 // ---------- jogar ----------
 const escritaAtual = () => escrita.map((i) => fichas[i].letra).join('');
+/** Existe alguma palavra que começa assim? */
+const leva = (comeco: string) => chaves.some((p) => p.startsWith(comeco));
+/** Já é uma palavra pronta: achada antes ou rara que ainda vai contar. */
+const pronta = (p: string) => { const e = estado(); return e.a.includes(p) || e.x.includes(p) || raras.has(p); };
+/** Onde a mesa pode ser dividida: depois de cada palavra pronta ou recusada. */
+function cortes(): number[] {
+  const p = escritaAtual();
+  return escrita.map((_, i) => i + 1).filter((t) => t === marca || pronta(p.slice(0, t)));
+}
 function cancelarEspera() {
   clearTimeout(espera);
   espera = 0;
-  aceita = false;
+  situacao = '';
 }
-/** Dá por terminada a palavra que está na mesa. */
-function concluir() {
-  if (!espera) return;
-  if (aceita) limpar();
-  else enviar();
-}
-function digitar(letra: string) {
-  if (!desafio || encerrado()) return;
-  if (espera) {
-    // Se a letra não leva a nenhuma palavra maior, ela começa a próxima.
-    const maior = escritaAtual() + letra;
-    const livre = fichas.some((f) => !f.usada && f.letra === letra);
-    if (!livre || ![...desafio.c, ...desafio.r].some((w) => chave(w).startsWith(maior))) concluir();
-  }
-  const i = fichas.findIndex((f) => !f.usada && f.letra === letra);
-  if (i < 0) { tocar('nada'); return sacudir(el('letras')); }
-  usar(i);
-}
-function usar(i: number, pausa = PAUSA.teclado) {
-  if (!desafio || encerrado() || fichas[i].usada) return;
+/** Quem parou de digitar recebe a resposta. A rara conta e sai da mesa; a repetida fica, para poder crescer. */
+function pausou() {
+  const palavra = escritaAtual();
   cancelarEspera();
+  if (!desafio || encerrado()) return;
+  if (avaliar(palavra, desafio, estado(), niveis[nivel].minimo) === 'rara') {
+    if (!registrar(palavra, 'rara')) return;
+    situacao = 'aceita';
+    espera = window.setTimeout(limpar, PAUSA.teclado);
+  }
+  else {
+    situacao = 'repetida';
+    avisar(`Você já achou “${palavra}”.`, 'erro', true);
+    tocar('repetida');
+  }
+  desenharMesa();
+}
+/** Tira da mesa as primeiras letras; o que sobra é o começo da próxima palavra. */
+function soltar(quantas: number) {
+  cancelarEspera();
+  for (const i of escrita.slice(0, quantas)) fichas[i].usada = false;
+  escrita = escrita.slice(quantas);
+  horas = horas.slice(quantas);
+  marca = 0;
+}
+/** Recebe uma letra do teclado ou, com `qual`, a ficha clicada. */
+function jogar(letra: string, qual?: number) {
+  if (!desafio || encerrado()) return;
+  const livre = () => (qual !== undefined && !fichas[qual].usada ? qual : fichas.findIndex((f) => !f.usada && f.letra === letra));
+  const atual = escritaAtual();
+  const presa = qual !== undefined && fichas[qual].usada ? escrita.indexOf(qual) : -1; // só volta com o corte depois dela
+  if (presa >= 0 || livre() < 0 || !leva(atual + letra)) {
+    // A letra não continua o que está na mesa: vê onde a palavra anterior acabou.
+    const possiveis = cortes().filter((t) => t > presa);
+    const agora = Date.now();
+    const pausa = (t: number) => (t === marca ? Infinity : (horas[t] ?? agora) - horas[t - 1]);
+    const bons = possiveis.filter((t) => leva(atual.slice(t) + letra)).sort((a, b) => pausa(b) - pausa(a) || b - a);
+    const corte = bons[0] ?? possiveis.filter((t) => presa >= 0 || t === atual.length).pop();
+    if (corte) {
+      const anterior = atual.slice(0, corte);
+      if (avaliar(anterior, desafio, estado(), niveis[nivel].minimo) === 'rara') registrar(anterior, 'rara');
+      if (encerrado()) return;
+      soltar(corte);
+    }
+  }
+  const i = livre();
+  if (i < 0) { desenharMesa(); tocar('nada'); return sacudir(el('letras')); }
+  usar(i, qual === undefined ? PAUSA.teclado : PAUSA.mouse);
+}
+function usar(i: number, pausa: number) {
+  if (!desafio) return;
+  cancelarEspera();
+  if (avisoPreso) avisar('');
   fichas[i].usada = true;
   escrita.push(i);
+  horas.push(Date.now());
   pousou = escrita.length - 1;
   tocar('tecla', 0, pousou);
   // Comuns entram na hora. Raras e repetidas esperam a pausa, porque
   // muitas aparecem no meio de outra palavra que ainda está sendo digitada.
   const palavra = escritaAtual();
   const r = avaliar(palavra, desafio, estado(), niveis[nivel].minimo);
-  if (r === 'comum') aceita = registrar(palavra, r);
-  if (aceita || r === 'rara' || r === 'repetida') espera = window.setTimeout(concluir, pausa);
+  if (r === 'comum' && registrar(palavra, r)) {
+    situacao = 'aceita';
+    espera = window.setTimeout(limpar, pausa); // sai sozinha se ninguém a continuar (casa, casal)
+  }
+  if (r === 'rara' || r === 'repetida') espera = window.setTimeout(pausou, pausa);
   desenharMesa();
   pousou = -1;
 }
-function apagar() {
+/** Tira uma letra da palavra; sem posição, a última. */
+function apagar(pos = escrita.length - 1) {
   cancelarEspera();
-  const i = escrita.pop();
-  if (i !== undefined) { fichas[i].usada = false; tocar('apagar', 0, escrita.length); }
+  if (avisoPreso) avisar('');
+  const [i] = escrita.splice(pos, 1);
+  horas.splice(pos, 1);
+  if (pos < marca) marca = 0;
+  if (i !== undefined) { fichas[i].usada = false; tocar('apagar', 0, pos); }
   desenharMesa();
 }
 function limpar() {
-  cancelarEspera();
-  escrita = [];
-  fichas.forEach((f) => (f.usada = false));
+  if (avisoPreso) avisar('');
+  soltar(escrita.length);
   desenharMesa();
 }
 function misturar() {
   if (!desafio) return;
-  concluir();
   const atuais = escrita.map((i) => fichas[i]);
   fichas = embaralhar(fichas);
   escrita = atuais.map((f) => fichas.indexOf(f));
@@ -201,9 +258,10 @@ function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
     for (const s of ineditas) diario[s.id] ??= [dia, bonita, id()];
     salvar();
   }
-  if (tudoAchado()) {
-    abriu = !completos.has(id()) && completos.size + 1 === ABRE_COM.manguezal ? 'manguezal' : null;
+  // `abriu` espera a janela da área restaurada; uma rara logo em seguida não pode apagá-lo
+  if (tudoAchado() && !completos.has(id())) {
     completos.add(id());
+    if (completos.size === ABRE_COM.manguezal) abriu = 'manguezal';
   }
   desenharArea();
   if (ineditas.length) mostrarDescoberta(ineditas[ineditas.length - 1]);
@@ -229,23 +287,33 @@ function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
 }
 function enviar() {
   if (!desafio || encerrado() || !escrita.length) return;
-  if (aceita) return limpar();
+  if (situacao) return limpar(); // a resposta já foi dada: Enter abre espaço para a próxima
+  const minimo = niveis[nivel].minimo;
   const palavra = escritaAtual();
-  const r = avaliar(palavra, desafio, estado(), niveis[nivel].minimo);
+  const r = avaliar(palavra, desafio, estado(), minimo);
   if (r === 'comum' || r === 'rara') {
     registrar(palavra, r);
     limpar();
     return;
   }
+  // depois de uma recusa, as letras seguintes podem ser já a próxima palavra
+  if (r === 'desconhecida' && marca && marca < escrita.length
+    && ['comum', 'rara', 'repetida'].includes(avaliar(palavra.slice(marca), desafio, estado(), minimo))) {
+    soltar(marca);
+    return enviar();
+  }
   const textos = {
     repetida: `Você já achou “${palavra}”.`,
-    curta: `Use pelo menos ${niveis[nivel].minimo} letras.`,
+    curta: `“${palavra}” é curta: use pelo menos ${minimo} letras.`,
     letras: 'Essas letras não estão no desafio.',
     desconhecida: `“${palavra}” não está no dicionário.`,
   };
-  avisar(textos[r], 'erro');
+  cancelarEspera();
+  situacao = r === 'repetida' ? 'repetida' : 'recusada';
+  marca = escrita.length;
+  avisar(textos[r], 'erro', true);
   tocar(r === 'repetida' ? 'repetida' : 'erro');
-  limpar();
+  desenharMesa();
   sacudir(el('palavra'));
 }
 /** Recomeça uma animação de CSS mesmo que ela ainda esteja rodando. */
@@ -311,18 +379,19 @@ function ficha(letra: string, rotulo: string, aoClicar: () => void, usada = fals
 }
 function desenharMesa() {
   document.body.style.setProperty('--n', String(nivel));
-  el('palavra').classList.toggle('aceita', aceita);
+  for (const s of ['aceita', 'repetida', 'recusada']) el('palavra').classList.toggle(s, situacao === s);
   el('letras').classList.remove('mexe');
-  el('letras').replaceChildren(...fichas.map((f, i) => ficha(f.letra, `Letra ${f.letra}`, () => usar(i, PAUSA.mouse), f.usada)));
+  // com uma palavra pronta na mesa, as letras dela já servem para começar a próxima
+  const corte = encerrado() ? 0 : Math.max(0, ...cortes());
+  el('letras').replaceChildren(...fichas.map((f, i) => {
+    const volta = f.usada && escrita.indexOf(i) < corte;
+    const b = ficha(f.letra, volta ? `Letra ${f.letra}, começa outra palavra` : `Letra ${f.letra}`, () => jogar(f.letra, i), f.usada && !volta);
+    b.classList.toggle('volta', volta);
+    return b;
+  }));
   // convite só para quem ainda não achou nada
   el('palavra').dataset.convite = desafio && !encerrado() && !estado().a.length && !estado().x.length ? 'Forme palavras com as letras abaixo' : '';
-  el('palavra').replaceChildren(...escrita.map((i, pos) => ficha(fichas[i].letra, `Tirar ${fichas[i].letra}`, () => {
-    cancelarEspera();
-    fichas[i].usada = false;
-    escrita.splice(pos, 1);
-    tocar('apagar', 0, pos);
-    desenharMesa();
-  })));
+  el('palavra').replaceChildren(...escrita.map((i, pos) => ficha(fichas[i].letra, `Tirar ${fichas[i].letra}`, () => apagar(pos))));
   for (const caixa of [el('letras'), el('palavra')]) [...caixa.children].forEach((f, i) => (f as HTMLElement).style.setProperty('--i', String(i)));
   if (pousou >= 0) el('palavra').children[pousou]?.classList.add('pousa');
 }
@@ -442,8 +511,11 @@ function desenharArea() {
     : frases.join(' ') || 'Todas as espécies desta área voltaram.';
 }
 function celebrar(k: string) {
-  if (!desafio || k !== id() || !tudoAchado() || document.querySelector('dialog[open]')) return;
-  if (escrita.length) { setTimeout(celebrar, 900, k); return; } // não interrompe quem está digitando
+  if (!desafio || k !== id() || !tudoAchado()) return;
+  // não interrompe quem está digitando nem quem abriu outra janela
+  const digitando = escrita.length > 0 && (!situacao || Date.now() - horas[horas.length - 1] < 900);
+  if (digitando || document.querySelector('dialog[open]')) { setTimeout(celebrar, 900, k); return; }
+  limpar();
   const { bicho, regiao } = areaEm(nivel, numero);
   const moldura = document.createElement('div');
   moldura.className = `moldura ${regiao}`;
@@ -532,7 +604,7 @@ function desenharLista() {
   const h = document.createElement('h2');
   h.textContent = 'Raras';
   const conta = document.createElement('span');
-  conta.textContent = `${e.x.length}/${desafio.r.length}`;
+  conta.textContent = `${desafio.r.filter((w) => e.x.includes(chave(w))).length}/${desafio.r.length}`;
   h.append(conta);
   const corpo = document.createElement('p');
   const mostrar = desafio.r.filter((w) => fim || e.x.includes(chave(w)));
@@ -567,7 +639,7 @@ async function copiar() {
   const texto = [
     `🌱 Sabio, ${nivel} letras, desafio ${numero + 1}${e.t ? ' (5 minutos)' : ''}`,
     `🌿 Palavras: ${e.a.length} de ${desafio.c.length}`,
-    `🌳 Com todas as letras: ${achou} de ${inteiras.length}`,
+    ...(inteiras.length ? [`🌳 Com todas as letras: ${achou} de ${inteiras.length}`] : []), // em poucas áreas só uma rara usa todas
     `🦋 Raras: ${e.x.length}`,
     `💧 Dicas: ${dicas}`,
     location.href,
@@ -591,6 +663,7 @@ function desenharProgresso() {
 }
 /** Refaz o caderno e a conta de áreas a partir do progresso salvo. */
 async function recontar() {
+  const antigas = Object.values(salvos).some((e) => e.v);
   completos.clear();
   const blocos = new Map<string, string[]>();
   for (const [k, e] of Object.entries(salvos)) {
@@ -605,11 +678,13 @@ async function recontar() {
       for (const k of ks) {
         const [n, num] = k.split('-').map(Number);
         const d = lista[num % indice.bloco];
+        salvos[k] = atualizar(d, salvos[k]);
         if (completo(d, salvos[k])) completos.add(k);
         anotar(k, todas(vivosEm(d, salvos[k], n, num)));
       }
     } catch { /* sem conexão: o desafio só não entra na conta */ }
   }));
+  if (antigas) salvar();
   // o que está no diário foi descoberto, mesmo que a área tenha mudado depois
   for (const [k, [, , area]] of Object.entries(diario)) if (porId.has(k)) anotar(area, [porId.get(k)!]);
 }
@@ -634,7 +709,8 @@ async function importar(campo: HTMLInputElement) {
   campo.value = '';
   if (!novo) { el('aviso-progresso').textContent = 'Esse arquivo não é um progresso do Sabio. Escolha o arquivo exportado por aqui.'; return; }
   diario = juntarDiario(diario, lerDiario(texto));
-  for (const [k, e] of Object.entries(novo)) salvos[k] = salvos[k] ? juntar(salvos[k], e) : e;
+  for (const [k, e] of Object.entries(novo)) salvos[k] = salvos[k] ? { ...juntar(salvos[k], e), ...(e.v ? { v: 1 } : {}) } : e;
+  await recontar(); // atualiza as áreas que vieram das listas antigas
   salvar();
   desenhar();
   await abrirProgresso();
@@ -647,7 +723,7 @@ document.querySelectorAll<HTMLElement>('[data-nivel]').forEach((b) => b.addEvent
   const n = Number(b.dataset.nivel);
   abrir(n, desafioDoDia(new Date(), niveis[n].total));
 }));
-el('apagar').addEventListener('click', apagar);
+el('apagar').addEventListener('click', () => apagar());
 el('embaralhar').addEventListener('click', misturar);
 el('enviar').addEventListener('click', enviar);
 el('hoje').addEventListener('click', () => abrir(nivel, desafioDoDia(new Date(), niveis[nivel].total)));
@@ -747,7 +823,7 @@ document.addEventListener('keydown', (ev) => {
   else if (ev.key === ' ' && !emControle) { ev.preventDefault(); if (!ev.repeat) misturar(); }
   else if (ev.key.length === 1) {
     const letra = semAcento(ev.key);
-    if (/^[a-z]$/.test(letra)) digitar(letra);
+    if (/^[a-z]$/.test(letra)) jogar(letra);
   }
 });
 window.addEventListener('hashchange', () => { const p = lerEndereco(); if (p) abrir(...p); });

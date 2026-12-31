@@ -23,18 +23,20 @@ export function criarFoto(dlg: HTMLDialogElement, base: string, descoberta: (id:
     if (caixa.matches(':popover-open')) caixa.hidePopover();
   }
 
-  /** Ao lado da entrada, para não cobri-la; em tela estreita, embaixo ou em cima. */
+  /** Ao lado da entrada, para não cobri-la; em tela estreita, embaixo ou em cima. Nunca sobre as abas e o botão de fechar. */
   function posicionar(a: DOMRect) {
     const { offsetWidth: w, offsetHeight: h } = caixa;
-    const limite = (v: number, max: number) => Math.max(8, Math.min(max - 8, v));
+    const limite = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+    const base = Math.max(8, innerHeight - h - 8);
+    const teto = Math.min(base, dlg.querySelector('.barra')!.getBoundingClientRect().bottom + 6);
     let x = a.right + 10, y = a.top + a.height / 2 - h / 2;
     if (x + w > innerWidth - 8) x = a.left - w - 10;
     if (x < 8) {
       x = a.left + a.width / 2 - w / 2;
       y = a.bottom + h + 18 < innerHeight ? a.bottom + 10 : a.top - h - 10;
     }
-    caixa.style.left = `${Math.round(limite(x, innerWidth - w))}px`;
-    caixa.style.top = `${Math.round(limite(y, innerHeight - h))}px`;
+    caixa.style.left = `${Math.round(limite(x, 8, innerWidth - w - 8))}px`;
+    caixa.style.top = `${Math.round(limite(y, teto, base))}px`;
   }
 
   function mostrar(a: HTMLElement) {

@@ -129,6 +129,9 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
       mostrar([...nos, mapa], [topo]);
     }
     corpo.scrollTop = alturaCapa;
+    // no celular as abas não cabem todas: a escolhida fica no meio
+    const ativa = abas.querySelector('[aria-pressed=true]')!.getBoundingClientRect(), faixa = abas.getBoundingClientRect();
+    abas.scrollLeft += ativa.left + ativa.width / 2 - (faixa.left + faixa.width / 2);
   }
 
   function paginasDoDiario() {

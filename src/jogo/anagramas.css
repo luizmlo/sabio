@@ -66,6 +66,9 @@ nav span { margin-left: .375rem; font-weight: 700; }
 .letras .ficha:enabled:hover { background: #fff3c9; }
 .palavra .ficha { background: var(--laelia); color: #471336; box-shadow: inset 0 -4px #d97fbd; }
 .palavra.aceita .ficha { background: var(--ipe); color: var(--tinta); box-shadow: inset 0 -4px #dba42f; }
+.palavra.repetida .ficha, .palavra.recusada .ficha { background: #ffc9bd; color: #5c1f14; box-shadow: inset 0 -4px #dd9384; }
+.letras .ficha.volta { background: var(--chao-fundo); color: #b9d6c2; box-shadow: none; }
+.letras .ficha.volta:hover { color: #fff; background: #173625; }
 .letras .ficha:disabled { background: var(--chao-fundo); box-shadow: none; color: transparent; cursor: default; }
 .ficha:focus-visible { outline-color: var(--tinta); outline-offset: -6px; }
 .fim .letras .ficha { cursor: default; }
@@ -170,6 +173,7 @@ dialog[open]::backdrop { animation: escurece .2s steps(4); }
 #foto .legenda i { color: var(--suave); font-size: .9375rem; text-align: right; }
 #foto p { margin: 0; padding: .125rem .25rem .625rem; font-size: .8125rem; color: var(--suave); }
 #foto button { width: 100%; margin-bottom: 10px; padding: .625rem; background: var(--folha); color: #fff; font-weight: 700; }
+@media (max-height: 480px) { #foto { width: 14rem; } #foto img { aspect-ratio: 2; object-fit: cover; } }
 .moldura[data-foto] { cursor: zoom-in; }
 
 /* janelas */
