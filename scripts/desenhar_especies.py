@@ -860,24 +860,25 @@ def aroeira():
 
 
 def maria_farinha():
+    """Os olhos ficam só nas hastes, escuros e compridos como os de verdade."""
     return espelho("""
-......ww....
+......ee....
 ......we....
-......ww....
-......c.....
+......ee....
+......cc....
 ...ss.cccccc
 ..sss.cCCCCC
 ..ss.ccCCCCC
 ..sssccCCCCC
-....cccCwecC
-.l..cccCeecC
-l.lllccpcccc
+....cccCCCCC
+.l..ccppCCmC
+l.lllccpcccm
 l.l..ccccccc
 ..l.lllccccc
 .l..l..l.ccc
 .l..l..l....
 ....l...l...
-""", {"w": "#ffffff", "e": OLHO, "c": "#e2c48f", "C": "#f5e3b8", "s": "#fff3d6", "l": "#d8b678", "p": BOCHECHA})
+""", {"w": "#ffffff", "e": OLHO, "c": "#e2c48f", "C": "#f5e3b8", "s": "#fff3d6", "l": "#d8b678", "p": BOCHECHA, "m": "#9a6f3e"})
 
 
 def mamangava():
@@ -1008,19 +1009,19 @@ def chama_mare():
 .GG....GGG............
 GGGG..GGGGG...........
 GGG....GGGG...........
-GGGG.GGGGG...w...w....
-.GGGGGGGG....e...e....
-..GGGGGG.....c...c....
+GGGG.GGGGG..we...we...
+.GGGGGGGG...ee...ee...
+..GGGGGG....c.....c...
 ....GG....cccccccccc..
 ....GG..ccCCCCCCCCCcc.
-.....GGcCCCwecCCwecCCc
-......cccCCeecCCeecCcc
-...l.lcccpCCCCCCCCpcc.
+.....GGcCCCCCCCCCCCCCc
+......cccCCCmCCCmCCCcc
+...l.lcccpCCCmmmCCpcc.
 ..l.l..ccccccccccccc.g
 ..l.l.l.ccccccccccc.gg
 .l..l.l..l.l..l.l.lg..
 .l.l..l..l.l..l.l..l..
-""", {"G": "#e8553a", "g": "#e39a52", "c": "#4c6a5c", "C": "#7fa08a", "l": "#a07a86", "w": "#ffffff", "e": OLHO, "p": BOCHECHA})
+""", {"G": "#e8553a", "g": "#e39a52", "c": "#4c6a5c", "C": "#7fa08a", "l": "#a07a86", "w": "#ffffff", "e": OLHO, "p": BOCHECHA, "m": "#2f473d"})
 
 
 def uca():

@@ -1620,8 +1620,8 @@ def mare_pinca():
 def mare_femea():
     im = ESPECIES["chama-mare"]()
     f = im.copy()
-    for x in range(12):         # a fêmea não tem a pinça grande
-        for y in range(11):
+    for y in range(11):         # a fêmea não tem a pinça grande
+        for x in range(13 if y < 4 else 12 if y < 7 else 8):
             f.putpixel((x, y), (0, 0, 0, 0))
     t = Tela(9, 7)
     pinca(t, 4, 5, 3, "#e39a52", "#ffc98a")
