@@ -7,6 +7,8 @@ import { areaDe, ESPECIES, metas, presentes, todas, type Especie } from './espec
 import { criarCena } from './cena';
 import { criarCaderno } from './caderno';
 import { criarBalao } from './significado';
+import { alternarSom, somLigado, tocar } from './som';
+import { chover, estourar, voar } from './efeitos';
 
 const CHAVE = 'sabio:anagramas';
 const CHAVE_ANTIGA = 'sabetudo:anagramas'; // nome anterior do site
@@ -29,6 +31,8 @@ let limpaAviso = 0;
 /** Pausa que dá a palavra por terminada; com o mouse, cada letra demora mais. */
 const PAUSA = { teclado: 700, mouse: 1500 };
 let espera = 0; // temporizador ativo enquanto o que está escrito já é uma palavra
+let pousou = -1; // ficha que acabou de entrar na palavra, para animar só ela
+let embalo = 0, ultimoAcerto = 0; // acertos seguidos sobem o tom
 let aceita = false; // a palavra escrita já foi contada, mas ainda pode crescer (casa, casal)
 
 const id = () => `${nivel}-${numero}`;
@@ -125,7 +129,7 @@ function digitar(letra: string) {
     if (!livre || ![...desafio.c, ...desafio.r].some((w) => chave(w).startsWith(maior))) concluir();
   }
   const i = fichas.findIndex((f) => !f.usada && f.letra === letra);
-  if (i < 0) return sacudir(el('letras'));
+  if (i < 0) { tocar('nada'); return sacudir(el('letras')); }
   usar(i);
 }
 function usar(i: number, pausa = PAUSA.teclado) {
@@ -133,6 +137,8 @@ function usar(i: number, pausa = PAUSA.teclado) {
   cancelarEspera();
   fichas[i].usada = true;
   escrita.push(i);
+  pousou = escrita.length - 1;
+  tocar('tecla', 0, pousou);
   // Comuns entram na hora. Raras e repetidas esperam a pausa, porque
   // muitas aparecem no meio de outra palavra que ainda está sendo digitada.
   const palavra = escritaAtual();
@@ -140,11 +146,12 @@ function usar(i: number, pausa = PAUSA.teclado) {
   if (r === 'comum') aceita = registrar(palavra, r);
   if (aceita || r === 'rara' || r === 'repetida') espera = window.setTimeout(concluir, pausa);
   desenharMesa();
+  pousou = -1;
 }
 function apagar() {
   cancelarEspera();
   const i = escrita.pop();
-  if (i !== undefined) fichas[i].usada = false;
+  if (i !== undefined) { fichas[i].usada = false; tocar('apagar', 0, escrita.length); }
   desenharMesa();
 }
 function limpar() {
@@ -160,6 +167,8 @@ function misturar() {
   fichas = embaralhar(fichas);
   escrita = atuais.map((f) => fichas.indexOf(f));
   desenharMesa();
+  tocar('embaralhar');
+  reanimar(el('letras'), 'mexe');
 }
 /** Conta uma palavra válida. Devolve false se o tempo acabou antes. */
 function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
@@ -171,6 +180,13 @@ function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
   recente = palavra;
   salvar(r === 'comum' ? { ...e, a: [...e.a, palavra] } : { ...e, x: [...e.x, palavra] });
   desenhar();
+  // só a parte da mesa onde há letras
+  const letras = el('palavra'), ini = (letras.firstElementChild ?? letras).getBoundingClientRect(), fimLetras = (letras.lastElementChild ?? letras).getBoundingClientRect();
+  const origem = new DOMRect(ini.left, ini.top, fimLetras.right - ini.left, ini.height);
+  const agora = Date.now();
+  embalo = agora - ultimoAcerto < 12_000 ? embalo + 1 : 0;
+  ultimoAcerto = agora;
+  reanimar(el('contagem'), 'sobe');
   const ineditas = anotar(id(), todas(vivosEm(desafio, estado(), nivel, numero)), true);
   desenharArea();
   if (ineditas.length) mostrarDescoberta(ineditas[ineditas.length - 1]);
@@ -180,7 +196,18 @@ function registrar(palavra: string, r: 'comum' | 'rara'): boolean {
   }
   else if (palavra.length === nivel) avisar(`${bonita}: você usou todas as letras!`, 'total');
   else avisar(r === 'rara' ? `${bonita}: palavra rara` : bonita, r);
-  document.querySelector('.nova')?.scrollIntoView({ block: 'nearest' });
+  mostrarNova();
+  const inteira = palavra.length === nivel, fim = r === 'comum' && tudoAchado();
+  if (fim) tocar('restaurada', 0.08);
+  else if (inteira) tocar('inteira', 0.05);
+  else if (r === 'rara') tocar('rara', 0.05);
+  else tocar('acerto', 0.05, palavra.length, embalo);
+  estourar(origem, r === 'rara' ? ['petala', 'brilho'] : inteira ? ['folha', 'brilho'] : ['folha'], inteira ? 22 : 9, inteira ? 1.4 : 1);
+  const destino = document.querySelector(r === 'rara' ? `#raras [data-palavra="${palavra}"]` : '.nova');
+  if (destino) voar(origem, destino.getBoundingClientRect(), r === 'rara' ? 'petala' : 'folha');
+  const chegou = document.querySelector('.meta.chegou');
+  if (chegou) estourar(chegou.getBoundingClientRect(), ['brilho', r === 'rara' ? 'petala' : 'folha'], 12);
+  if (ineditas.length && !fim) tocar('descoberta', 0.4, ineditas[ineditas.length - 1].tipo);
   return true;
 }
 function enviar() {
@@ -200,13 +227,20 @@ function enviar() {
     desconhecida: `“${palavra}” não está no dicionário.`,
   };
   avisar(textos[r], 'erro');
+  tocar(r === 'repetida' ? 'repetida' : 'erro');
   limpar();
   sacudir(el('palavra'));
 }
-function sacudir(alvo: HTMLElement) {
-  alvo.classList.remove('sacode');
+/** Recomeça uma animação de CSS mesmo que ela ainda esteja rodando. */
+function reanimar(alvo: HTMLElement, classe: string) {
+  alvo.classList.remove('sacode', 'mexe', 'sobe');
   void alvo.offsetWidth;
-  alvo.classList.add('sacode');
+  alvo.classList.add(classe);
+}
+const sacudir = (alvo: HTMLElement) => reanimar(alvo, 'sacode');
+/** Leva a lista até a palavra nova. No celular a lista fica embaixo da mesa, e rolar tiraria as letras da tela. */
+function mostrarNova() {
+  if (matchMedia('(min-width: 861px)').matches) document.querySelector('.nova')?.scrollIntoView({ block: 'nearest' });
 }
 function dica() {
   if (!desafio || encerrado()) return;
@@ -218,7 +252,10 @@ function dica() {
   recente = p;
   salvar({ ...e, d: { ...e.d, [p]: menos + 1 } });
   desenhar();
-  document.querySelector('.nova')?.scrollIntoView({ block: 'nearest' });
+  mostrarNova();
+  tocar('dica');
+  const casa = document.querySelector('.nova');
+  if (casa) estourar(casa.getBoundingClientRect(), ['gota'], 7, 0.6);
 }
 function encerrar(motivo: string) {
   if (!desafio || encerrado()) return;
@@ -226,6 +263,7 @@ function encerrar(motivo: string) {
   limpar();
   desenhar();
   avisar(motivo);
+  tocar('fim');
 }
 
 // ---------- tempo ----------
@@ -233,8 +271,14 @@ function verificarTempo() {
   const { t } = estado();
   if (!t || encerrado() || tudoAchado()) return;
   if (Date.now() >= t) encerrar('Acabou o tempo. Veja as que faltaram.');
-  else desenharTitulo();
+  else {
+    desenharTitulo();
+    const s = Math.ceil((t - Date.now()) / 1000);
+    if (s <= 10 && s !== segundo) tocar('segundo');
+    segundo = s;
+  }
 }
+let segundo = 0;
 setInterval(verificarTempo, 500);
 
 // ---------- desenhar ----------
@@ -251,13 +295,17 @@ function ficha(letra: string, rotulo: string, aoClicar: () => void, usada = fals
 function desenharMesa() {
   document.body.style.setProperty('--n', String(nivel));
   el('palavra').classList.toggle('aceita', aceita);
+  el('letras').classList.remove('mexe');
   el('letras').replaceChildren(...fichas.map((f, i) => ficha(f.letra, `Letra ${f.letra}`, () => usar(i, PAUSA.mouse), f.usada)));
   el('palavra').replaceChildren(...escrita.map((i, pos) => ficha(fichas[i].letra, `Tirar ${fichas[i].letra}`, () => {
     cancelarEspera();
     fichas[i].usada = false;
     escrita.splice(pos, 1);
+    tocar('apagar', 0, pos);
     desenharMesa();
   })));
+  for (const caixa of [el('letras'), el('palavra')]) [...caixa.children].forEach((f, i) => (f as HTMLElement).style.setProperty('--i', String(i)));
+  if (pousou >= 0) el('palavra').children[pousou]?.classList.add('pousa');
 }
 function desenharTitulo() {
   const { t } = estado();
@@ -273,6 +321,7 @@ const esconderBalao = criarBalao(el('balao'), document.querySelector<HTMLElement
 function significado(entrada: string, classe: string, tipo: 'comum' | 'rara') {
   const span = document.createElement('span');
   span.className = classe;
+  span.dataset.palavra = chave(entrada);
   entrada.split('/').forEach((forma, i) => {
     if (i) span.append(' ');
     const a = document.createElement('a');
@@ -286,7 +335,7 @@ function significado(entrada: string, classe: string, tipo: 'comum' | 'rara') {
   return span;
 }
 // ---------- floresta ----------
-const pintarCena = criarCena(el<HTMLCanvasElement>('cena'), base);
+const cena = criarCena(el<HTMLCanvasElement>('cena'), base);
 const LOCAL = { serra: 'na serra', litoral: 'no litoral' };
 /** espécie -> áreas (desafios) em que ela já apareceu */
 const encontros = new Map<string, Set<string>>();
@@ -324,6 +373,7 @@ function mostrarDescoberta(s: Especie | null) {
   b.style.animation = '';
 }
 const contagem = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+const andou = new Map<string, number>();
 let voltaram = ''; // área e espécies já mostradas, para animar só as que acabaram de voltar
 function desenharArea() {
   el('colecao').textContent = `${encontros.size}/${ESPECIES.length}`;
@@ -350,7 +400,10 @@ function desenharArea() {
     im.alt = '';
     if (!conhecida) im.className = 'sombra';
     const barra = document.createElement('i');
-    barra.style.setProperty('--andado', String(m.andado));
+    // parte de onde estava, para a barrinha crescer à vista
+    barra.style.setProperty('--andado', String(antes[0] === id() ? andou.get(s.id) ?? 0 : m.andado));
+    requestAnimationFrame(() => requestAnimationFrame(() => barra.style.setProperty('--andado', String(m.andado))));
+    andou.set(s.id, m.andado);
     b.append(im, barra);
     b.addEventListener('click', () => { abrirCaderno(s.id); desenharArea(); });
     li.append(b);
@@ -387,12 +440,13 @@ function celebrar(k: string) {
   el('restaurada').replaceChildren(moldura, p, q);
   esconderBalao();
   el<HTMLDialogElement>('dlg-restaurada').showModal();
+  chover();
 }
 function desenharCena() {
-  if (!desafio) return pintarCena(null);
+  if (!desafio) return cena.pintar(null);
   const area = areaDe(nivel, numero);
   const vivos = vivosEm(desafio, estado(), nivel, numero);
-  pintarCena(area, vivos, nivel * 7 + numero);
+  cena.pintar(area, vivos, nivel * 7 + numero);
   const nomes = todas(vivos).map((s) => s.nome.toLowerCase());
   el('cena').setAttribute('aria-label', `Área ${LOCAL[area.regiao]}, ${Math.round(vivos.parte * 100)}% restaurada. ` +
     (nomes.length ? `Já voltaram: ${nomes.join(', ')}.` : 'Ainda não há espécies aqui.'));
@@ -598,6 +652,8 @@ el('form-senha').addEventListener('submit', (ev) => {
     return;
   }
   el('aviso-senha').textContent = 'Senha errada. Tente de novo.';
+  tocar('erro');
+  sacudir(campoSenha);
   campoSenha.select();
 });
 
@@ -611,6 +667,38 @@ document.querySelectorAll('dialog').forEach((d) => {
   let comecouFora = false;
   d.addEventListener('pointerdown', (ev) => { comecouFora = fora(ev); });
   d.addEventListener('click', (ev) => { if (comecouFora && fora(ev)) d.close(); });
+});
+
+// ---------- sons da interface e da cena ----------
+const mostrarSom = () => {
+  const b = el('som');
+  b.setAttribute('aria-pressed', String(somLigado()));
+  b.querySelector('img')!.src = `${base}especies/${somLigado() ? 'som' : 'mudo'}.png`;
+};
+el('som').addEventListener('click', () => { alternarSom(); mostrarSom(); });
+mostrarSom();
+// Estes já têm som próprio.
+const COM_SOM = '.ficha, #apagar, #embaralhar, #enviar, #dica, #som';
+document.addEventListener('click', (ev) => {
+  const b = (ev.target as HTMLElement).closest?.('button, summary, .botao, .achada a, .perdida a');
+  if (!b || b.matches(COM_SOM)) return;
+  tocar(b.matches('.voltar, .vizinha, .cartao, .grupo') ? 'pagina' : 'clique');
+}, true);
+new MutationObserver((ms) => ms.forEach((m) => {
+  const d = m.target as HTMLDialogElement;
+  if (d.id !== 'dlg-restaurada' || !d.open) tocar(d.open ? 'abrir' : 'fechar', 0.02);
+})).observe(document.body, { subtree: true, attributeFilter: ['open'] });
+
+const AVES = new Set(['gralha-azul', 'papagaio-de-peito-roxo', 'saira-sete-cores', 'tucano-de-bico-verde']);
+const telaCena = el<HTMLCanvasElement>('cena');
+telaCena.addEventListener('pointermove', (ev) => { telaCena.style.cursor = cena.quem(ev.clientX, ev.clientY) ? 'pointer' : ''; });
+telaCena.addEventListener('click', (ev) => {
+  const c = cena.quem(ev.clientX, ev.clientY);
+  if (!c) return;
+  cena.cutucar(c.chave);
+  const tipo = ESPECIES.find((s) => s.id === c.id)?.tipo ?? 'planta';
+  tocar('voz', 0, tipo, AVES.has(c.id));
+  estourar(new DOMRect(ev.clientX - 12, ev.clientY - 8, 24, 8), [tipo === 'planta' ? 'folha' : 'brilho'], 6, 0.7);
 });
 
 // Depois de um clique com o mouse, espaço e enter voltam a ser do jogo, e não do botão clicado.

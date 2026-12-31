@@ -772,6 +772,31 @@ def icone():
     return mapa(broto.replace("llll.llll", "lllltllll").strip("\n") + "\n" + CARA.strip("\n"), CORES_MARCA, CREME)
 
 
+def som(mudo=False):
+    t = mapa("""
+.....ww.......
+....www....w..
+...wwww..w..w.
+wwwwwww...w.w.
+wwwwwww...w.w.
+wwwwwww...w.w.
+...wwww..w..w.
+....www....w..
+.....ww.......
+""" if not mudo else """
+.....ww.......
+....www.......
+...wwww.r...r.
+wwwwwww..r.r..
+wwwwwww...r...
+wwwwwww..r.r..
+...wwww.r...r.
+....www.......
+.....ww.......
+""", {"w": "#ffffff", "r": "#ffb3a6"})
+    return t
+
+
 ESPECIES = {
     "bracatinga": bracatinga, "xaxim": xaxim, "erva-mate": erva_mate, "goiabeira-serrana": goiabeira,
     "imbuia": imbuia, "araucaria": araucaria,
@@ -781,7 +806,7 @@ ESPECIES = {
     "saira-sete-cores": saira, "tucano-de-bico-verde": tucano, "tamandua-mirim": tamandua, "bugio-ruivo": bugio,
     "borboleta-morfo": borboleta, "jatai": jatai, "formiga-da-embauba": formiga, "vaga-lume": vagalume,
     "donzelinha": donzelinha, "louva-a-deus": louva, "bicho-pau": bicho_pau, "cigarra": cigarra,
-    "muda": muda, "caderno": livro, "marca": marca, "icone": icone,
+    "muda": muda, "caderno": livro, "som": som, "mudo": lambda: som(True), "marca": marca, "icone": icone,
 }
 
 if __name__ == "__main__":

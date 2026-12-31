@@ -11,6 +11,11 @@ export function criarCena(canvas: HTMLCanvasElement, base: string) {
   const ctx = canvas.getContext('2d')!;
   let atual: { area: Area; vivos: Presentes; semente: number } | null = null;
   let quadro = 0;
+  /** quem está na tela agora, com o retângulo que ocupa */
+  let caixas: { chave: string; id: string; x: number; y: number; w: number; h: number }[] = [];
+  const nasceu = new Map<string, number>(); // quem brotou e quando (negativo: já estava aqui)
+  const cutucada = new Map<string, number>();
+  let animando = false;
 
   const imagem = (id: string) => {
     let im = imagens.get(id);
@@ -26,14 +31,28 @@ export function criarCena(canvas: HTMLCanvasElement, base: string) {
     const n = (c: string, i: number) => parseInt(c.slice(i, i + 2), 16);
     return '#' + [1, 3, 5].map((i) => Math.round(n(a, i) + (n(b, i) - n(a, i)) * q).toString(16).padStart(2, '0')).join('');
   };
-  const por = (id: string, x: number, chao: number) => {
+  /** Quem acabou de chegar brota do chão, passando um pouco do tamanho; quem foi cutucado dá uns pulinhos. */
+  const por = (chave: string, id: string, x: number, chao: number, planta: boolean) => {
+    const agora = performance.now();
+    if (!nasceu.has(chave)) nasceu.set(chave, quieto.matches ? -1e4 : agora); // antes da imagem, que pode demorar
     const im = imagem(id);
-    if (im) ctx.drawImage(im, Math.round(x - im.width / 2), Math.round(chao - im.height));
+    if (!im) return;
+    const q = Math.min(1, (agora - nasceu.get(chave)!) / 550);
+    const cresce = q < 1 ? 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2 : 1;
+    const p = quieto.matches ? 1 : Math.min(1, (agora - (cutucada.get(chave) ?? -1e4)) / 480);
+    const pulo = p < 1 ? Math.abs(Math.sin(p * Math.PI * 2)) * (1 - p) : 0;
+    const balanco = p < 1 && planta ? Math.round(Math.sin(p * Math.PI * 6) * 2 * (1 - p)) : 0;
+    const h = Math.max(1, Math.round(im.height * cresce)), w = im.width;
+    const px = Math.round(x - w / 2) + balanco, py = Math.round(chao - h - (planta ? 0 : pulo * 8));
+    ctx.drawImage(im, px, py, w, h);
+    caixas.push({ chave, id, x: px, y: py, w, h });
+    if ((q < 1 || p < 1) && !animando) { animando = true; requestAnimationFrame(() => { animando = false; pintar(); }); }
   };
 
   function pintar() {
     const r = canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
+    caixas = [];
     const escala = r.width < 500 ? 2 : 3;
     const W = Math.ceil(r.width / escala), H = Math.ceil(r.height / escala);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
@@ -91,25 +110,37 @@ export function criarCena(canvas: HTMLCanvasElement, base: string) {
 
     const { vivos, area } = atual;
     const cheios = Math.min(LUGARES.length, Math.ceil(vivos.parte * LUGARES.length));
-    const coisas: { id: string; x: number; y: number }[] = [];
+    const coisas: { chave: string; id: string; x: number; y: number }[] = [];
     for (let i = 0; i < cheios; i++) {
       const p: Especie = area.plantas[QUEM[i]];
-      coisas.push({ id: p.id, x: W * LUGARES[i], y: p.baixa ? chao + 19 + (i % 3) * 5 : chao + 4 + (i % 3) * 3 });
+      coisas.push({ chave: `${p.id}@${i}`, id: p.id, x: W * LUGARES[i], y: p.baixa ? chao + 19 + (i % 3) * 5 : chao + 4 + (i % 3) * 3 });
     }
-    for (let i = cheios; i < Math.min(cheios + 2, LUGARES.length); i++) coisas.push({ id: 'muda', x: W * LUGARES[i], y: chao + 14 });
-    if (vivos.bichos.length) coisas.push({ id: area.bicho.id, x: W * 0.36, y: H - 2 });
-    coisas.sort((a, b) => a.y - b.y).forEach((c) => por(c.id, c.x, c.y));
+    for (let i = cheios; i < Math.min(cheios + 2, LUGARES.length); i++) coisas.push({ chave: `muda@${i}`, id: 'muda', x: W * LUGARES[i], y: chao + 14 });
+    if (vivos.bichos.length) coisas.push({ chave: area.bicho.id, id: area.bicho.id, x: W * 0.36, y: H - 2 });
+    coisas.sort((a, b) => a.y - b.y).forEach((c) => por(c.chave, c.id, c.x, c.y, c.chave !== area.bicho.id));
     vivos.insetos.forEach((s, i) => {
       const x = W * [0.62, 0.17, 0.85][i];
       const sobe = s.voa ? 34 + i * 9 + ((quadro + i) % 2) : 0;
-      por(s.id, x, H - 5 - sobe);
+      por(s.id, s.id, x, H - 5 - sobe, false);
     });
   }
 
   new ResizeObserver(pintar).observe(canvas);
   setInterval(() => { if (!quieto.matches && !document.hidden) { quadro++; pintar(); } }, 600);
-  return (area: Area | null, vivos?: Presentes, semente = 0) => {
-    atual = area && vivos ? { area, vivos, semente } : null;
-    pintar();
+  return {
+    pintar(area: Area | null, vivos?: Presentes, semente = 0) {
+      const outra = !area || !atual || atual.semente !== semente;
+      atual = area && vivos ? { area, vivos, semente } : null;
+      if (outra) nasceu.clear();
+      pintar();
+      if (outra) for (const k of nasceu.keys()) nasceu.set(k, -1e4); // ao abrir a área, a mata já está crescida
+    },
+    /** Quem está neste ponto da janela. */
+    quem(cx: number, cy: number) {
+      const r = canvas.getBoundingClientRect();
+      const x = ((cx - r.left) / r.width) * canvas.width, y = ((cy - r.top) / r.height) * canvas.height;
+      return caixas.findLast((c) => x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h);
+    },
+    cutucar(chave: string) { cutucada.set(chave, performance.now()); pintar(); },
   };
 }
