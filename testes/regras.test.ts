@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { avaliar, cabe, chave, desafioDoDia, juntar, lerProgresso, novoEstado } from '../src/jogo/regras.ts';
+import { avaliar, cabe, chave, desafioDoDia, juntar, juntarDiario, lerDiario, lerProgresso, novoEstado } from '../src/jogo/regras.ts';
 
-import { ESPECIES, GRUPOS, areaDe, metas, presentes, todas } from '../src/jogo/especies.ts';
+import { momento } from '../src/jogo/momento.ts';
+import { ESPECIES, GRUPOS, abertas, areaDe, daRegiao, metas, presentes, sortearRegiao, todas } from '../src/jogo/especies.ts';
 
 const indice = JSON.parse(readFileSync('src/dados/anagramas.json', 'utf8'));
 const d = { l: 'oarmocd', c: ['roça/roca', 'cordão'], r: ['açor'] };
@@ -62,11 +63,42 @@ test('toda espécie tem arte, verbetes e lugar para ser achada', () => {
   }
   const usados = new Set(ESPECIES.flatMap((e) => [e.ordem, e.familia]));
   assert.deepEqual(Object.keys(GRUPOS).filter((g) => !usados.has(g)), []);
-  for (const n of [6, 7, 8, 9, 10]) {
+  for (const n of [6, 7, 8, 9, 10]) for (const restauradas of [0, 5]) {
     const vistas = new Set<string>();
-    for (let i = 0; i < 24; i++) todas(presentes(areaDe(n, i), 10, 10, 10)).forEach((e) => vistas.add(e.id));
-    assert.equal(vistas.size, ESPECIES.length, `nível ${n}`);
+    for (let i = 0; i < 80; i++) todas(presentes(areaDe(n, i, sortearRegiao(n, i, restauradas)), 10, 10, 10)).forEach((e) => vistas.add(e.id));
+    const podem = new Set(abertas(restauradas).flatMap(daRegiao).map((e) => e.id));
+    assert.deepEqual([...vistas].sort(), [...podem].sort(), `nível ${n}, ${restauradas} restauradas`);
   }
+});
+
+test('regiões novas não mudam as áreas já jogadas', () => {
+  // divisão que valia antes: serra e litoral, alternadas
+  for (const n of [6, 7, 8, 9, 10]) for (let i = 0; i < 400; i++) assert.equal(areaDe(n, i).regiao, (n + i) % 2 ? 'serra' : 'litoral');
+  const a = areaDe(7, 3);
+  assert.deepEqual([...a.plantas, ...a.insetos, a.bicho].map((e) => e.id), ['manaca-da-serra', 'guaimbe', 'laelia', 'palmito-jucara', 'donzelinha', 'cigarra', 'formiga-da-embauba', 'saira-sete-cores']);
+  assert.deepEqual(abertas(4), ['litoral', 'serra', 'restinga']);
+  assert.ok(abertas(5).includes('manguezal'));
+  const texto = JSON.stringify({ jogo: 'anagramas', desafios: { '7-1': { a: ['roca'] }, '7-2': { a: ['amor'], r: 'restinga' }, '7-3': { a: [], r: 'lua' } } });
+  const p = lerProgresso(texto)!;
+  assert.deepEqual([p['7-1'].r, p['7-2'].r, p['7-3'].r], [undefined, 'restinga', undefined]);
+  assert.equal(juntar(p['7-1'], p['7-2']).r, 'restinga');
+});
+
+test('o diário guarda a primeira vez e recusa lixo', () => {
+  const d = lerDiario('{"diario":{"quati":["2026-12-30","roça","7-3"],"x":[1],"cutia":["ontem","a","7-1"]}}');
+  assert.deepEqual(d, { quati: ['2026-12-30', 'roça', '7-3'] });
+  assert.deepEqual(lerDiario('oi'), {});
+  assert.equal(juntarDiario(d, { quati: ['2027-01-02', 'amor', '8-1'] }).quati[0], '2026-12-30');
+  assert.equal(juntarDiario({ quati: ['2027-01-02', 'amor', '8-1'] }, d).quati[1], 'roça');
+});
+
+test('hora e estação seguem o relógio', () => {
+  const m = (t: string) => momento(new Date(t));
+  assert.equal(m('2026-12-30T12:00').noite, 0);
+  assert.equal(m('2026-12-30T23:00').noite, 1);
+  assert.equal(m('2026-12-30T03:00').noite, 1);
+  assert.ok(m('2026-12-30T18:00').aurora === 1);
+  assert.deepEqual(['2026-12-30', '2026-04-10', '2026-07-10', '2026-10-10'].map((d) => m(d + 'T12:00').estacao), ['verao', 'outono', 'inverno', 'primavera']);
 });
 
 test('a área se recupera aos poucos', () => {

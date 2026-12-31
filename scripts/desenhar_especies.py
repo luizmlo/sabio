@@ -797,6 +797,299 @@ wwwwwww..r.r..
     return t
 
 
+# ---------- restinga ----------
+def salsa():
+    t = Tela(54, 24, 21)
+    t.linha((0, 20, 14, 18, 28, 20, 42, 18, 53, 20), "#8a5a4a", 2)
+    for x, y in ((6, 13), (15, 15), (26, 13), (37, 15), (47, 13), (20, 20), (32, 20), (43, 21)):
+        t.linha((x, y + 3, x, 19), CLARO[0])
+        for s in (-1, 1):       # folha de duas pontas, como uma pata de cabra
+            t.elipse(x + s * 2.5, y, 3, 3.5, FOLHA_SAL[1 if s > 0 else 2])
+        t.linha((x, y - 1, x, y + 3), FOLHA_SAL[0])
+    for x, y in ((11, 7), (32, 6), (43, 8)):
+        t.linha((x, y + 3, x, y + 9), CLARO[0])
+        t.elipse(x, y, 5, 4, "#e070b8"); t.elipse(x, y - 1, 3, 2, "#f3a6da"); t.elipse(x, y, 1, 1, "#8d2f7c")
+    t.rosto(24, 14)
+    return t.fim()
+
+
+FOLHA_SAL = ("#2f7a3f", "#4a9e4a", "#7cc65c")
+CINZENTO = ("#4d7d72", "#77a896", "#aed0b8")
+
+
+def butia():
+    t = Tela(58, 52, 22)
+    t.poli([(24, 51), (25, 30), (33, 30), (34, 51)], TRONCO[1])
+    for y in range(32, 51, 4):      # restos das folhas velhas
+        t.linha((24, y + 2, 29, y, 34, y + 2), TRONCO[0]); t.linha((25, y + 1, 29, y - 1), TRONCO[2])
+    for dx, dy in ((-26, 4), (26, 4), (-25, -8), (25, -8), (-17, -20), (17, -20), (-6, -24), (7, -24)):
+        fronde(t, 29, 28, dx, dy, CINZENTO, 15, 6)
+    for x, y in ((21, 32), (19, 35), (22, 36), (20, 39), (23, 40), (24, 34), (17, 38), (21, 43)):
+        t.elipse(x, y, 1.5, 1.5, "#f59a2c"); t.px(x - 1, y - 1, "#ffd98a")
+    t.copa(29, 27, 6, 5, CINZENTO, 3)
+    t.rosto(27, 26)
+    return t.fim()
+
+
+def pitangueira():
+    t = Tela(42, 42, 23)
+    t.linha((20, 41, 19, 28, 12, 20), "#b08a6a", 3); t.linha((20, 32, 29, 21), "#8a6248", 2); t.linha((18, 40, 18, 30), "#d3b290")
+    for x, y, a, b in ((11, 21, 9, 7), (30, 21, 9, 7), (20, 12, 13, 10), (20, 21, 12, 7)):
+        t.copa(x, y, a, b, LUSTROSO)
+    for x, y in ((8, 24), (14, 9), (27, 8), (33, 22), (13, 26), (27, 26), (22, 4)):
+        t.d.rectangle((x - 1, y, x + 2, y + 2), fill="#e23a2e"); t.linha((x, y + 3, x + 1, y + 3), "#a81f24"); t.px(x, y, "#ffb39a")
+    for x, y in ((18, 7), (31, 15), (9, 17)):
+        t.d.rectangle((x, y, x + 1, y + 1), fill="#ffffff")
+    t.rosto(18, 15)
+    return t.fim()
+
+
+LUSTROSO = ("#1f6440", "#2f8f4c", "#77cc62")
+
+
+def aroeira():
+    t = Tela(50, 46, 24)
+    t.linha((24, 45, 23, 30, 13, 21), TRONCO[1], 4); t.linha((25, 34, 36, 22), TRONCO[0], 3); t.linha((23, 44, 22, 32), TRONCO[2])
+    for x, y, a, b in ((12, 21, 11, 8), (38, 21, 10, 8), (25, 12, 16, 10), (25, 22, 15, 7)):
+        t.copa(x, y, a, b)
+    for x, y in ((8, 24), (17, 7), (32, 8), (40, 24), (17, 27), (32, 27), (42, 16)):
+        for dx, dy in ((0, 0), (2, 1), (-2, 1), (1, 3), (-1, 3), (0, 5)):
+            t.d.rectangle((x + dx, y + dy, x + dx + 1, y + dy + 1), fill="#e8466a" if (dx + dy) % 2 else "#ff7d92")
+    t.rosto(23, 15)
+    return t.fim()
+
+
+def maria_farinha():
+    return espelho("""
+......ww....
+......we....
+......ww....
+......c.....
+...ss.cccccc
+..sss.cCCCCC
+..ss.ccCCCCC
+..sssccCCCCC
+....cccCwecC
+.l..cccCeecC
+l.lllccpcccc
+l.l..ccccccc
+..l.lllccccc
+.l..l..l.ccc
+.l..l..l....
+....l...l...
+""", {"w": "#ffffff", "e": OLHO, "c": "#e2c48f", "C": "#f5e3b8", "s": "#fff3d6", "l": "#d8b678", "p": BOCHECHA})
+
+
+def mamangava():
+    return mapa("""
+.........aaaa.......
+.......aaAAAaa......
+......aAAAAAa..aaa..
+......aAAAAa.aaAAa..
+..k...aAAAa.aAAAa...
+...k..kkkkaaAAAa....
+..kkkkkkKKKKkkkk....
+.kkkkkkyKKKKKkkkkk..
+.kkwekkKKKKKkkKkkkk.
+.kkeekkkkkkkkkKkkkkk
+.kckkkkkkkkkkkKkkkkk
+..kkkkkkkkkkkkkkkkk.
+....kk.kkkkkkkkkkk..
+....k..k.kk.kk......
+...k...k..k..k......
+""", {"k": "#2c2a38", "K": "#55506a", "y": "#55506a", "a": "#7a4a34", "A": "#c98a4a", "w": "#ffffff", "e": "#0c0c12", "c": BOCHECHA})
+
+
+def coruja():
+    return mapa("""
+....bbbbbbbb....
+...bbbbbbbbbb...
+..bbwwwbbwwwbb..
+..bwwyywwyywwb..
+..bwyeeyyeeywb..
+..bwyewyyewywb..
+..bcwyynnyywcb..
+..bbwwwnnwwwbb..
+...bwwwwwwwwb...
+..bbbbwwwwbbbb..
+.bbdbwwbbwwbdbb.
+.bdbwbbwwbbwbdb.
+.bbdwwwbbwwwdbb.
+.bdbwbbwwbbwbdb.
+.bbdwwwwwwwwdbb.
+..bbdwwbbwwdbb..
+...bbwwwwwwbb...
+....bwwwwwwb....
+.....ww..ww.....
+.....ll..ll.....
+.....ll..ll.....
+.....ll..ll.....
+....lll..lll....
+""", {"b": "#9a6b43", "d": "#d9b98a", "w": "#fff1d8", "y": "#ffd23e", "e": OLHO, "n": "#c9a25a", "l": "#e3cfa4", "c": BOCHECHA})
+
+
+def lagartixa():
+    return mapa("""
+...ssss.........................
+..ssssssss......................
+.sswessssssddsssdds.............
+.sseesssssssssssssssss..........
+.scssssdssddssddssddsssss.......
+..ssssssssssssssssssssssssss....
+....lllllllllllllssssddsssssss..
+......ss.lllll..ss....sssddssss.
+.....ss........ss..........sssss
+....sss.......sss..............s
+""", {"s": "#dcc08a", "d": "#7a5b3c", "l": "#fff0cf", "w": "#ffffff", "e": OLHO, "c": BOCHECHA})
+
+
+# ---------- manguezal ----------
+def mangue_vermelho():
+    t = Tela(52, 58, 25)
+    casca = ("#6d3d33", "#a0604a", "#cb8a68")
+    t.tronco(24, 24, 40, 4, casca)
+    for dx, y in ((-21, 30), (-14, 34), (-8, 37), (8, 37), (15, 34), (22, 30)):   # raízes em arco
+        pts = []
+        for i in range(9):
+            q = i / 8
+            pts += [26 + dx * math.sin(q * math.pi / 2), y + (57 - y) * q ** 2.2]
+        t.linha(pts, casca[1 if dx < 0 else 0], 2)
+    for x, y, a, b in ((12, 20, 11, 8), (39, 20, 11, 8), (25, 11, 16, 10), (25, 21, 15, 7)):
+        t.copa(x, y, a, b, LUSTROSO)
+    for x, y in ((8, 25), (17, 26), (34, 26), (43, 24)):       # propágulos pendurados
+        t.d.rectangle((x, y, x + 1, y + 1), fill="#8a5a3a"); t.linha((x, y + 2, x, y + 9), "#a9cf62", 2)
+    t.rosto(23, 14)
+    return t.fim()
+
+
+def mangue_branco():
+    t = Tela(46, 54, 26)
+    casca = ("#7a6d62", "#a89b8c", "#d2c7b6")
+    t.linha((22, 53, 21, 34, 12, 22), casca[1], 4); t.linha((23, 38, 33, 22), casca[0], 3); t.linha((20, 52, 20, 36), casca[2])
+    for x, y, a, b in ((11, 20, 10, 9), (34, 20, 10, 9), (22, 11, 14, 10), (22, 23, 13, 7)):
+        t.copa(x, y, a, b, ("#4b8a45", "#75b356", "#b7df80"))
+    for x, y in ((7, 16), (17, 6), (30, 9), (37, 23), (15, 26), (28, 27)):
+        t.linha((x, y, x + 3, y + 3), "#e06a5a"); t.d.rectangle((x + 3, y + 3, x + 4, y + 5), fill="#dfe9b0")
+    t.rosto(20, 14)
+    return t.fim()
+
+
+def siriuba():
+    t = Tela(56, 56, 27)
+    casca = ("#5f594d", "#8d8570", "#bdb396")
+    t.tronco(25, 24, 51, 5, casca)
+    t.linha((27, 34, 16, 24), casca[1], 3); t.linha((28, 32, 39, 24), casca[0], 3)
+    for i, x in enumerate(range(3, 55, 5)):      # raízes que respiram
+        if not 22 < x < 32:
+            t.linha((x, 55, x, 47 - (i * 5) % 4), casca[1], 2)
+    t.linha((2, 54, 54, 54), casca[0], 2)
+    for x, y, a, b in ((14, 20, 13, 8), (42, 20, 12, 8), (28, 11, 17, 10), (28, 21, 15, 7)):
+        t.copa(x, y, a, b, ("#3b6b58", "#5f9277", "#a3c7a4"))
+    for x, y in ((10, 17), (21, 5), (36, 8), (46, 21), (19, 24), (37, 25)):
+        t.d.rectangle((x, y, x + 1, y + 1), fill="#ffffff"); t.px(x + 2, y + 1, "#ffd94f")
+    t.rosto(26, 14)
+    return t.fim()
+
+
+def algodoeiro():
+    t = Tela(50, 40, 28)
+    for p in ((24, 39, 22, 28, 10, 20), (25, 39, 27, 26, 39, 19), (24, 39, 24, 20)):
+        t.linha(p, TRONCO[1], 2)
+    for x, y, a, b in ((10, 21, 10, 8), (39, 21, 10, 8), (24, 11, 15, 10), (24, 22, 14, 8)):
+        t.copa(x, y, a, b, ("#3b7d4a", "#5fa758", "#a2d678"))
+    for x, y in ((9, 15), (32, 6), (40, 24), (16, 27)):
+        t.elipse(x, y, 4.5, 4, "#ffd23e"); t.elipse(x - 1, y - 1, 2.5, 2, "#fff09a"); t.elipse(x, y + 1, 1, 1, "#8d2f3c")
+    t.rosto(22, 14)
+    return t.fim()
+
+
+def chama_mare():
+    return mapa("""
+.GG....GGG............
+GGGG..GGGGG...........
+GGG....GGGG...........
+GGGG.GGGGG...w...w....
+.GGGGGGGG....e...e....
+..GGGGGG.....c...c....
+....GG....cccccccccc..
+....GG..ccCCCCCCCCCcc.
+.....GGcCCCwecCCwecCCc
+......cccCCeecCCeecCcc
+...l.lcccpCCCCCCCCpcc.
+..l.l..ccccccccccccc.g
+..l.l.l.ccccccccccc.gg
+.l..l.l..l.l..l.l.lg..
+.l.l..l..l.l..l.l..l..
+""", {"G": "#e8553a", "g": "#e39a52", "c": "#4c6a5c", "C": "#7fa08a", "l": "#a07a86", "w": "#ffffff", "e": OLHO, "p": BOCHECHA})
+
+
+def uca():
+    return espelho("""
+..........w..e..
+..pp...pp.wb.e..
+.ppp...ppp.bbb..
+.pp.....pp.bBBBB
+.ppp..pppbbBBBBB
+..pppppp.bBBBBBB
+....ppp.bbBBBBBB
+.....rrbbbBweBBB
+..rr..rbbbBeeBBB
+.rrrrrrbbbcBBBBB
+rr....rrbbbbBBBB
+r..rrrrrrbbbbbbb
+..rr..rrr.bbbbbb
+..r..rr..rr.....
+.r...r...r......
+.....r...r......
+""".replace("e..\n", "...\n", 2).replace("w..", "...", 1), {"p": "#d9b7c8", "b": "#40698a", "B": "#6f9fc0", "r": "#9a3f5a", "w": "#ffffff", "e": OLHO, "c": BOCHECHA})
+
+
+def guara():
+    return mapa("""
+.......rrrr...............
+......rrrrrr..............
+.....RrrwerrR.............
+...kkkrreerrr.............
+..kkk..rrcrrr.............
+.kk.......rrrr............
+kk.........rrr............
+k..........rrrrrrrrr......
+k.........rrrRRRRRRrrr....
+..........rrRRRRRRRRRrrr..
+..........rrrRRRRRRRRRrrrk
+...........rrrRRRRRRRrrrkk
+............rrrrrrrrrrkkk.
+..............rrrrrrr.....
+...............l...l......
+...............l...l......
+...............l...l......
+...............l...l......
+...............l...l......
+..............ll..ll......
+""", {"r": "#e8402f", "R": "#ff7a5c", "k": "#2e2730", "w": "#ffffff", "e": OLHO, "l": "#d98a86", "c": "#ffb0a8"})
+
+
+def mao_pelada():
+    return mapa("""
+...gg....gg.............kkk.
+...ggg..ggg............kkkkk
+...gggggggg............ttttt
+..ggwwggwwgg...........kkkk.
+..wkkkkkkkkwgggggggg...tttt.
+..kkwekkwekkggggggggggkkkk..
+..wkeekkeekwggggggggggttt...
+...wwwnnwwwgggggggggggkk....
+...cwwwwwwcggggggggggg......
+....gwwwwggggggggggggg......
+.....ggggggggggggggggg......
+.....dddgddggggggdddgg......
+.....dd..dd......dd.dd......
+.....dd..dd......dd.dd......
+.....dd..dd......dd.dd......
+....ddd.ddd.....ddd.ddd.....
+""", {"g": "#a08d78", "k": "#3a302e", "w": "#f6ead6", "t": "#cdb799", "e": "#0d0b0b", "n": "#241c1c", "d": "#4b3d38", "c": BOCHECHA})
+
+
 # ---------- enfeites do caderno ----------
 def deco_ramo():
     """Ramo comprido com folhas alternadas e frutinhos, para o canto da página."""
@@ -855,6 +1148,10 @@ ESPECIES = {
     "saira-sete-cores": saira, "tucano-de-bico-verde": tucano, "tamandua-mirim": tamandua, "bugio-ruivo": bugio,
     "borboleta-morfo": borboleta, "jatai": jatai, "formiga-da-embauba": formiga, "vaga-lume": vagalume,
     "donzelinha": donzelinha, "louva-a-deus": louva, "bicho-pau": bicho_pau, "cigarra": cigarra,
+    "salsa-da-praia": salsa, "butia-da-praia": butia, "pitangueira": pitangueira, "aroeira-vermelha": aroeira,
+    "maria-farinha": maria_farinha, "mamangava": mamangava, "coruja-buraqueira": coruja, "lagartixa-da-praia": lagartixa,
+    "mangue-vermelho": mangue_vermelho, "mangue-branco": mangue_branco, "siriuba": siriuba, "algodoeiro-da-praia": algodoeiro,
+    "chama-mare": chama_mare, "caranguejo-uca": uca, "guara": guara, "mao-pelada": mao_pelada,
     "muda": muda, "caderno": livro, "deco-ramo": deco_ramo, "deco-samambaia": deco_samambaia, "deco-cogumelos": deco_cogumelos, "som": som, "mudo": lambda: som(True), "marca": marca, "icone": icone,
 }
 

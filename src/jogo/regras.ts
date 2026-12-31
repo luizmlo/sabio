@@ -6,7 +6,12 @@ export interface Estado {
   /** quantas letras foram reveladas por palavra */ d: Record<string, number>;
   /** 1 quando as respostas foram abertas */ f: 0 | 1;
   /** horário em que o tempo acaba, no modo de 5 minutos */ t: number;
+  /** região da área, gravada na primeira jogada; as áreas de antes das regiões novas não têm */ r?: Regiao;
 }
+export type Regiao = 'serra' | 'litoral' | 'restinga' | 'manguezal';
+export const REGIOES: Regiao[] = ['litoral', 'serra', 'restinga', 'manguezal'];
+/** Primeira aparição de cada espécie: dia (AAAA-MM-DD), palavra que a trouxe e área. */
+export type Diario = Record<string, [dia: string, palavra: string, area: string]>;
 export type Resultado = 'comum' | 'rara' | 'repetida' | 'curta' | 'letras' | 'desconhecida';
 
 export const novoEstado = (): Estado => ({ a: [], x: [], d: {}, f: 0, t: 0 });
@@ -69,6 +74,7 @@ export function lerProgresso(texto: string): Record<string, Estado> | null {
     const d: Record<string, number> = {};
     for (const [k, v] of Object.entries(e.d ?? {})) if (/^[a-z]{3,10}$/.test(k) && Number.isInteger(v)) d[k] = v as number;
     saida[id] = { a: palavras(e.a), x: palavras(e.x), d, f: e.f ? 1 : 0, t: Number(e.t) || 0 };
+    if (REGIOES.includes(e.r)) saida[id].r = e.r;
   }
   return saida;
 }
@@ -77,4 +83,22 @@ export function lerProgresso(texto: string): Record<string, Estado> | null {
 export const juntar = (p: Estado, q: Estado): Estado => ({
   a: [...new Set([...p.a, ...q.a])], x: [...new Set([...p.x, ...q.x])],
   d: { ...p.d, ...q.d }, f: p.f || q.f ? 1 : 0, t: p.t || q.t,
+  ...(p.r ?? q.r ? { r: p.r ?? q.r } : {}),
 });
+
+export function lerDiario(texto: string): Diario {
+  const saida: Diario = {};
+  try {
+    for (const [k, v] of Object.entries<any>(JSON.parse(texto)?.diario ?? {})) {
+      if (/^[a-z-]{3,40}$/.test(k) && Array.isArray(v) && /^\d{4}-\d\d-\d\d$/.test(v[0]) && typeof v[1] === 'string' && v[1].length <= 40 && /^\d+-\d+$/.test(v[2]))
+        saida[k] = [v[0], v[1], v[2]];
+    }
+  } catch { /* sem diário */ }
+  return saida;
+}
+/** Fica sempre o registro mais antigo de cada espécie. */
+export function juntarDiario(p: Diario, q: Diario): Diario {
+  const r = { ...p };
+  for (const [k, v] of Object.entries(q)) if (!r[k] || v[0] < r[k][0]) r[k] = v;
+  return r;
+}

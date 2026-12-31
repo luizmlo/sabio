@@ -2,12 +2,22 @@
 import type Fichas from '../dados/identificacao.json';
 import FOTOS from '../dados/fotos.json';
 import { criarFoto } from './foto';
-import { ESPECIES, GRUPOS, porId, type Especie } from './especies';
+import { ABRE_COM, daRegiao, ESPECIES, GRUPOS, porId, type Especie } from './especies';
+import type { Diario, Regiao } from './regras';
 
 const TITULOS = { planta: 'Plantas', inseto: 'Insetos', bicho: 'Bichos maiores' } as const;
 const ONDE = {
   serra: 'Mata com araucárias, na serra', litoral: 'Mata do litoral e das encostas',
+  restinga: 'Restinga, atrás da praia', manguezal: 'Manguezal, onde o rio encontra o mar',
 } as const;
+const ORDEM: Regiao[] = ['restinga', 'litoral', 'serra', 'manguezal']; // do mar para a serra, e a que se abre depois
+const REGIAO: Record<Regiao, { nome: string; sobre: string }> = {
+  restinga: { nome: 'Restinga', sobre: 'Areia, sal e vento logo atrás da praia. As plantas rasteiras seguram as dunas, e os arbustos vêm em seguida.' },
+  litoral: { nome: 'Litoral', sobre: 'A mata alta e úmida das encostas da Serra do Mar, cheia de palmeiras, bromélias e orquídeas.' },
+  serra: { nome: 'Serra', sobre: 'A mata com araucárias do planalto, onde o inverno é frio e pode ter geada.' },
+  manguezal: { nome: 'Manguezal', sobre: 'Lama salgada que a maré cobre e descobre, onde o rio encontra o mar. É berçário de peixes e caranguejos.' },
+};
+type Aba = Regiao | 'todas' | 'diario';
 const COMO = {
   planta: 'Volta quando você acha palavras comuns.',
   inseto: 'Aparece quando você acha palavras raras.',
@@ -25,7 +35,8 @@ function no<K extends keyof HTMLElementTagNameMap>(tag: K, classe = '', texto = 
   return e;
 }
 
-export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: HTMLElement, base: string, encontros: () => Map<string, Set<string>>, novas: Set<string>) {
+export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: HTMLElement, base: string, encontros: () => Map<string, Set<string>>, novas: Set<string>, diario: () => Diario, restauradas: () => number) {
+  let aba: Aba = 'todas';
   const vezes = (id: string) => encontros().get(id)?.size ?? 0;
   let aberta = 0;           // descarta o guia que chega depois de trocar de página
   let vizinha: ((passo: number) => void) | undefined;
@@ -38,7 +49,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     barra.replaceChildren(...navegacao);
     corpo.replaceChildren(...nos);
     corpo.scrollTop = 0;
-    (barra.querySelector<HTMLElement>('.voltar') ?? corpo).focus({ preventScroll: true });
+    (barra.querySelector<HTMLElement>('.voltar') ?? barra.querySelector<HTMLElement>('[aria-pressed=true]') ?? corpo).focus({ preventScroll: true });
   };
   const botao = (classe: string, texto: string, acao: () => void) => {
     const b = no('button', classe, texto);
@@ -74,20 +85,72 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     return im;
   };
 
+  /** Linha à mão: quando a espécie voltou e com que palavra. */
+  const nota = (id: string, inicio: string) => {
+    const [dia, palavra] = diario()[id];
+    const [a, m, d] = dia.split('-').map(Number), p = no('p', 'nota');
+    p.append(`${inicio} ${new Date(a, m - 1, d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}, com a palavra `, no('b', '', palavra), '.');
+    return p;
+  };
+  const trancada = (r: Regiao) => Math.max(0, (ABRE_COM[r] ?? 0) - restauradas());
+
   function capa() {
+    const nomeDaAba = (a: Aba) => (a === 'todas' ? 'Todas' : a === 'diario' ? 'Diário' : REGIAO[a].nome);
+    const listaDa = (a: Aba) => (a === 'todas' ? ESPECIES : a === 'diario' ? [] : daRegiao(a));
     const achou = ESPECIES.filter((e) => vezes(e.id)).length;
-    const titulo = no('div', 'capa-titulo'), mapa = no('div', 'capa');
-    titulo.append(no('h2', '', 'Caderno de campo'), no('p', '', `${achou} de ${ESPECIES.length} espécies da Mata Atlântica descobertas`));
-    for (const tipo of ['planta', 'inseto', 'bicho'] as const) {
-      const lista = ESPECIES.filter((e) => e.tipo === tipo);
-      const h = no('h3', '', TITULOS[tipo]);
-      h.append(no('span', '', `${lista.filter((e) => vezes(e.id)).length}/${lista.length}`));
-      const parte = no('section', tipo);
-      parte.append(h, grade(lista, capa));
-      mapa.append(parte);
+    const topo = no('div', 'capa-titulo'), titulo = no('div'), abas = no('div', 'abas');
+    titulo.append(no('h2', '', 'Caderno de campo'), no('p', '', `${achou} de ${ESPECIES.length} espécies`));
+    abas.setAttribute('role', 'group');
+    abas.setAttribute('aria-label', 'Partes do caderno');
+    for (const a of ['todas', ...ORDEM, 'diario'] as Aba[]) {
+      const b = botao(`aba aba-${a}`, nomeDaAba(a), () => { aba = a; alturaCapa = 0; capa(); barra.querySelector<HTMLElement>(`.aba-${a}`)?.focus({ preventScroll: true }); });
+      b.setAttribute('aria-pressed', String(a === aba));
+      if (a !== 'todas' && a !== 'diario' && trancada(a)) { b.classList.add('fechada'); b.setAttribute('aria-label', `${nomeDaAba(a)}, ainda fechado`); }
+      if (a !== 'todas' && listaDa(a).some((e) => novas.has(e.id))) b.classList.add('tem-nova');
+      abas.append(b);
     }
-    mostrar([mapa], [titulo]);
+    topo.append(titulo, abas);
+    if (aba === 'diario') mostrar([paginasDoDiario()], [topo]);
+    else {
+      const mapa = no('div', `capa ${aba}`), nos: Node[] = [];
+      if (aba !== 'todas') {
+        const falta = trancada(aba), p = no('p', 'sobre-regiao', REGIAO[aba].sobre);
+        if (falta) p.append(' ', no('strong', '', `Abre com ${ABRE_COM[aba]} áreas restauradas. ${falta === 1 ? 'Falta 1.' : `Faltam ${falta}.`}`));
+        nos.push(p);
+      }
+      for (const tipo of ['planta', 'inseto', 'bicho'] as const) {
+        const lista = listaDa(aba).filter((e) => e.tipo === tipo);
+        const h = no('h3', '', tipo === 'inseto' && aba !== 'serra' && aba !== 'litoral' ? (aba === 'manguezal' ? 'Caranguejos' : 'Insetos e caranguejos') : TITULOS[tipo]);
+        h.append(no('span', '', `${lista.filter((e) => vezes(e.id)).length}/${lista.length}`));
+        const parte = no('section', tipo);
+        parte.append(h, grade(lista, capa));
+        mapa.append(parte);
+      }
+      mostrar([...nos, mapa], [topo]);
+    }
     corpo.scrollTop = alturaCapa;
+  }
+
+  function paginasDoDiario() {
+    const paginas = no('div', 'diario');
+    const linhas = Object.entries(diario()).filter(([id]) => porId.has(id) && vezes(id)).reverse().sort((a, b) => b[1][0].localeCompare(a[1][0]));
+    const antes = ESPECIES.filter((e) => vezes(e.id)).length - linhas.length;
+    if (!linhas.length) paginas.append(no('h3', '', 'Diário em branco'), no('p', 'texto', 'Cada espécie nova fica anotada aqui, com o dia e a palavra que a trouxe de volta.'));
+    else {
+      const ul = no('ul');
+      for (const [id] of linhas) {
+        const e = porId.get(id)!, li = no('li'), b = botao(`entrada de-${e.tipo}`, '', () => { alturaCapa = corpo.scrollTop; ficha(e, capa); });
+        const texto = no('div');
+        b.dataset.especie = b.dataset.foto = id;
+        texto.append(no('h4', '', e.nome), nota(id, 'Voltou em'));
+        b.append(arte(e), texto);
+        li.append(b);
+        ul.append(li);
+      }
+      paginas.append(ul);
+    }
+    if (antes > 0) paginas.append(no('p', 'texto', antes === 1 ? 'Uma espécie voltou antes de este diário começar.' : `${antes} espécies voltaram antes de este diário começar.`));
+    return paginas;
   }
 
   /** Como reconhecer, com o que se confunde, quando procurar e de onde veio. */
@@ -158,6 +221,8 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
       const livro = no('div', 'livro'), esquerda = no('div', 'pagina'), direita = no('div', 'identificacao vazia');
       const dl = no('dl');
       dl.append(no('dt', '', 'Onde procurar'), no('dd', '', onde), no('dt', '', 'Como volta'), no('dd', '', COMO[e.tipo]));
+      const falta = e.regiao ? trancada(e.regiao) : 0;
+      if (falta) dl.append(no('dt', '', 'Quando abre'), no('dd', '', `Com ${ABRE_COM[e.regiao!]} áreas restauradas. ${falta === 1 ? 'Falta 1.' : `Faltam ${falta}.`}`));
       lado.append(dl);
       esquerda.append(topo);
       const partes = no('ul', 'partes');
@@ -185,7 +250,9 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     linha('Encontros', document.createTextNode(n === 1 ? '1 área' : `${n} áreas`));
     lado.append(dl);
     const livro = no('div', 'livro'), esquerda = no('div', 'pagina');
-    esquerda.append(topo, no('p', 'texto', e.texto), enfeite(e.regiao === 'serra' ? 'ramo' : 'samambaia'));
+    esquerda.append(topo, no('p', 'texto', e.texto));
+    if (diario()[e.id]) esquerda.append(nota(e.id, 'Voltou em'));
+    esquerda.append(enfeite(e.regiao === 'serra' || e.regiao === 'restinga' ? 'ramo' : 'samambaia'));
     livro.append(esquerda);
     mostrar([livro], nav);
     vizinha = irPara;
@@ -213,6 +280,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   return (id?: string) => {
     const e = id ? porId.get(id) : undefined;
     alturaCapa = 0;
+    aba = 'todas';
     if (!dlg.open) dlg.showModal();
     if (e) ficha(e, capa); else capa();
   };

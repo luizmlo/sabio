@@ -1,8 +1,11 @@
+import { REGIOES, type Regiao } from './regras.ts';
+
+/** 'inseto' são os miúdos que vêm com as palavras raras: insetos e caranguejos. */
 export type Tipo = 'planta' | 'inseto' | 'bicho';
-export type Regiao = 'serra' | 'litoral';
+
 export interface Especie {
   id: string; nome: string; cientifico: string; tipo: Tipo;
-  /** sem região: aparece nas duas */ regiao?: Regiao;
+  /** sem região: aparece na serra e no litoral */ regiao?: Regiao;
   ordem: string; familia: string; texto: string;
   /** onde está ameaçada: no país ou só na lista catarinense */ ameacada?: 'Brasil' | 'SC';
   /** vive na serra e no litoral, embora no jogo apareça em uma só */ ambas?: boolean;
@@ -71,6 +74,38 @@ export const ESPECIES: Especie[] = [
     texto: 'Quase sempre veste um colete preto natural e não tem dentes: pega formigas e cupins com a língua comprida. Assustado, fica em pé e abre os braços.' },
   { id: 'bugio-ruivo', nome: 'Bugio-ruivo', cientifico: 'Alouatta guariba', tipo: 'bicho', regiao: 'litoral', ordem: 'Primates', familia: 'Atelidae', ameacada: 'Brasil', ambas: true,
     texto: 'O ronco dele se ouve de longe na mata. Só o macho adulto é ruivo: fêmeas e filhotes são escuros. Come folhas e frutos, é tranquilo e passa boa parte do dia descansando. Não transmite febre amarela para as pessoas: ele também é vítima.' },
+  { id: 'salsa-da-praia', nome: 'Salsa-da-praia', cientifico: 'Ipomoea pes-caprae', tipo: 'planta', regiao: 'restinga', ordem: 'Solanales', familia: 'Convolvulaceae', baixa: true,
+    texto: 'Rasteja pela duna da frente, bem perto do mar, e ajuda a segurar a areia. As sementes boiam, aguentam água salgada e viajam pelas correntes.' },
+  { id: 'butia-da-praia', nome: 'Butiá-da-praia', cientifico: 'Butia catarinensis', tipo: 'planta', regiao: 'restinga', ordem: 'Arecales', familia: 'Arecaceae', ameacada: 'SC',
+    texto: 'Palmeira baixinha que só existe no litoral de Santa Catarina e do Rio Grande do Sul. Dá butiás doces, usados em sucos e geleias, e perde espaço para as construções.' },
+  { id: 'pitangueira', nome: 'Pitangueira', cientifico: 'Eugenia uniflora', tipo: 'planta', regiao: 'restinga', ordem: 'Myrtales', familia: 'Myrtaceae',
+    texto: 'O nome pitanga quer dizer fruto vermelho. Aves e mamíferos comem a fruta e espalham as sementes. A folha amassada tem o mesmo cheiro dela.' },
+  { id: 'aroeira-vermelha', nome: 'Aroeira-vermelha', cientifico: 'Schinus terebinthifolia', tipo: 'planta', regiao: 'restinga', ordem: 'Sapindales', familia: 'Anacardiaceae',
+    texto: 'Suas bolinhas vermelhas são vendidas como pimenta-rosa. Na restinga vira um arbusto de tronco torto e é uma das pioneiras. As abelhas adoram suas flores.' },
+  { id: 'maria-farinha', nome: 'Maria-farinha', cientifico: 'Ocypode quadrata', tipo: 'inseto', regiao: 'restinga', ordem: 'Decapoda', familia: 'Ocypodidae',
+    texto: 'Caranguejo cor de areia que cava tocas na praia. Sai mais à noite para comer. No norte de SC, insetos são boa parte da dieta. De tempos em tempos, vai molhar as brânquias.' },
+  { id: 'mamangava', nome: 'Mamangava-de-chão', cientifico: 'Bombus morio', tipo: 'inseto', regiao: 'restinga', ordem: 'Hymenoptera', familia: 'Apidae', voa: true,
+    texto: 'Abelha grande, preta e peluda. Na restinga de Imbituba, é uma das principais visitantes do ipê-da-praia e leva pólen de flor em flor.' },
+  { id: 'coruja-buraqueira', nome: 'Coruja-buraqueira', cientifico: 'Athene cunicularia', tipo: 'bicho', regiao: 'restinga', ordem: 'Strigiformes', familia: 'Strigidae',
+    texto: 'Coruja que mora no chão e aparece também de dia. Nas dunas da Joaquina, em Florianópolis, um estudo mostrou que ela come principalmente insetos.' },
+  { id: 'lagartixa-da-praia', nome: 'Lagartixa-da-praia', cientifico: 'Liolaemus occipitalis', tipo: 'bicho', regiao: 'restinga', ordem: 'Squamata', familia: 'Liolaemidae', ameacada: 'Brasil',
+    texto: 'Lagarto pequeno, da cor da areia, que vive nas dunas do Sul. Quando se assusta, corre e se enterra na areia. Come insetos, principalmente formigas.' },
+  { id: 'mangue-vermelho', nome: 'Mangue-vermelho', cientifico: 'Rhizophora mangle', tipo: 'planta', regiao: 'manguezal', ordem: 'Malpighiales', familia: 'Rhizophoraceae',
+    texto: 'A semente brota ainda presa na árvore e cai já como muda, que pode boiar por meses. No Brasil, a espécie só vai até a Praia do Sonho, em Palhoça.' },
+  { id: 'mangue-branco', nome: 'Mangue-branco', cientifico: 'Laguncularia racemosa', tipo: 'planta', regiao: 'manguezal', ordem: 'Myrtales', familia: 'Combretaceae',
+    texto: 'No cabinho de cada folha há duas glândulas que soltam açúcar. Vai mais ao sul que o mangue-vermelho: chega a Laguna, no fim dos manguezais do Brasil.' },
+  { id: 'siriuba', nome: 'Siriúba', cientifico: 'Avicennia schaueriana', tipo: 'planta', regiao: 'manguezal', ordem: 'Lamiales', familia: 'Acanthaceae',
+    texto: 'Respira por raízes que saem da lama como dedos e solta pelas folhas o sal que absorve. Também é chamada de mangue-preto e chega até Laguna.' },
+  { id: 'algodoeiro-da-praia', nome: 'Algodoeiro-da-praia', cientifico: 'Talipariti pernambucense', tipo: 'planta', regiao: 'manguezal', ordem: 'Malvales', familia: 'Malvaceae',
+    texto: 'A flor abre amarela e vai ficando avermelhada. Vive na beira do manguezal e na restinga. Muitos livros ainda usam o nome antigo, Hibiscus pernambucensis.' },
+  { id: 'chama-mare', nome: 'Chama-maré', cientifico: 'Leptuca uruguayensis', tipo: 'inseto', regiao: 'manguezal', ordem: 'Decapoda', familia: 'Ocypodidae',
+    texto: 'O macho tem uma pinça enorme e outra pequenina. Come o que há de nutritivo na lama e deixa bolinhas de areia perto da toca. Vai até a Argentina.' },
+  { id: 'caranguejo-uca', nome: 'Caranguejo-uçá', cientifico: 'Ucides cordatus', tipo: 'inseto', regiao: 'manguezal', ordem: 'Decapoda', familia: 'Ucididae', ameacada: 'SC',
+    texto: 'Come folhas caídas e ajuda a devolver os nutrientes delas à lama. Cresce devagar: leva uns 3 anos para virar adulto e pode passar dos 8.' },
+  { id: 'guara', nome: 'Guará', cientifico: 'Eudocimus ruber', tipo: 'bicho', regiao: 'manguezal', ordem: 'Pelecaniformes', familia: 'Threskiornithidae', ameacada: 'SC',
+    texto: 'A cor vem dos caranguejos que ele come. Ficou uns 150 anos sem registro em Santa Catarina, voltou à Baía da Babitonga em 2011 e já faz ninhos lá.' },
+  { id: 'mao-pelada', nome: 'Mão-pelada', cientifico: 'Procyon cancrivorus', tipo: 'bicho', regiao: 'manguezal', ordem: 'Carnivora', familia: 'Procyonidae',
+    texto: 'É o guaxinim brasileiro, parente do quati. Sai à noite e come de tudo: frutas, peixes, insetos e caranguejos. A pegada parece uma mãozinha.' },
 ];
 
 /** Verbetes de ordens e famílias do caderno. */
@@ -128,22 +163,56 @@ export const GRUPOS: Record<string, string> = {
   Myrmecophagidae: 'Família do tamanduá-mirim e do tamanduá-bandeira, especialistas em formigas e cupins.',
   Primates: 'Ordem dos macacos, dos lêmures e a nossa também.',
   Atelidae: 'Família dos bugios, muriquis e macacos-aranha, que usam o rabo como uma quinta mão.',
+  Malpighiales: 'Uma das maiores ordens de plantas com flores. Junta parentes bem diferentes, como a mandioca, o maracujá, as violetas e o mangue-vermelho.',
+  Rhizophoraceae: 'Família do mangue-vermelho. As espécies de manguezal têm raízes aéreas, aguentam sal e soltam mudas já brotadas.',
+  Combretaceae: 'Família do mangue-branco. Tem árvores, arbustos e cipós, e só alguns gêneros vivem em manguezais.',
+  Lamiales: 'Ordem da hortelã e da lavanda, espalhada pelo mundo todo. Inclui até algumas plantas carnívoras.',
+  Acanthaceae: 'Família da siriúba. Quase todas são ervas, arbustos e trepadeiras de lugares quentes.',
+  Malvales: 'Ordem que junta o cacau, o algodão e seus parentes. Muitas têm casca cheia de fibras.',
+  Malvaceae: 'Família do algodão, do cacau e do quiabo. O algodoeiro-da-praia também é dela.',
+  Decapoda: 'Ordem dos caranguejos, siris, camarões e lagostas. O nome quer dizer “dez patas”, contando as pinças.',
+  Ocypodidae: 'Família da maria-farinha e dos chama-marés, caranguejos que cavam tocas e têm olhos em hastes.',
+  Ucididae: 'Família pequenina, com um só gênero e duas espécies. Uma delas é o caranguejo-uçá.',
+  Pelecaniformes: 'Ordem de aves ligadas à água, como pelicanos, garças, guarás e colhereiros.',
+  Threskiornithidae: 'Família dos guarás, tapicurus e colhereiros. O bico é comprido: curvo em uns, em forma de colher em outros.',
+  Solanales: 'Ordem da batata, do tomate, do pimentão e também da batata-doce.',
+  Convolvulaceae: 'Família da batata-doce e das campainhas. Muitas são trepadeiras ou rasteiras, com flores em forma de funil.',
+  Sapindales: 'Ordem que junta a laranjeira, a mangueira, o cedro e as aroeiras.',
+  Anacardiaceae: 'Família da manga, do caju e das aroeiras. Algumas têm uma resina que irrita a pele.',
+  Strigiformes: 'Ordem das corujas. Os olhos ficam virados para a frente, e o pescoço gira muito para compensar.',
+  Strigidae: 'Família da maioria das corujas. A suindara, de cara em forma de coração, fica em outra, a Tytonidae.',
+  Squamata: 'Ordem dos lagartos e das serpentes, répteis de corpo coberto por escamas.',
+  Liolaemidae: 'Família de lagartos da América do Sul. Várias espécies vivem na areia e se enterram nela.',
 };
 
 export const porId = new Map(ESPECIES.map((e) => [e.id, e]));
 
 export interface Area { regiao: Regiao; plantas: Especie[]; insetos: Especie[]; bicho: Especie }
 
-/** Quais espécies vivem na área de cada desafio. É fixo: depende só do nível e do número. */
-export function areaDe(nivel: number, numero: number): Area {
-  const regiao: Regiao = (nivel + numero) % 2 ? 'serra' : 'litoral';
-  const k = Math.floor((nivel + numero) / 2) + nivel;
-  const flora = ESPECIES.filter((e) => e.tipo === 'planta' && e.regiao === regiao);
-  const fauna = ESPECIES.filter((e) => e.tipo === 'bicho' && e.regiao === regiao);
-  const insetos = ESPECIES.filter((e) => e.tipo === 'inseto');
-  // Faltam duas plantas em cada área, com três posições de distância entre elas.
-  const plantas = flora.filter((_, i) => i % 3 !== k % 3);
-  return { regiao, plantas, insetos: [0, 3, 6].map((d) => insetos[(k + d) % insetos.length]), bicho: fauna[k % fauna.length] };
+/** Quantas áreas restauradas abrem cada região. As outras já começam abertas. */
+export const ABRE_COM: Partial<Record<Regiao, number>> = { manguezal: 5 };
+export const abertas = (restauradas: number) => REGIOES.filter((r) => restauradas >= (ABRE_COM[r] ?? 0));
+/** Região de uma área ainda não jogada. */
+export const sortearRegiao = (nivel: number, numero: number, restauradas: number): Regiao => {
+  const lista = abertas(restauradas);
+  return lista[(nivel + numero) % lista.length];
+};
+/** Quem pode aparecer em uma região. Os insetos sem região vivem na serra e no litoral. */
+export const daRegiao = (r: Regiao) => ESPECIES.filter((e) => (e.regiao ? e.regiao === r : r === 'serra' || r === 'litoral'));
+
+/**
+ * Quais espécies vivem na área de cada desafio. É fixo: depende só do nível, do número e da região.
+ * Sem região, vale a divisão antiga, para que as áreas já jogadas não mudem.
+ */
+export function areaDe(nivel: number, numero: number, gravada?: Regiao): Area {
+  const regiao: Regiao = gravada ?? ((nivel + numero) % 2 ? 'serra' : 'litoral');
+  const k = gravada ? Math.floor(numero / 4) + nivel : Math.floor((nivel + numero) / 2) + nivel;
+  const aqui = daRegiao(regiao);
+  const flora = aqui.filter((e) => e.tipo === 'planta'), miudos = aqui.filter((e) => e.tipo === 'inseto'), fauna = aqui.filter((e) => e.tipo === 'bicho');
+  // Com seis plantas, faltam duas em cada área, com três posições de distância entre elas.
+  const plantas = flora.length > 4 ? flora.filter((_, i) => i % 3 !== k % 3) : flora;
+  const insetos = (miudos.length > 2 ? [0, 3, 6] : [0, 1]).map((d) => miudos[(k + d) % miudos.length]);
+  return { regiao, plantas, insetos, bicho: fauna[k % fauna.length] };
 }
 
 /** Uma planta nova logo na primeira palavra e a cada quarto da área. */
@@ -166,7 +235,7 @@ export interface Meta {
   /** quantas palavras (comuns ou raras) ainda faltam */ faltam: number;
   /** quanto do caminho desde a meta anterior já foi andado, de 0 a 1 */ andado: number;
 }
-/** As oito espécies da área, com o que falta para cada uma voltar. */
+/** As espécies da área, com o que falta para cada uma voltar. */
 export function metas(a: Area, achadas: number, total: number, raras: number): Meta[] {
   const trilha = (lista: Especie[], alvos: number[], tem: number) => lista.map((especie, i) => {
     const antes = i ? alvos[i - 1] : 0;
