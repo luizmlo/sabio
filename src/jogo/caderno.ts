@@ -63,14 +63,17 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
 
   function capa() {
     const achou = ESPECIES.filter((e) => vezes(e.id)).length;
-    const nos: Node[] = [no('h2', '', 'Caderno de campo'), no('p', '', `${achou} de ${ESPECIES.length} espécies da Mata Atlântica descobertas`)];
+    const titulo = no('div', 'capa-titulo'), mapa = no('div', 'capa');
+    titulo.append(no('h2', '', 'Caderno de campo'), no('p', '', `${achou} de ${ESPECIES.length} espécies da Mata Atlântica descobertas`));
     for (const tipo of ['planta', 'inseto', 'bicho'] as const) {
       const lista = ESPECIES.filter((e) => e.tipo === tipo);
       const h = no('h3', '', TITULOS[tipo]);
       h.append(no('span', '', `${lista.filter((e) => vezes(e.id)).length}/${lista.length}`));
-      nos.push(h, grade(lista, capa));
+      const parte = no('section', tipo);
+      parte.append(h, grade(lista, capa));
+      mapa.append(parte);
     }
-    mostrar(nos);
+    mostrar([mapa], [titulo]);
     corpo.scrollTop = alturaCapa;
   }
 
@@ -99,8 +102,10 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
       parecidas.append(li);
     }
     guiaDe.append(no('h3', '', 'Como reconhecer'), chave, partes, no('h3', '', 'Não confunda com'), parecidas);
-    if (g.epoca) guiaDe.append(no('h3', '', 'Quando procurar'), no('p', '', g.epoca));
-    if (g.cuidado) guiaDe.append(no('h3', '', 'Cuidado'), no('p', '', g.cuidado));
+    const pe = no('div', 'pe');
+    const bloco = (...nos: Node[]) => { const d = no('div'); d.append(...nos); pe.append(d); };
+    if (g.epoca) bloco(no('h3', '', 'Quando procurar'), no('p', '', g.epoca));
+    if (g.cuidado) bloco(no('h3', '', 'Cuidado'), no('p', '', g.cuidado));
     const fontes = no('details', 'fontes'), lista = no('ul');
     for (const [titulo, url] of g.fontes) {
       const li = no('li'), a = no('a', '', titulo);
@@ -109,7 +114,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
       lista.append(li);
     }
     fontes.append(no('summary', '', 'Fontes'), lista);
-    guiaDe.append(fontes);
+    guiaDe.append(pe, fontes);
     return guiaDe;
   }
 
@@ -145,11 +150,14 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     linha('Onde vive', document.createTextNode(e.regiao && !e.ambas ? ONDE[e.regiao] : 'Serra e litoral'));
     linha('Encontros', document.createTextNode(n === 1 ? '1 área' : `${n} áreas`));
     lado.append(dl);
-    mostrar([topo, no('p', 'texto', e.texto)], nav);
+    const livro = no('div', 'livro'), esquerda = no('div', 'pagina');
+    esquerda.append(topo, no('p', 'texto', e.texto));
+    livro.append(esquerda);
+    mostrar([livro], nav);
     vizinha = irPara;
     const esta = aberta;
-    guia().then((g) => { if (esta === aberta) corpo.append(identificacao(e, g[e.id])); })
-      .catch(() => { if (esta === aberta) corpo.append(no('p', 'texto', 'O guia de identificação não carregou. Confira a internet e abra a ficha de novo.')); });
+    guia().then((g) => { if (esta === aberta) livro.append(identificacao(e, g[e.id])); })
+      .catch(() => { if (esta === aberta) livro.append(no('p', 'texto', 'O guia de identificação não carregou. Confira a internet e abra a ficha de novo.')); });
   }
 
   function grupo(nome: string, nivel: 'Ordem' | 'Família', voltar: () => void) {
