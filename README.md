@@ -98,47 +98,6 @@ Além das 44 espécies, há 173 desenhos de partes usadas na identificação, co
   </tr>
 </table>
 
-## Oito agentes jogaram e contaram tudo
-
-Antes de mexer mais no jogo, oito agentes de IA jogaram, cada um com personalidade, aparelho e progresso próprios. Só podiam ver a tela, digitar e clicar, sem abrir o código. A cada print, tinham de anotar o que acharam. Foram **332 prints comentados** e uma conversa em grupo no fim. A nota média foi 8,6 de 10.
-
-Os prints abaixo são deles, e as frases saíram das anotações.
-
-<table>
-  <tr>
-    <td width="50%" valign="top"><img src="docs/agentes/bia-07-travadinha.png" width="100%" alt="Print de Bia: restinga florida no meio da partida"><br><b>Bia</b>, primeira vez em anagramas<br>“OLHA A MINHA PRAIA! O céu ficou azul, tem pitangueira, palmeirinha com cara e um besourão gordinho voando.”</td>
-    <td width="50%" valign="top"><img src="docs/agentes/caio-28-caderno.png" width="100%" alt="Print de Caio: caderno com metade das espécies em silhueta"><br><b>Caio</b>, viciado em anagramas<br>“Metade cinza com '?' me dá uma coceira danada: aquele bicudo da última fileira é guará, aposto.”</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/agentes/lia-54-mangue-vivo.png" width="100%" alt="Print de Lia: manguezal completo"><br><b>Lia</b>, estudante de biologia<br>“Paro aqui, de alma lavada: raiz-escora do mangue-vermelho, os pneumatóforos espetados, caranguejo azul e um chama-maré cuja pinça parece um CORAÇÃO.”</td>
-    <td valign="top"><img src="docs/agentes/nando-36-mangue-meio.png" width="100%" alt="Print de Nando: manguezal à noite, com o significado de uma palavra aberto"><br><b>Nando</b>, competitivo<br>“Caranguejo segurando um CORAÇÃO, eu não tava pronto. O mangue cheio é o cenário mais bonito.”</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src="docs/agentes/rosa-12-ficha-pitangueira.png" width="100%" alt="Print de Rosa: ficha da pitangueira"><br><b>Rosa</b>, das palavras cruzadas<br>“'Abóbora em miniatura' e 'cheiro de pitanga quando amassada', quem escreveu isso já esteve debaixo de uma.”</td>
-    <td valign="top"><img src="docs/agentes/igor-08-mouse.png" width="100%" alt="Print de Igor: ficha da maria-farinha com a foto real aberta"><br><b>Igor</b>, olho de designer<br>“No desenho ela tem hastes brancas E mais dois olhinhos na cara, ficou com quatro olhos!”</td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td width="33%" valign="top"><img src="docs/agentes/duda-24-bichao.png" width="100%" alt="Print de Duda no celular: a coruja-buraqueira volta, com confete"><br><b>Duda</b>, no celular, com pressa<br>“CORUJA-BURAQUEIRA! De braço cruzado e cara de brava, com confete.”</td>
-    <td width="33%" valign="top"><img src="docs/agentes/teo-24-area2.png" width="100%" alt="Print de Teo no celular: serra à noite, ainda vazia"><br><b>Teo</b>, na cama, às 22h<br>“Ah, então é isso: a gente tá consertando o estrago. Ninguém me contou com palavras e eu entendi, muito bom.”</td>
-    <td width="33%" valign="top"><img src="docs/agentes/teo-32-bichopau.png" width="100%" alt="Print de Teo no celular: foto real de um bicho-pau"><br><b>Teo</b>, de novo<br>“O graveto era um bicho! Bicho-pau, e na foto ele é um arame com pernas.”</td>
-  </tr>
-</table>
-
-### E o jogo mudou
-
-| O que reclamaram | Como ficou |
-|---|---|
-| O jogo apagava a palavra de quem parava para pensar | Palavra repetida ou inválida fica na mesa, com um aviso |
-| “Girl” era obrigatória, e “mel” era rara | As listas passaram por uma curadoria: “mel” virou comum e “girl” deixou de ser exigida |
-| O aviso do manguezal podia sumir | Ele espera a sua vez de aparecer |
-| No celular, a foto cobria o botão de fechar | A foto abre abaixo das abas |
-| A maria-farinha tinha quatro olhos | Agora tem dois, nas hastes, como a de verdade |
-
-<p align="center"><img src="docs/maria-farinha-antes-depois.png" width="640" alt="Maria-farinha antes, com quatro olhos, e depois, com dois olhos escuros nas hastes e um sorriso"></p>
-
 ## Por dentro
 
 Site estático em [Astro](https://astro.build) e TypeScript, sem servidor e sem banco de dados. Até os sons são sintetizados na hora, sem nenhum arquivo de áudio.
