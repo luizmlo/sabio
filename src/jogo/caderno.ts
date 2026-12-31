@@ -1,5 +1,7 @@
 /** Caderno de campo: a coleção de espécies descobertas. */
 import type Fichas from '../dados/identificacao.json';
+import FOTOS from '../dados/fotos.json';
+import { criarFoto } from './foto';
 import { ESPECIES, GRUPOS, porId, type Especie } from './especies';
 
 const TITULOS = { planta: 'Plantas', inseto: 'Insetos', bicho: 'Bichos maiores' } as const;
@@ -28,7 +30,9 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   let aberta = 0;           // descarta o guia que chega depois de trocar de página
   let vizinha: ((passo: number) => void) | undefined;
   let alturaCapa = 0;
+  const esconderFoto = criarFoto(dlg, base, (id) => vezes(id) > 0);
   const mostrar = (nos: Node[], navegacao: Node[] = []) => {
+    esconderFoto();
     aberta++;
     vizinha = undefined;
     barra.replaceChildren(...navegacao);
@@ -49,16 +53,25 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     return im;
   };
   const cartao = (e: Especie, voltar: () => void) => {
-    const b = botao('cartao', '', () => { if (voltar === capa) alturaCapa = corpo.scrollTop; ficha(e, voltar); });
+    const b = botao(`cartao de-${e.tipo}`, '', () => { if (voltar === capa) alturaCapa = corpo.scrollTop; ficha(e, voltar); });
     b.dataset.especie = e.id;
+    if (vezes(e.id)) b.dataset.foto = e.id;
     if (novas.has(e.id)) b.append(no('em', 'selo', 'Nova'));
-    b.append(arte(e), no('span', '', vezes(e.id) ? e.nome : 'Não descoberta'));
+    b.append(arte(e), no('span', '', vezes(e.id) ? e.nome : '?'));
+    if (!vezes(e.id)) b.setAttribute('aria-label', 'Espécie não descoberta');
     return b;
   };
   const grade = (lista: Especie[], voltar: () => void) => {
     const g = no('div', 'grade');
     g.append(...lista.map((e) => cartao(e, voltar)));
     return g;
+  };
+
+  const enfeite = (nome: string) => {
+    const im = no('img', `arte enfeite ${nome}`);
+    im.src = `${base}especies/deco-${nome}.png`;
+    im.alt = '';
+    return im;
   };
 
   function capa() {
@@ -106,7 +119,10 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     const bloco = (...nos: Node[]) => { const d = no('div'); d.append(...nos); pe.append(d); };
     if (g.epoca) bloco(no('h3', '', 'Quando procurar'), no('p', '', g.epoca));
     if (g.cuidado) bloco(no('h3', '', 'Cuidado'), no('p', '', g.cuidado));
-    const fontes = no('details', 'fontes'), lista = no('ul');
+    const fontes = no('details', 'fontes'), lista = no('ul'), f = FOTOS[e.id as keyof typeof FOTOS];
+    const credito = no('li'), link = (t: string, url: string) => { const a = no('a', '', t); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    credito.append(link(`Foto de ${f.taxon}`, f.pagina), `${f.autor ? `, por ${f.autor}` : ''}, `, link(f.licenca, f.termos), '. Recortada e com cores ajustadas.');
+    lista.append(credito);
     for (const [titulo, url] of g.fontes) {
       const li = no('li'), a = no('a', '', titulo);
       a.href = url; a.target = '_blank'; a.rel = 'noopener';
@@ -122,8 +138,9 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     const n = vezes(e.id);
     novas.delete(e.id);
     const topo = no('div', 'ficha-topo');
-    const moldura = no('div', 'moldura');
+    const moldura = no('div', `moldura ${e.id === 'vaga-lume' ? 'noite' : e.regiao ?? ''}`);
     moldura.append(arte(e));
+    if (n) moldura.dataset.foto = e.id;
     const lado = no('div', 'ficha-lado');
     lado.append(no('h2', '', n ? e.nome : 'Não descoberta'));
     topo.append(moldura, lado);
@@ -137,12 +154,29 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     if (n && descobertas.length > 1) nav.push(botao('vizinha', 'Anterior', () => irPara(-1)), botao('vizinha', 'Próxima', () => irPara(1)));
 
     if (!n) {
-      const onde = e.regiao ? ONDE[e.regiao].toLowerCase() : 'serra e litoral';
-      mostrar([topo, no('p', 'texto', `Onde procurar: ${onde}. ${COMO[e.tipo]}`)], nav);
+      const onde = e.regiao ? ONDE[e.regiao] : 'Serra e litoral';
+      const livro = no('div', 'livro'), esquerda = no('div', 'pagina'), direita = no('div', 'identificacao vazia');
+      const dl = no('dl');
+      dl.append(no('dt', '', 'Onde procurar'), no('dd', '', onde), no('dt', '', 'Como volta'), no('dd', '', COMO[e.tipo]));
+      lado.append(dl);
+      esquerda.append(topo);
+      const partes = no('ul', 'partes');
+      for (let i = 1; i <= 3; i++) {
+        const li = no('li'), quadro = no('div', 'quadro'), im = no('img', 'arte sombra');
+        im.alt = '';
+        im.addEventListener('load', () => { im.width = im.naturalWidth * Math.max(1, Math.floor(Math.min(156 / im.naturalWidth, 128 / im.naturalHeight))); });
+        im.src = `${base}especies/partes/${e.id}-${i}.png`;
+        quadro.append(im);
+        li.append(quadro);
+        partes.append(li);
+      }
+      direita.append(no('h3', '', 'Página à espera'), no('p', '', 'Só dá para ver o rascunho por enquanto. Quando esta espécie voltar para a mata, a página se completa com os sinais para reconhecê-la e as parecidas que confundem.'), partes, enfeite('cogumelos'));
+      livro.append(esquerda, direita);
+      mostrar([livro], nav);
       return;
     }
     lado.append(no('p', 'cientifico', e.cientifico));
-    if (e.ameacada) lado.append(no('p', 'ameacada', e.ameacada === 'SC' ? 'Ameaçada em Santa Catarina' : 'Ameaçada de extinção'));
+    if (e.ameacada) moldura.append(no('p', 'ameacada carimbo', e.ameacada === 'SC' ? 'Ameaçada em SC' : 'Ameaçada'));
     const dl = no('dl');
     const linha = (t: string, v: Node) => { const dd = no('dd'); dd.append(v); dl.append(no('dt', '', t), dd); };
     linha('Ordem', botao('grupo', e.ordem, () => grupo(e.ordem, 'Ordem', () => ficha(e, voltar))));
@@ -151,7 +185,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     linha('Encontros', document.createTextNode(n === 1 ? '1 área' : `${n} áreas`));
     lado.append(dl);
     const livro = no('div', 'livro'), esquerda = no('div', 'pagina');
-    esquerda.append(topo, no('p', 'texto', e.texto));
+    esquerda.append(topo, no('p', 'texto', e.texto), enfeite(e.regiao === 'serra' ? 'ramo' : 'samambaia'));
     livro.append(esquerda);
     mostrar([livro], nav);
     vizinha = irPara;
@@ -163,8 +197,11 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   function grupo(nome: string, nivel: 'Ordem' | 'Família', voltar: () => void) {
     const aqui = () => grupo(nome, nivel, voltar);
     const lista = ESPECIES.filter((e) => e.ordem === nome || e.familia === nome);
-    mostrar([no('h2', '', `${nivel} ${nome}`), no('p', 'texto', GRUPOS[nome]), no('h3', '', 'No caderno'), grade(lista, aqui)],
-      [botao('voltar', 'Voltar', voltar)]);
+    const livro = no('div', 'livro'), esquerda = no('div', 'pagina'), direita = no('div', 'identificacao');
+    esquerda.append(no('h2', '', `${nivel} ${nome}`), no('p', 'texto', GRUPOS[nome]), enfeite('samambaia'));
+    direita.append(no('h3', '', lista.length === 1 ? 'Quem é desta turma no caderno' : 'Quem são desta turma no caderno'), grade(lista, aqui), enfeite('cogumelos'));
+    livro.append(esquerda, direita);
+    mostrar([livro], [botao('voltar', 'Voltar', voltar)]);
   }
 
   dlg.addEventListener('keydown', (ev) => {

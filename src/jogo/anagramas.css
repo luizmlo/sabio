@@ -20,6 +20,8 @@
 body { font: 500 1.0625rem/1.5 'Nunito Variable', system-ui, sans-serif; color: var(--tinta); background: var(--neblina); }
 button, .botao { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 a { color: inherit; }
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4, dialog p, .cartao span, #aviso { text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
 
 main { display: grid; grid-template-columns: minmax(26rem, 9fr) 10fr; height: 100vh; }
@@ -57,7 +59,8 @@ nav span { margin-left: .375rem; font-weight: 700; }
   --lado: min(4.25rem, calc((100cqw - 3rem - (var(--n, 7) - 1) * .375rem) / var(--n, 7)));
   display: flex; justify-content: center; gap: .375rem; min-height: var(--lado);
 }
-.palavra { width: 100%; margin-top: .5rem; }
+.palavra { width: 100%; margin-top: .5rem; align-items: center; }
+.palavra:empty::before { content: attr(data-convite); font-weight: 600; color: #b9d6c2; text-align: center; }
 .ficha { width: var(--lado); height: var(--lado); flex: none; padding: 0; clip-path: var(--degrau); font: 400 calc(var(--lado) * .92)/1 var(--titulo); text-transform: uppercase; }
 .letras .ficha { background: #fff; color: var(--folha); box-shadow: inset 0 -4px #c9dccf; }
 .letras .ficha:enabled:hover { background: #fff3c9; }
@@ -157,6 +160,18 @@ dialog[open]::backdrop { animation: escurece .2s steps(4); }
 .leitura em { display: block; font-style: normal; font-weight: 700; font-size: .9375rem; color: var(--folha); }
 .balao-corpo > a { display: inline-block; margin-top: .5rem; font-size: .9375rem; font-weight: 700; color: var(--suave); }
 
+/* foto de verdade, ao passar o mouse, focar ou tocar em uma entrada do caderno */
+#foto { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; width: min(23rem, calc(100vw - 1.5rem)); padding: 12px 12px 0; color: var(--tinta); background: linear-gradient(#fff, #fff) center / calc(100% - 8px) calc(100% - 8px) no-repeat var(--tinta); clip-path: var(--degrau); filter: none; pointer-events: none; }
+#foto:popover-open { animation: balao .18s steps(3); }
+#foto.toque { pointer-events: auto; }
+#foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--neblina); }
+#foto .legenda { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .5rem .25rem 0; }
+#foto strong { font: 400 1.5rem/1.1 var(--titulo); }
+#foto .legenda i { color: var(--suave); font-size: .9375rem; text-align: right; }
+#foto p { margin: 0; padding: .125rem .25rem .625rem; font-size: .8125rem; color: var(--suave); }
+#foto button { width: 100%; margin-bottom: 10px; padding: .625rem; background: var(--folha); color: #fff; font-weight: 700; }
+.moldura[data-foto] { cursor: zoom-in; }
+
 /* janelas */
 dialog { margin: auto; border: 0; clip-path: var(--degrau); padding: 1.75rem; width: min(32rem, calc(100vw - 2rem)); color: var(--tinta); background: #fff; }
 dialog::backdrop { background: rgb(20 40 29 / .65); }
@@ -172,15 +187,33 @@ dialog p { margin-top: .75rem; }
 .placar button:focus-visible, .botoes button:focus-visible, .botao:focus-within { outline: 3px solid var(--tinta); outline-offset: -5px; }
 .botoes .forte:focus-visible { outline-color: #fff; }
 /* caderno de campo */
-#dlg-caderno { width: min(104rem, calc(100vw - 3.5rem)); height: calc(100vh - 2rem); max-width: none; max-height: none; padding: 1.25rem 1.5rem; }
+#dlg-caderno {
+  --couro: #94452c; --costura: #d98a5f; --papel: #fcfbf3; --ponto: #dfe6d5;
+  width: min(104rem, calc(100vw - 3.5rem)); height: calc(100vh - 2rem); max-width: none; max-height: none; padding: 1rem 1.25rem 1.25rem;
+  /* capa de couro costurada */
+  background: repeating-linear-gradient(90deg, var(--costura) 0 8px, #0000 8px 16px) 8px 6px / calc(100% - 16px) 2px no-repeat, repeating-linear-gradient(90deg, var(--costura) 0 8px, #0000 8px 16px) 8px calc(100% - 6px) / calc(100% - 16px) 2px no-repeat, var(--couro);
+}
+#dlg-caderno .barra { color: #fff; }
+#dlg-caderno .barra .voltar, #dlg-caderno .barra .vizinha { color: var(--tinta); background: var(--papel); }
+#dlg-caderno .barra .voltar:hover, #dlg-caderno .barra .vizinha:hover { background: var(--ipe); }
+#dlg-caderno .barra .fechar { background: #6e2f1d; }
+#dlg-caderno .barra .fechar:hover { background: #521f11; }
+#dlg-caderno .capa-titulo p { color: #ffdcc4; }
+#dlg-caderno .barra :focus-visible { outline: 3px solid var(--tinta); outline-offset: -5px; }
 #dlg-caderno[open] { display: flex; flex-direction: column; }
-#caderno { flex: 1; overflow-y: auto; min-height: 0; padding: 4px; }
+/* papel pontilhado */
+#caderno { flex: 1; overflow-y: auto; min-height: 0; padding: 1rem 1.25rem; clip-path: var(--degrau); background: radial-gradient(circle, var(--ponto) 1.5px, #0000 2px) 0 0 / 16px 16px local, var(--papel); }
 #caderno h2 { margin: 0; }
 #caderno h3 { font: 400 1.75rem/1.1 var(--titulo); margin: 1.25rem 0 .5rem; }
 #caderno h3 span { font-weight: 400; color: var(--suave); margin-left: .5rem; }
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .5rem; }
 .cartao { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .5rem; padding: .75rem .375rem .625rem; background: var(--neblina); clip-path: var(--degrau); font-weight: 700; line-height: 1.2; font-size: .9375rem; min-height: 9rem; }
 .cartao:hover { background: #d3e6d8; }
+.cartao.de-inseto { background: #f7e6f2; }
+.cartao.de-inseto:hover { background: #f1d3e8; }
+.cartao.de-bicho { background: #faefcf; }
+.cartao.de-bicho:hover { background: #f6e3a9; }
+.cartao:hover .arte { animation: pulo .4s steps(5); }
 .cartao:focus-visible { outline-offset: -5px; }
 .cartao .arte { margin: auto; zoom: 1.5; }
 .cartao .bicho, .cartao .inseto { zoom: 3; }
@@ -205,7 +238,8 @@ dialog p { margin-top: .75rem; }
 }
 .cartao { position: relative; }
 .sombra { filter: brightness(0) opacity(.22); }
-.cartao:has(.sombra) { color: var(--suave); font-weight: 500; }
+.cartao:has(.sombra) span { font: 400 1.5rem/1 var(--titulo); color: var(--suave); }
+.cartao:has(.sombra) { background-color: #f1f2ea; }
 .voltar, .vizinha { padding: .375rem .875rem; background: #d3e6d8; font-weight: 700; clip-path: var(--degrau); }
 .voltar:hover, .vizinha:hover { background: #bcd8c4; }
 .voltar:focus-visible, .vizinha:focus-visible { outline-offset: -5px; }
@@ -225,7 +259,18 @@ dialog p { margin-top: .75rem; }
 /* ficha: livro aberto, com a espécie à esquerda e o guia à direita */
 @media (min-width: 1100px) {
   .livro { display: grid; grid-template-columns: minmax(20rem, 27fr) 73fr; min-height: 100%; }
-  .livro .pagina { background: var(--neblina); clip-path: var(--degrau); padding: 1.25rem; }
+  .livro .pagina { position: relative; display: flex; flex-direction: column; background: #e9f2e2; clip-path: var(--degrau); padding: 1.25rem; }
+  .livro .pagina .enfeite { margin: auto 0 -.5rem auto; padding-top: .5rem; }
+  .livro .pagina .samambaia { transform: scaleX(-1); }
+  .livro .identificacao { display: flex; flex-direction: column; }
+  .livro .identificacao > .enfeite { margin: auto 0 0 auto; }
+  .livro .identificacao .grade { grid-template-columns: repeat(auto-fill, 11rem); }
+  .livro .vazia .partes { grid-template-columns: repeat(3, 1fr); }
+  .livro .vazia .partes li { display: block; }
+  /* fita adesiva segurando o desenho */
+  .livro .ficha-topo { position: relative; }
+  .livro .ficha-topo::before, .livro .ficha-topo::after { content: ''; position: absolute; z-index: 1; top: -.5rem; width: 4rem; height: 1.25rem; background: repeating-linear-gradient(90deg, rgb(243 166 218 / .85) 0 8px, rgb(248 217 238 / .85) 8px 16px); transform: rotate(-24deg); left: -1.25rem; }
+  .livro .ficha-topo::after { left: auto; right: -1.25rem; transform: rotate(24deg); }
   .livro .ficha-topo { flex-direction: column; align-items: stretch; gap: 1rem; }
   .livro .ficha-lado { min-width: 0; }
   .livro .moldura { width: 100%; height: 14.5rem; }
@@ -243,10 +288,13 @@ dialog p { margin-top: .75rem; }
 
 /* telas baixas, como a de notebook: aperta um pouco para caber mais de uma vez */
 @media (min-width: 1100px) and (max-height: 850px) {
-  #dlg-caderno { height: calc(100vh - 1.25rem); padding: .875rem 1.25rem; }
+  #dlg-caderno { height: calc(100vh - 1.25rem); padding: .75rem 1rem 1rem; }
+  #caderno { padding: .75rem .875rem; }
   #dlg-caderno .barra { margin-bottom: .375rem; }
   .livro .pagina { padding: .875rem 1rem; }
   .livro .moldura { height: 10.5rem; padding-bottom: .5rem; }
+  .livro .pagina .enfeite { zoom: 1.5; }
+  .livro .identificacao:not(.vazia):has(.partes) { justify-content: space-between; }
   .livro .moldura .planta { zoom: 2; }
   .livro .moldura .bicho, .livro .moldura .inseto { zoom: 5; }
   .livro .ficha-topo { gap: .625rem; }
@@ -281,9 +329,16 @@ dialog p { margin-top: .75rem; }
 .fontes li { margin-top: .375rem; }
 .no-toque { display: none; }
 @media (hover: none) { .no-mouse { display: none; } .no-toque { display: inline; } }
-.moldura { width: 15rem; height: 15rem; background: linear-gradient(#a9dcea 0 78%, #6cb457 78%); clip-path: var(--degrau); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.5rem; }
+.moldura { position: relative; width: 15rem; height: 15rem; background: linear-gradient(#a9dcea 0 78%, #6cb457 78%); clip-path: var(--degrau); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.5rem; }
 .moldura .arte { zoom: 2.75; }
 .moldura .bicho, .moldura .inseto { zoom: 6; }
+.moldura.serra { background: linear-gradient(#a9dcea 0 62%, #0000 62%), linear-gradient(#0000 78%, #6cb457 78%), repeating-linear-gradient(90deg, #7fb8a6 0 24px, #8dc4b1 24px 40px, #7fb8a6 40px 72px); }
+.moldura.litoral { background: linear-gradient(#a9dcea 0 66%, #e8fbf7 66% 68%, #5cb8cf 68% 78%, #6cb457 78%); }
+.moldura.noite { background: radial-gradient(circle, #fff 1.5px, #0000 2px) 10px 12px / 58px 46px, radial-gradient(circle, #ffe9a0 1.5px, #0000 2px) 38px 34px / 74px 62px, linear-gradient(#23335c 0 78%, #2b5a40 78%); }
+/* carimbo de espécie ameaçada */
+.carimbo { position: absolute; right: .625rem; top: .625rem; margin: 0 !important; padding: .125rem .625rem .1875rem; border: 3px solid var(--urucum); background: rgb(255 255 255 / .85); font: 400 1.25rem/1.1 var(--titulo) !important; transform: rotate(4deg); }
+/* enfeites desenhados */
+.enfeite { display: block; margin: 1.5rem auto 0; zoom: 2; opacity: .95; }
 .cientifico { font-style: italic; margin-top: .25rem !important; }
 .ameacada { color: var(--urucum); font-weight: 800; }
 .texto { font-size: 1.125rem; max-width: 62ch; margin-top: 1.25rem !important; }
@@ -310,6 +365,16 @@ th { font-weight: 700; color: var(--suave); }
 @keyframes sacode { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 @keyframes chega { from { background: var(--laelia); } }
 
+/* janela estreita, ainda em duas colunas */
+@media (min-width: 861px) and (max-width: 1180px) {
+  nav span, .acoes kbd { display: none; }
+  .mesa header { flex-wrap: nowrap; padding-inline: 1rem; }
+  #abrir-caderno { right: 1rem; }
+  #descoberta { left: 1rem; }
+  .mesa footer { gap: .25rem .875rem; }
+  .lista { padding-inline: 1.5rem; }
+  .placar button { padding-inline: .75rem; }
+}
 @media (max-width: 860px) {
   main { display: block; height: auto; }
   .mesa { overflow: hidden; }
@@ -317,8 +382,14 @@ th { font-weight: 700; color: var(--suave); }
   .centro { padding: .75rem .75rem 1rem; }
   .palavra, .letras { --lado: min(4.25rem, calc((100cqw - 1.5rem - (var(--n, 7) - 1) * .25rem) / var(--n, 7))); gap: .25rem; }
   .palco { flex: none; height: 23rem; }
-  #abrir-caderno { right: auto; left: .75rem; top: 6.75rem; }
-  #descoberta { left: .75rem; top: 10rem; }
+  #abrir-caderno { right: .75rem; top: .75rem; }
+  #abrir-caderno .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #descoberta { left: .75rem; top: 7.25rem; }
+  .placar > div { gap: .375rem; }
+  .placar button { padding: .4375rem .625rem; font-size: .9375rem; }
+  th, td { padding-left: .75rem; }
+  th:first-child, td:first-child { padding-left: 0; }
+  #caderno { padding: .75rem; }
   #descoberta .planta { max-height: 3.5rem; }
   .lista #metas { gap: .25rem; }
   .meta { height: 3.5rem; }

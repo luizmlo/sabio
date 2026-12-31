@@ -1,0 +1,366 @@
+{
+ "bracatinga": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/316927372/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/181837569",
+  "taxon": "Mimosa scabrella"
+ },
+ "erva-mate": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/239264615/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/139842126",
+  "taxon": "Ilex paraguariensis"
+ },
+ "goiabeira-serrana": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/240219823/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "William G. Borges",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/140340001",
+  "taxon": "Feijoa sellowiana"
+ },
+ "xaxim": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165673858/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "veronica",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/99392004",
+  "taxon": "Dicksonia sellowiana"
+ },
+ "imbuia": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/656523375/large.jpg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/359819476",
+  "taxon": "Ocotea porosa"
+ },
+ "araucaria": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171075913/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/102354369",
+  "taxon": "Araucaria angustifolia"
+ },
+ "embauba": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/170903539/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Victor Farjalla Pontes",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/102261374",
+  "taxon": "Cecropia glaziovii"
+ },
+ "manaca-da-serra": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224039912/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/131636685",
+  "taxon": "Pleroma raddianum"
+ },
+ "guaimbe": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337357294/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Patrícia Mees",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/192201986",
+  "taxon": "Thaumatophyllum bipinnatifidum"
+ },
+ "bromelia": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60801482/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Carlos Otávio Gussoni",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/38272398",
+  "taxon": "Vriesea incurvata"
+ },
+ "laelia": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/592667953/original.jpg",
+  "foco": [
+   0.47,
+   0.45,
+   1.25
+  ],
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/327171935",
+  "taxon": "Cattleya purpurata"
+ },
+ "palmito-jucara": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/221756009/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/130399159",
+  "taxon": "Euterpe edulis"
+ },
+ "borboleta-morfo": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/185501203/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Rodrigo Paiva Lázaro",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/110004383",
+  "taxon": "Morpho helenor"
+ },
+ "jatai": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/151637509/original.jpg",
+  "foco": [
+   0.55,
+   0.55,
+   1.2
+  ],
+  "autor": "Grete Pasch",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/91651137",
+  "taxon": "Tetragonisca angustula"
+ },
+ "formiga-da-embauba": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/773540067/original.jpg",
+  "foco": [
+   0.3,
+   0.53,
+   2.3
+  ],
+  "autor": "Carlos Otávio Gussoni",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/419708482",
+  "taxon": "Azteca"
+ },
+ "vaga-lume": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163460118/original.jpeg",
+  "foco": [
+   0.62,
+   0.55,
+   1.2
+  ],
+  "autor": "",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/98205001",
+  "taxon": "Lampyridae"
+ },
+ "donzelinha": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/344633755/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1.05
+  ],
+  "autor": "desertnaturalist",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/195830573",
+  "taxon": "Leptagrion macrurum"
+ },
+ "louva-a-deus": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448929590/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Jhonatan Matheus",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/250952727",
+  "taxon": "Parastagmatoptera"
+ },
+ "bicho-pau": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/454429401/original.jpeg",
+  "foco": [
+   0.46,
+   0.63,
+   1.55
+  ],
+  "autor": "Tim Leilich",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/253758833",
+  "taxon": "Cladomorphus phyllinus"
+ },
+ "cigarra": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301713616/large.jpg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Joseph Aubert",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/173721345",
+  "taxon": "Quesada gigas"
+ },
+ "cutia": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/305628453/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Luciano Massa",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/175838821",
+  "taxon": "Dasyprocta azarae"
+ },
+ "gralha-azul": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/631845047/original.jpg",
+  "foco": [
+   0.45,
+   0.44,
+   1.3
+  ],
+  "autor": "Eduardo Gomyde",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/346610931",
+  "taxon": "Cyanocorax caeruleus"
+ },
+ "quati": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/58347084/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Rafael Bernhard",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/36866385",
+  "taxon": "Nasua nasua"
+ },
+ "papagaio-de-peito-roxo": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299345147/original.jpeg",
+  "foco": [
+   0.5,
+   0.52,
+   1.2
+  ],
+  "autor": "vinicius_s_domingues",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/172436602",
+  "taxon": "Amazona vinacea"
+ },
+ "saira-sete-cores": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/558258186/large.jpg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Carlos Alexandre Mattos Raposo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/309372469",
+  "taxon": "Tangara seledon"
+ },
+ "tucano-de-bico-verde": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332994743/original.jpeg",
+  "foco": [
+   0.45,
+   0.52,
+   1.5
+  ],
+  "autor": "Pedro Henrique Maloso Ramos",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/190009550",
+  "taxon": "Ramphastos dicolorus"
+ },
+ "tamandua-mirim": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/408913145/large.jpeg",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "autor": "Henrique Bitencourt",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/230304910",
+  "taxon": "Tamandua tetradactyla"
+ },
+ "bugio-ruivo": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/308533502/original.jpeg",
+  "foco": [
+   0.56,
+   0.55,
+   1.8
+  ],
+  "autor": "Carlos Alexandre Mattos Raposo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/177400495",
+  "taxon": "Alouatta guariba clamitans"
+ }
+}

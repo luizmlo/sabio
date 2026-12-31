@@ -29,7 +29,7 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
         </header>
         <button type="button" id="abrir-caderno">
           <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}especies/caderno.png`} alt="" />
-          <span>Caderno <b id="colecao"></b></span>
+          <span><span class="rotulo">Caderno</span> <b id="colecao"></b></span>
         </button>
         <button type="button" id="descoberta" hidden></button>
         </div>
@@ -114,12 +114,13 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
         <button type="button" id="fechar-caderno" class="fechar" aria-label="Fechar"></button>
       </div>
       <div id="caderno" tabindex="-1"></div>
+      <div id="foto" popover="manual" role="tooltip"></div>
     </dialog>
 
     <dialog id="dlg-progresso" aria-labelledby="t-progresso">
       <h2 id="t-progresso">Progresso</h2>
       <table>
-        <thead><tr><th>Letras</th><th>Áreas restauradas</th><th>Palavras</th><th>Raras</th></tr></thead>
+        <thead><tr><th>Letras</th><th>Áreas</th><th>Palavras</th><th>Raras</th></tr></thead>
         <tbody id="tabela"></tbody>
       </table>
       <p>O progresso fica salvo só neste navegador. Para levar sua floresta a outro computador, exporte aqui e importe lá.</p>
@@ -133,6 +134,7 @@ const niveis = Object.keys(indice.niveis).map(Number).sort((a, b) => a - b);
         Palavras: <a href="https://github.com/LuceleneL/PortiLexicon-UD">PortiLexicon-UD</a>{' e '}<a href="https://github.com/fserb/pt-br">fserb/pt-br</a>.
         Significados: <a href="https://pt.wiktionary.org/">Wikcionário</a>, via <a href="https://kaikki.org/">kaikki.org</a>,
         resumidos e sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.
+        Fotos: iNaturalist, com crédito em cada ficha.
       </p>
     </dialog>
 

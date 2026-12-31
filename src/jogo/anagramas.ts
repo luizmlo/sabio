@@ -297,6 +297,8 @@ function desenharMesa() {
   el('palavra').classList.toggle('aceita', aceita);
   el('letras').classList.remove('mexe');
   el('letras').replaceChildren(...fichas.map((f, i) => ficha(f.letra, `Letra ${f.letra}`, () => usar(i, PAUSA.mouse), f.usada)));
+  // convite só para quem ainda não achou nada
+  el('palavra').dataset.convite = desafio && !encerrado() && !estado().a.length && !estado().x.length ? 'Forme palavras com as letras abaixo' : '';
   el('palavra').replaceChildren(...escrita.map((i, pos) => ficha(fichas[i].letra, `Tirar ${fichas[i].letra}`, () => {
     cancelarEspera();
     fichas[i].usada = false;

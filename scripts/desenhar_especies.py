@@ -797,6 +797,55 @@ wwwwwww..r.r..
     return t
 
 
+# ---------- enfeites do caderno ----------
+def deco_ramo():
+    """Ramo comprido com folhas alternadas e frutinhos, para o canto da página."""
+    t = Tela(70, 52, 11)
+    pts = [(4 + i, 48 - 42 * (i / 62) ** 1.4) for i in range(0, 63)]
+    t.linha([c for p in pts for c in p], TRONCO[1], 2)
+    for k, i in enumerate((8, 16, 24, 32, 40, 48, 56)):
+        x, y = pts[i]
+        dx, dy = ((-3, -11) if k % 2 else (11, 3))
+        px, py = -dy * .3, dx * .3
+        ponta, meio = (x + dx, y + dy), (x + dx * .45, y + dy * .45)
+        t.poli([(x, y), (meio[0] + px, meio[1] + py), ponta, (meio[0] - px, meio[1] - py)], MATA[1])
+        t.poli([(x, y), (meio[0] + px, meio[1] + py), ponta], CLARO[1])
+        t.linha((x, y, *ponta), MATA[0])
+    for i in (12, 28, 44):
+        x, y = pts[i]
+        t.linha((x, y, x + 1, y + 4), TRONCO[1]); t.elipse(x + 1, y + 6, 2, 2, "#d9403a"); t.px(x, y + 5, "#ffffff")
+    return t.fim()
+
+
+def deco_samambaia():
+    t = Tela(50, 50, 12)
+    for (dx, dy) in ((44, -14), (34, -36), (10, -46)):
+        for i in range(1, 12):
+            q = i / 12
+            x, y = 2 + dx * q, 48 + dy * q + 8 * q * q
+            n = 7 * (1 - q) + 2
+            t.linha((x, y, x + n * .3, y - n), CLARO[1]); t.linha((x, y, x + n, y + n * .3), CLARO[0])
+        t.linha((2, 48, 2 + dx * .5, 48 + dy * .5 + 2, 2 + dx, 48 + dy + 8), CLARO[2])
+    return t.fim()
+
+
+def deco_cogumelos():
+    return mapa("""
+....rrrrr........
+..rrrwwrrrr......
+.rrrrwwrrrrr.....
+.rwrrrrrrwwr.....
+rrrrrrrrrwwrr....
+..ppppppppp..rrr.
+....cccc....rwrrr
+....ceec....rrrwr
+....cccc.....ppp.
+....cccc.....cc..
+...gcccc.g..gccg.
+.gggggggggggggggg
+""", {"r": "#d9503f", "w": "#fff3e0", "p": "#f3d9b8", "c": "#fff3dc", "e": OLHO, "g": "#4da656"})
+
+
 ESPECIES = {
     "bracatinga": bracatinga, "xaxim": xaxim, "erva-mate": erva_mate, "goiabeira-serrana": goiabeira,
     "imbuia": imbuia, "araucaria": araucaria,
@@ -806,7 +855,7 @@ ESPECIES = {
     "saira-sete-cores": saira, "tucano-de-bico-verde": tucano, "tamandua-mirim": tamandua, "bugio-ruivo": bugio,
     "borboleta-morfo": borboleta, "jatai": jatai, "formiga-da-embauba": formiga, "vaga-lume": vagalume,
     "donzelinha": donzelinha, "louva-a-deus": louva, "bicho-pau": bicho_pau, "cigarra": cigarra,
-    "muda": muda, "caderno": livro, "som": som, "mudo": lambda: som(True), "marca": marca, "icone": icone,
+    "muda": muda, "caderno": livro, "deco-ramo": deco_ramo, "deco-samambaia": deco_samambaia, "deco-cogumelos": deco_cogumelos, "som": som, "mudo": lambda: som(True), "marca": marca, "icone": icone,
 }
 
 if __name__ == "__main__":

@@ -32,3 +32,7 @@ Gerar os desafios de novo muda a numeração e invalida o progresso salvo.
   `scripts/gerar_significados.py`.
 
 Os textos das outras licenças estão em `licencas/`.
+
+## Fotos das espécies
+
+A lista, com autoria e licença, fica em `scripts/fotos.json`. `python3 scripts/preparar_fotos.py PASTA_DE_CACHE` (precisa de Pillow e NumPy) baixa, recorta e ajusta as cores, e gera `public/especies/fotos/` e `src/dados/fotos.json`. As fotos seguem a licença de cada autor (CC0, CC BY ou CC BY-SA).

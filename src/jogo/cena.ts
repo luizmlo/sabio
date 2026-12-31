@@ -53,7 +53,7 @@ export function criarCena(canvas: HTMLCanvasElement, base: string) {
     const r = canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
     caixas = [];
-    const escala = r.width < 500 ? 2 : 3;
+    const escala = r.width < 500 ? 2 : r.width < 800 ? 3 : 4;
     const W = Math.ceil(r.width / escala), H = Math.ceil(r.height / escala);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     ctx.imageSmoothingEnabled = false;
@@ -69,8 +69,15 @@ export function criarCena(canvas: HTMLCanvasElement, base: string) {
       ctx.fillRect(0, Math.floor((chao * i) / faixas), W, Math.ceil(chao / faixas) + 1);
     }
     ctx.fillStyle = '#ffe9a0';
-    const sx = Math.round(W * 0.78), sy = Math.round(chao * 0.36);
+    const sx = Math.round(W * 0.56), sy = Math.round(chao * 0.24);
     for (let y = -7; y <= 7; y++) { const l = Math.floor(Math.sqrt(52 - y * y)); if (l) ctx.fillRect(sx - l, sy + y, l * 2, 1); }
+
+    // nuvens, que passam devagar
+    ctx.fillStyle = mistura('#f1ece0', '#ffffff', verde);
+    for (let i = 0; i < 4; i++) {
+      const L = 22 + (i * 7) % 15, x = (i * 71 + semente * 23 + Math.floor(quadro / 3)) % (W + 60) - 45, y = Math.round(chao * [0.42, 0.2, 0.56, 0.34][i]);
+      ctx.fillRect(x, y, L, 3); ctx.fillRect(x + 4, y - 3, L - 11, 3); ctx.fillRect(x + 8, y - 5, Math.round(L / 3), 2);
+    }
 
     // morros: campos de altitude na serra; Serra do Mar e o mar no litoral
     const morro = (cor: string, altura: number, onda: number, fase: number, copas: number) => {
