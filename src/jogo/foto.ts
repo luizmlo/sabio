@@ -1,8 +1,7 @@
-/** Foto real da espécie, ao passar o mouse, focar ou tocar em uma entrada do caderno. */
-import FOTOS from '../dados/fotos.json';
-import { porId } from './especies';
+/** Foto real da espécie ou de uma parte dela, ao passar o mouse, focar ou tocar em uma entrada do caderno. */
+export interface Foto { arquivo: string; titulo: string; alt: string; autor: string; licenca: string; taxon: string }
 
-export function criarFoto(dlg: HTMLDialogElement, base: string, descoberta: (id: string) => boolean) {
+export function criarFoto(dlg: HTMLDialogElement, base: string, buscar: (chave: string) => Foto | undefined) {
   const caixa = dlg.querySelector<HTMLElement>('#foto')!;
   let alvo: HTMLElement | null = null;
   let abre = 0;
@@ -42,16 +41,16 @@ export function criarFoto(dlg: HTMLDialogElement, base: string, descoberta: (id:
   function mostrar(a: HTMLElement) {
     if (alvo === a || !a.isConnected) return;
     esconder();
-    const id = a.dataset.foto!, e = porId.get(id), f = FOTOS[id as keyof typeof FOTOS];
-    if (!e || !f || !descoberta(id)) return;
+    const f = buscar(a.dataset.foto!);
+    if (!f) return;
     alvo = a;
     const im = document.createElement('img');
     im.width = 720; im.height = 540;
-    im.alt = `Foto de ${e.nome}`;
-    im.src = `${base}especies/fotos/${id}.webp`;
+    im.alt = f.alt;
+    im.src = `${base}especies/fotos/${f.arquivo}.webp`;
     im.addEventListener('error', () => { if (alvo === a) esconder(); });
     const legenda = no('div', '', 'legenda');
-    legenda.append(no('strong', e.nome), no('i', f.taxon));
+    legenda.append(no('strong', f.titulo), no('i', f.taxon));
     caixa.replaceChildren(im, legenda, no('p', f.autor ? `Foto: ${f.autor}, ${f.licenca}` : `Foto em domínio público (${f.licenca})`));
     const cartao = a.matches('.cartao');
     caixa.classList.toggle('toque', toque);

@@ -3,8 +3,9 @@
 Uso: python3 scripts/preparar_fotos.py PASTA_DE_CACHE
 `foco` é [x, y, zoom]: o centro do recorte, de 0 a 1, e quanto aproximar.
 Gera public/especies/fotos/{id}.webp e src/dados/fotos.json, com os créditos.
+Faz o mesmo com as partes de cada espécie (scripts/fotos-partes.json), menores, em public/especies/fotos/partes.
 """
-import json, sys, urllib.request
+import json, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -13,7 +14,7 @@ from PIL import Image, ImageFilter, ImageOps
 RAIZ = Path(__file__).resolve().parent.parent
 CACHE = Path(sys.argv[1]); CACHE.mkdir(parents=True, exist_ok=True)
 SAIDA = RAIZ / "public/especies/fotos"; SAIDA.mkdir(parents=True, exist_ok=True)
-L, A = 720, 540
+PARTES = SAIDA / "partes"; PARTES.mkdir(exist_ok=True)
 
 
 def tratar(im: Image.Image) -> Image.Image:
@@ -38,8 +39,8 @@ def tratar(im: Image.Image) -> Image.Image:
 
 
 def fazer(par):
-    i, f = par
-    arq = CACHE / ("-".join([i, *f["url"].split("/")[-2:]]))
+    i, f, pasta, (L, A) = par
+    arq = CACHE / re.sub(r"[^\w.-]", "_", "-".join([i, *f["url"].split("/")[-2:]]))[-150:]
     if not arq.exists():
         req = urllib.request.Request(f["url"], headers={"User-Agent": "photo-picker/1.0"})
         arq.write_bytes(urllib.request.urlopen(req, timeout=20).read())
@@ -50,12 +51,13 @@ def fazer(par):
     e = min(max(x * im.width - w / 2, 0), im.width - w)
     t = min(max(y * im.height - h / 2, 0), im.height - h)
     im = im.resize((L, A), Image.LANCZOS, box=(e, t, e + w, t + h))
-    tratar(im).filter(ImageFilter.UnsharpMask(1, 45, 2)).save(SAIDA / f"{i}.webp", quality=76, method=6)
+    tratar(im).filter(ImageFilter.UnsharpMask(1, 45, 2)).save(pasta / f"{i}.webp", quality=76, method=6)
 
 
-fotos = json.loads((RAIZ / "scripts/fotos.json").read_text())
-with ThreadPoolExecutor(4) as ex:
-    list(ex.map(fazer, fotos.items()))
-creditos = {i: {k: f[k] for k in ("autor", "licenca", "termos", "pagina", "taxon")} for i, f in fotos.items()}
-(RAIZ / "src/dados/fotos.json").write_text(json.dumps(creditos, ensure_ascii=False, separators=(",", ":")))
-print(len(fotos), "fotos,", sum(p.stat().st_size for p in SAIDA.glob("*.webp")) // 1024, "KB")
+for origem, pasta, tam in (("fotos", SAIDA, (720, 540)), ("fotos-partes", PARTES, (640, 480))):
+    fotos = json.loads((RAIZ / f"scripts/{origem}.json").read_text())
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(fazer, [(i, f, pasta, tam) for i, f in fotos.items()]))
+    creditos = {i: {k: f[k] for k in ("autor", "licenca", "termos", "pagina", "taxon")} for i, f in fotos.items()}
+    (RAIZ / f"src/dados/{origem}.json").write_text(json.dumps(creditos, ensure_ascii=False, separators=(",", ":")))
+    print(origem, len(fotos), "fotos,", sum(p.stat().st_size for p in pasta.glob("*.webp")) // 1024, "KB")

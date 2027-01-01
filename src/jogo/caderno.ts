@@ -1,7 +1,7 @@
 /** Caderno de campo: a coleção de espécies descobertas. */
 import type Fichas from '../dados/identificacao.json';
 import FOTOS from '../dados/fotos.json';
-import { criarFoto } from './foto';
+import { criarFoto, type Foto } from './foto';
 import { ABRE_COM, daRegiao, ESPECIES, GRUPOS, porId, type Especie } from './especies';
 import type { Diario, Regiao } from './regras';
 
@@ -26,7 +26,9 @@ const COMO = {
 
 type Identificacao = (typeof Fichas)['araucaria'];
 /** Só baixa o guia de identificação quando alguém abre uma ficha. */
-const guia = () => import('../dados/identificacao.json').then((m) => m.default as Record<string, Identificacao>);
+const guia = () => Promise.all([import('../dados/identificacao.json'), import('../dados/fotos-partes.json')])
+  .then(([g, f]) => [g.default as Record<string, Identificacao>, f.default as Record<string, Credito>] as const);
+type Credito = (typeof FOTOS)['araucaria'];
 
 function no<K extends keyof HTMLElementTagNameMap>(tag: K, classe = '', texto = '') {
   const e = document.createElement(tag);
@@ -41,7 +43,11 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   let aberta = 0;           // descarta o guia que chega depois de trocar de página
   let vizinha: ((passo: number) => void) | undefined;
   let alturaCapa = 0;
-  const esconderFoto = criarFoto(dlg, base, (id) => vezes(id) > 0);
+  const fotosDasPartes = new Map<string, Foto>();
+  const esconderFoto = criarFoto(dlg, base, (chave) => {
+    const parte = fotosDasPartes.get(chave), e = porId.get(chave), f = FOTOS[chave as keyof typeof FOTOS];
+    return parte ?? (e && f && vezes(chave) ? { ...f, arquivo: chave, titulo: e.nome, alt: `Foto de ${e.nome}` } : undefined);
+  });
   const mostrar = (nos: Node[], navegacao: Node[] = []) => {
     esconderFoto();
     aberta++;
@@ -157,17 +163,23 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   }
 
   /** Como reconhecer, com o que se confunde, quando procurar e de onde veio. */
-  function identificacao(e: Especie, g: Identificacao) {
+  function identificacao(e: Especie, g: Identificacao, fotos: Record<string, Credito>) {
     const guiaDe = no('section', 'identificacao');
     const chave = no('p', 'chave');
     chave.append(no('strong', '', 'O sinal que decide'), g.chave);
     const partes = no('ul', 'partes');
     g.partes.forEach((p, i) => {
-      const li = no('li'), quadro = no('div', 'quadro'), im = no('img', 'arte'), txt = no('div');
+      const chave = `${e.id}-${i + 1}`, f = fotos[chave];
+      const li = no('li'), quadro = f ? botao('quadro', '', () => {}) : no('div', 'quadro'), im = no('img', 'arte'), txt = no('div');
+      if (f) {
+        fotosDasPartes.set(chave, { ...f, arquivo: `partes/${chave}`, titulo: p.nome, alt: `Foto de ${e.nome}: ${p.nome.toLowerCase()}` });
+        quadro.dataset.foto = chave;
+        quadro.setAttribute('aria-label', `Foto: ${p.nome}`);
+      }
       im.alt = '';
       // amplia só em múltiplos inteiros, para o pixel não borrar
       im.addEventListener('load', () => { im.width = im.naturalWidth * Math.max(1, Math.floor(Math.min(156 / im.naturalWidth, 128 / im.naturalHeight))); });
-      im.src = e.id === 'goiabeira-serrana' && i === 3 ? `${base}especies/${e.id}.png` : `${base}especies/partes/${e.id}-${i + 1}.png`;
+      im.src = e.id === 'goiabeira-serrana' && i === 3 ? `${base}especies/${e.id}.png` : `${base}especies/partes/${chave}.png`;
       quadro.append(im);
       txt.append(no('h4', '', p.nome), no('p', '', p.dica));
       li.append(quadro, txt);
@@ -187,7 +199,10 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     if (g.cuidado) bloco(no('h3', '', 'Cuidado'), no('p', '', g.cuidado));
     const fontes = no('details', 'fontes'), lista = no('ul'), f = FOTOS[e.id as keyof typeof FOTOS];
     const credito = no('li'), link = (t: string, url: string) => { const a = no('a', '', t); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
-    credito.append(link(`Foto de ${f.taxon}`, f.pagina), `${f.autor ? `, por ${f.autor}` : ''}, `, link(f.licenca, f.termos), '. Recortada e com cores ajustadas.');
+    const creditar = (li: HTMLElement, texto: string, c: Credito) => li.append(link(texto, c.pagina), `${c.autor ? `, por ${c.autor}` : ''}, `, link(c.licenca, c.termos), '. ');
+    creditar(credito, `Foto de ${f.taxon}`, f);
+    g.partes.forEach((p, i) => { const c = fotos[`${e.id}-${i + 1}`]; if (c) creditar(credito, `${p.nome} (${c.taxon})`, c); });
+    credito.append('Fotos recortadas e com cores ajustadas.');
     lista.append(credito);
     for (const [titulo, url] of g.fontes) {
       const li = no('li'), a = no('a', '', titulo);
@@ -260,7 +275,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     mostrar([livro], nav);
     vizinha = irPara;
     const esta = aberta;
-    guia().then((g) => { if (esta === aberta) livro.append(identificacao(e, g[e.id])); })
+    guia().then(([g, fotos]) => { if (esta === aberta) livro.append(identificacao(e, g[e.id], fotos)); })
       .catch(() => { if (esta === aberta) livro.append(no('p', 'texto', 'O guia de identificação não carregou. Confira a internet e abra a ficha de novo.')); });
   }
 

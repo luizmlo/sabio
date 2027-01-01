@@ -143,6 +143,18 @@ test('toda espécie tem guia de identificação com desenho de cada parte', () =
   }
 });
 
+test('toda foto de parte tem arquivo, parte correspondente e licença livre', () => {
+  const guia = JSON.parse(readFileSync('src/dados/identificacao.json', 'utf8'));
+  const fotos = JSON.parse(readFileSync('src/dados/fotos-partes.json', 'utf8'));
+  for (const [chave, f] of Object.entries<Record<string, string>>(fotos)) {
+    const [, id, n] = chave.match(/^(.+)-(\d)$/)!;
+    assert.ok(guia[id]?.partes[+n - 1], chave);
+    assert.ok(existsSync(`public/especies/fotos/partes/${chave}.webp`), chave);
+    assert.match(f.licenca, /^(CC0|CC BY(-SA)? \d\.\d|Domínio público)/, chave);
+    assert.ok(f.taxon && /^https:/.test(f.pagina) && /^https:/.test(f.termos) && (f.autor || /^(CC0|Dom)/.test(f.licenca)), chave);
+  }
+});
+
 const lista = (n: number, b: number) => JSON.parse(readFileSync(`public/dados/anagramas/${n}-${b}.json`, 'utf8'));
 test('cada palavra tem a mesma classificação em todas as áreas', () => {
   const c = new Set<string>(), r = new Set<string>();

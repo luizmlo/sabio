@@ -96,6 +96,18 @@ def bracatinga_flor():
 
 
 def bracatinga_fruto():
+    """Vagens gordinhas e douradas, cobertas de pelinhos, com a semente marcada em gomos."""
+    t = T(4)
+    t.linha((43, 4, 30, 14, 24, 39), GALHO, 2)
+    for gomos in (((26, 15), (19, 11), (12, 8)), ((23, 27), (16, 25), (9, 23), (4, 21)), ((29, 24), (35, 28), (39, 34))):
+        for x, y in gomos:
+            t.elipse(x, y, 5, 4, "#a8862f")
+        for x, y in gomos:
+            t.elipse(x, y - .5, 4, 3, "#cdaf4a"); t.elipse(x - 1, y - 1.5, 2, 1, "#ecd886")
+            t.px(x + 2, y + 1, "#8a6a24"); t.px(x - 2, y + 2, "#8a6a24")
+    return t
+
+
     t = T()
     t.linha((4, 6, 10, 10), GALHO, 2)
     for i, (x, y) in enumerate(((13, 14), (22, 20), (33, 29))):
@@ -131,6 +143,18 @@ def erva_folha():
 
 
 def erva_flor():
+    """Flor branca de quatro pétalas, com a bolinha verde no meio, junto à base da folha."""
+    t = T()
+    t.linha((6, 39, 12, 20, 10, 0), GALHO, 3)
+    lamina(t, (12, 14), (43, 3), 5, largo_na_ponta, LUSTRO)
+    t.linha((12, 20, 26, 24), FOLHA[1], 2); t.linha((12, 22, 15, 33), FOLHA[1], 2)
+    for dx, dy in ((-7, 0), (7, 0), (0, -7), (0, 7)):
+        t.elipse(28 + dx, 26 + dy, 4.5, 4.5, "#ffffff"); t.elipse(28 + dx * 1.2, 26 + dy * 1.2, 2, 2, "#e3ecf2")
+    t.elipse(28, 26, 3, 3, "#7fc24e"); t.px(27, 25, "#d3f09a")
+    bola(t, 15, 34, 3, "#cfe3b4", "#ffffff", "#8fb56a")
+    return t
+
+
     t = T()
     t.linha((4, 34, 40, 14), GALHO, 2)
     lamina(t, (22, 24), (36, 34), 5, largo_na_ponta, LUSTRO)
@@ -141,6 +165,15 @@ def erva_flor():
 
 
 def erva_fruto():
+    t = T()
+    t.linha((4, 36, 40, 10), GALHO, 2)
+    lamina(t, (12, 30), (3, 12), 5, largo_na_ponta, LUSTRO)
+    lamina(t, (34, 14), (42, 31), 5, largo_na_ponta, LUSTRO)
+    for x, y, c in ((16, 22, 1), (23, 15, 0), (29, 11, 1), (21, 30, 0), (28, 25, 1), (15, 35, 1), (31, 19, 0)):
+        bola(t, x, y, 3, "#a8243c" if c else "#6b1a3a", "#ffffff", "#6b1428" if c else "#3f0f26")
+    return t
+
+
     t = T()
     t.linha((4, 34, 40, 12), GALHO, 2)
     lamina(t, (12, 29), (4, 12), 5, largo_na_ponta, LUSTRO)
@@ -172,6 +205,24 @@ def goiabeira_folha():
 
 
 def goiabeira_flor():
+    """Quatro pétalas em capuz, brancas por fora e púrpuras por dentro, e um leque de estames vermelhos."""
+    t = Tela(52, 44)
+    for x, y, a, b in ((11, 28, 9, 6), (41, 28, 9, 6), (19, 37, 7, 6), (33, 37, 7, 6)):
+        t.elipse(x, y, a, b, "#fff4f7"); t.elipse(x + (2 if x < 26 else -2), y - 1, a - 4, b - 3, "#c95f93")
+    t.elipse(26, 29, 6, 5, "#8f1230")
+    for i in range(-7, 8):
+        a = math.radians(-90 + i * 12)
+        r = 24 if i % 2 else 20
+        x, y = 26 + math.cos(a) * r, 28 + math.sin(a) * r
+        t.linha((26, 28, x, y), "#c61f42" if i % 2 else "#9c1534")
+    for i in range(-7, 8):
+        a = math.radians(-90 + i * 12)
+        r = 24 if i % 2 else 20
+        x, y = 26 + math.cos(a) * r, 28 + math.sin(a) * r
+        t.d.rectangle((x - .5, y - .5, x + .5, y + .5), fill="#ffe27a")
+    return t
+
+
     t = T()
     t.linha((22, 39, 22, 28), FOLHA[0], 2)
     for cx, cy, a, b in ((9, 24, 8, 6), (35, 24, 8, 6), (15, 30, 7, 5), (29, 30, 7, 5)):
@@ -212,6 +263,25 @@ def xaxim_tronco():
 
 
 def xaxim_fronde():
+    """Folha de samambaia: eixo, folíolos e recortes miúdos, começando quase junto ao tronco."""
+    t = Tela(60, 44)
+    for i in range(13):
+        q = i / 12
+        x, y = 4 + 52 * q, 38 - 42 * q + 16 * q * q
+        comp = 17 * math.sin(math.pi * (q * .84 + .13))
+        for s in (-1, 1):
+            fx, fy = x + s * comp * .5 + 3, y + s * comp * .9
+            t.linha((x, y, fx, fy), CLARO[1 if s < 0 else 0])
+            n = int(comp // 3)
+            for k in range(1, n + 1):
+                a, b = x + (fx - x) * k / (n + .5), y + (fy - y) * k / (n + .5)
+                t.linha((a - 1, b, a + 1, b), CLARO[1 if s < 0 else 0])
+    t.linha([c for i in range(13) for c in (4 + 52 * i / 12, 38 - 42 * i / 12 + 16 * (i / 12) ** 2)], CLARO[2])
+    for x, y in ((1, 39), (3, 42), (5, 37), (2, 36)):
+        t.linha((x, y, x + 1, y - 2), "#a5562f")
+    return t
+
+
     t = T()
     for i in range(15):
         q = i / 14
@@ -226,6 +296,19 @@ def xaxim_fronde():
 
 
 def xaxim_soros():
+    """Verso: folíolos recortados, com uma bolsinha de esporos na beirada de cada recorte."""
+    t = Tela(60, 44)
+    for y0 in (9, 33):
+        t.linha((0, y0, 59, y0), CLARO[1], 5)
+        for i in range(7):
+            x = 5 + i * 8
+            for s in (-1, 1):
+                t.elipse(x, y0 + s * 4, 3, 4, CLARO[1])
+                t.elipse(x, y0 + s * 7, 2, 1.5, "#6b3f24"); t.px(x, y0 + s * 7 - 1, "#d9a05f"); t.px(x - 1, y0 + s * 7 - 1, "#d9a05f")
+        t.linha((0, y0, 59, y0), CLARO[2])
+    return t
+
+
     t = T()
     t.poli([(0, 8), (30, 4), (42, 20), (30, 36), (0, 32)], CLARO[1])
     t.linha((0, 20, 42, 20), CLARO[2], 2)
@@ -235,6 +318,26 @@ def xaxim_soros():
 
 
 def xaxim_broto():
+    """Broto enrolado, todo coberto de pelos castanhos e finos."""
+    t = Tela(44, 42, 2)
+    t.linha((12, 41, 12, 18), "#8a4a24", 9)
+    t.d.arc((8, 1, 32, 25), 170, 90, fill="#8a4a24", width=8)
+    t.d.arc((8, 1, 32, 25), 180, 330, fill="#b5692f", width=3)
+    t.linha((9, 40, 9, 16), "#b5692f", 2)
+    t.elipse(20, 15, 3, 3, "#5b2f1a")
+    for _ in range(40):
+        a = t.r.random() * math.tau
+        x, y = 20 + math.cos(a) * 12, 13 + math.sin(a) * 12
+        if y < 24:
+            t.linha((x, y, x + math.cos(a) * 2, y + math.sin(a) * 2), t.r.choice(("#c9813f", "#e0a05a")))
+    for y in range(18, 41, 2):
+        t.linha((6, y, 4, y + 1), "#c9813f"); t.linha((17, y + 7, 19, y + 8), "#c9813f")
+        t.px(12, y, "#d9924a"); t.px(14, y + 1, "#6b3519")
+    t.linha((29, 40, 32, 33, 30, 28), "#c9813f")                    # pelo: fio
+    t.poli([(38, 41), (35, 35), (38, 28), (42, 35)], "#cdb08a")     # escama: lasca
+    return t
+
+
     t = T(2)
     t.linha((13, 39, 13, 18), CLARO[1], 5)
     t.d.arc((8, 3, 28, 23), 150, 60, fill=CLARO[1], width=5)
@@ -251,6 +354,16 @@ def xaxim_broto():
 
 
 def imbuia_folha():
+    """Verso da folha, com as bolsinhas no encontro das nervuras, perto da base."""
+    t = T()
+    tons = ("#5b9a5c", "#7fb873", "#d6ebb0")
+    lamina(t, (6, 35), (38, 5), 9, lanca, tons, 5)
+    for x, y in ((12, 27), (15, 29), (17, 23)):
+        t.elipse(x, y, 1.5, 1.5, "#a8722f"); t.px(x, y, "#e6c27a")
+    t.linha((2, 39, 6, 35), "#d6ebb0", 2)
+    return t
+
+
     t = T()
     tons = ("#5b9a5c", "#7fb873", "#d6ebb0")
     lamina(t, (6, 35), (38, 5), 9, lanca, tons, 5)
@@ -298,6 +411,17 @@ def imbuia_flor():
 
 
 def araucaria_porte():
+    """Adulta, em candelabro, ao lado da jovem, em cone."""
+    im = ESPECIES["araucaria"]()
+    t = Tela(26, 42)
+    t.tronco(12, 34, 41, 2)
+    for i, y in enumerate(range(6, 37, 6)):
+        w = 3 + i * 1.9
+        t.poli([(13, y - 7), (13 + w, y), (13 - w, y)], AZULADO[1 if i % 2 else 0])
+        t.linha((13 - w, y, 13, y - 5), AZULADO[2])
+    return juntos((im, 0, 0), (t.fim(), 52, 34), w=82, h=80)
+
+
     t = T()
     t.tronco(11, 12, 39, 3)
     for y, r in ((8, 10), (14, 9), (20, 6)):
@@ -354,6 +478,19 @@ def pinha():
 
 # ---------- litoral ----------
 def embauba_folha():
+    """De oito a doze dedos, separados por cortes que não chegam ao centro."""
+    t = Tela(50, 50)
+    t.linha((24, 24, 24, 49), "#b5dcae", 2)
+    for i in range(10):
+        a = math.radians(-90 + (i - 4.5) * 33)
+        lamina(t, (24, 23), (24 + math.cos(a) * 23, 23 + math.sin(a) * 22), 4.6, lambda q: .45 + .55 * math.sin(math.pi * min(1, q * .95) ** 1.6) if q < .97 else 0, FOLHA)
+    t.elipse(24, 23, 9, 8, FOLHA[1])
+    for i in range(10):
+        a = math.radians(-90 + (i - 4.5) * 33)
+        t.linha((24, 23, 24 + math.cos(a) * 20, 23 + math.sin(a) * 19), FOLHA[2])
+    return t
+
+
     t = T()
     t.linha((22, 20, 22, 39), "#b5dcae", 2)
     for i in range(10):
@@ -392,6 +529,29 @@ def embauba_tronco():
 
 
 def embauba_fruto():
+    """Espigas finas e compridas, penduradas juntas como dedos."""
+    t = T()
+    t.linha((22, 0, 22, 10), "#a8b86a", 3)
+    for i, (x, fim) in enumerate(((5, 32), (14, 37), (30, 37), (39, 32), (22, 39))):
+        t.linha((22, 9, 22 + (x - 22) * .75, 13, x, 21, x + (x - 22) * .05, fim), "#a86a3c" if i < 4 else "#8f5a34", 5)
+        t.linha((x - 1, 21, x - 1, fim - 2), "#d99a5c")
+        for k in range(21, fim - 1, 3):
+            t.px(x + 1, k, "#6b4024")
+    t.elipse(22, 10, 3, 2, "#a8b86a")
+    return t
+
+
+    t = T()
+    t.linha((22, 0, 22, 11), "#a8b86a", 3)
+    for i, (x, fim) in enumerate(((4, 33), (13, 37), (22, 39), (31, 37), (40, 33))):
+        p = (22, 10, x * .6 + 22 * .4, 13, x, 20, x - (22 - x) * .06, fim)
+        t.linha(p, ("#8f5a34", "#a86a3c")[i % 2], 5)
+        t.linha((x - 1, 20, x - 1, fim - 2), "#d99a5c")
+        for k in range(21, fim - 1, 3):
+            t.px(x + 1, k, "#6b4024")
+    return t
+
+
     t = T()
     t.linha((22, 0, 22, 12), "#7fb873", 2)
     for i, x in enumerate((8, 15, 22, 29, 36)):
@@ -417,6 +577,25 @@ def flor5(t, x, y, r, cor, sombra, miolo=AMARELO, ganchos=None):
 
 
 def manaca_flor():
+    """A mesma flor ao abrir (branca), depois rosa e por fim roxa; estames em gancho."""
+    t = Tela(64, 56)
+    def flor(x, y, r, c, borda, g):
+        for i in range(5):
+            a = math.radians(-90 + i * 72)
+            px, py = x + math.cos(a) * r * .62, y + math.sin(a) * r * .62
+            t.elipse(px, py, r * .42, r * .42, borda); t.elipse(px - math.cos(a) * 1.5, py - math.sin(a) * 1.5, r * .36, r * .36, c)
+        for i in range(5):
+            a = math.radians(-60 + i * 72)
+            q = r * (.55 if i % 2 else .4)
+            fx, fy = x + math.cos(a) * q, y + math.sin(a) * q
+            t.linha((x, y, fx, fy, fx + math.cos(a + 1.6) * 2, fy + math.sin(a + 1.6) * 2), g)
+        t.px(x, y, "#ffe27a")
+    flor(20, 20, 20, "#ffffff", "#c9a5e0", "#a8b06a")
+    flor(50, 14, 13, "#f79aca", "#e0609f", "#7a2f6a")
+    flor(44, 41, 14, "#a95fd0", "#7a35a5", "#ffe3f6")
+    return t
+
+
     t = T()
     t.linha((4, 38, 22, 26, 40, 34), FOLHA[0], 2)
     flor5(t, 11, 12, 11, "#ffffff", "#f3d5e6", ganchos="#d95aa0")
@@ -464,6 +643,17 @@ def manaca_porte():
 
 
 def guaimbe_folha():
+    """Cortada em lobos compridos e separados; a base abre para trás."""
+    t = Tela(56, 50)
+    t.linha((28, 49, 28, 36), "#76c662", 2)
+    for y, w, sobe in ((36, 15, -9), (33, 22, -3), (28, 25, 3), (23, 24, 6), (18, 20, 8), (13, 15, 8), (9, 9, 7)):
+        for s in (-1, 1):
+            lamina(t, (28, y), (28 + s * w, y - sobe), 2.6, lambda q: min(1, q * 2 + .5) * (1 - q ** 3) ** .7, (FOLHA[0], FOLHA[1], FOLHA[2]))
+    lamina(t, (28, 12), (28, 0), 2.6, lambda q: (1 - q ** 3) ** .7, FOLHA)
+    t.linha((28, 37, 28, 4), FOLHA[1], 4); t.linha((28, 37, 28, 2), FOLHA[2])
+    return t
+
+
     t = T()
     c, p = (22, 34), (22, 1)
     t.linha((22, 39, 22, 34), "#76c662", 2)
@@ -482,6 +672,21 @@ def guaimbe_folha():
 
 
 def guaimbe_tronco():
+    """Cicatrizes ovais e grandes, encaixadas como olhos."""
+    t = T()
+    t.d.rectangle((7, 0, 36, 39), fill="#8a6a42"); t.linha((36, 0, 36, 39), "#5f4729", 2)
+    for j, y in enumerate((2, 12, 22, 32, 42)):
+        for x in ((13, 30) if j % 2 else (4, 21, 38)):
+            a, b = max(7, x - 7), min(36, x + 7)
+            if b - a > 4:
+                t.d.chord((x - 7, y - 4, x + 7, y + 5), 0, 360, fill="#d9c393")
+                t.elipse(x, y, 2, 1, "#7a5a34"); t.px(x, y, "#3f2c18")
+    t.d.rectangle((0, 0, 6, 39), fill=(0, 0, 0, 0)); t.d.rectangle((38, 0, 43, 39), fill=(0, 0, 0, 0))
+    for x, y in ((12, 6), (29, 6), (21, 17), (12, 27), (30, 27), (21, 37)):
+        t.linha((x, y + 1, x, y - 1), "#9cc06a")
+    return t
+
+
     t = T()
     t.d.rectangle((9, 0, 34, 39), fill="#8f7a55"); t.d.rectangle((29, 0, 34, 39), fill="#6b5a3e")
     for x, y in ((15, 7), (27, 13), (15, 20), (27, 27), (15, 33)):
@@ -492,6 +697,21 @@ def guaimbe_tronco():
 
 
 def guaimbe_flor():
+    """Espata em forma de barco, verde por fora e creme por dentro, com a espiga no meio."""
+    t = Tela(40, 48)
+    t.linha((19, 47, 19, 40), "#4f8f45", 5)
+    t.poli([(19, 0), (30, 9), (34, 22), (30, 36), (20, 43), (9, 37), (5, 22), (9, 9)], "#4f8f45")
+    t.poli([(19, 3), (27, 11), (30, 22), (26, 33), (19, 36), (12, 33), (9, 22), (12, 11)], "#fbeecb")
+    t.linha((9, 10, 6, 22, 10, 36), "#7fb85e", 2)
+    t.d.rounded_rectangle((15, 8, 23, 35), 4, fill="#e0c485"); t.linha((17, 11, 17, 33), "#f6e2ae", 2)
+    for y in range(24, 35, 3):
+        for x in (16, 19, 22):
+            t.px(x, y, "#b08f52")
+    t.poli([(8, 30), (19, 36), (30, 30), (28, 38), (20, 43), (10, 38)], "#5fa552")
+    t.rosto(16, 17, 4)
+    return t
+
+
     t = T()
     t.poli([(14, 39), (9, 28), (12, 19), (9, 10), (20, 1), (33, 9), (32, 19), (35, 28), (29, 39)], "#4d8a45")
     t.poli([(18, 37), (14, 28), (16, 19), (14, 11), (21, 4), (29, 10), (28, 19), (31, 28), (27, 37)], "#fbf3d6")
@@ -503,6 +723,17 @@ def guaimbe_flor():
 
 
 def guaimbe_fruto():
+    """Bagas amareladas grudadas em volta da espiga, como milho."""
+    t = T()
+    t.d.rounded_rectangle((11, 3, 33, 36), 8, fill="#b98a2e")
+    for j, y in enumerate(range(6, 35, 5)):
+        for x in range(14 + (j % 2) * 3, 33, 6):
+            t.elipse(x, y, 2.5, 2, "#f0c548"); t.px(x - 1, y - 1, "#fff0b0"); t.px(x + 1, y + 1, "#8a6420")
+    t.poli([(14, 35), (30, 35), (26, 39), (18, 39)], "#9c5f3c")
+    t.linha((22, 3, 22, 0), "#7f9a5a", 4)
+    return t
+
+
     t = T()
     t.poli([(13, 39), (9, 28), (22, 33), (35, 28), (31, 39)], "#4d8a45")
     t.d.rounded_rectangle((13, 2, 31, 34), 8, fill="#d9a765")
@@ -514,6 +745,22 @@ def guaimbe_fruto():
 
 
 def bromelia_flor():
+    """Brácteas em quilha, sobrepostas e pontudas; a flor é o tubo amarelo que sai de dentro."""
+    t = Tela(44, 52)
+    t.linha((21, 51, 21, 40), "#c02a3c", 4)
+    t.linha((31, 22, 39, 12), "#ffe05a", 4); t.linha((38, 13, 41, 9), "#8fbf52", 3); t.px(42, 7, "#fff6c9")
+    for y in (36, 29, 22, 15):
+        w = 11 - (36 - y) * .13
+        for s in (-1, 1):
+            c = ("#e8432f", "#ff7a52") if s < 0 else ("#c92c31", "#e8503f")
+            t.poli([(21, y + 9), (21 + s * w, y + 2), (21 + s * (w + 3), y - 9), (21 + s * 3, y - 3)], c[0])
+            t.linha((21 + s * 3, y + 5, 21 + s * w * .8, y, 21 + s * (w + 2), y - 7), c[1])
+            t.linha((21, y + 9, 21 + s * w, y + 2), "#7f1824")
+            t.px(21 + s * (w + 3), y - 9, "#ffc24a")
+    t.poli([(14, 13), (21, 0), (28, 13), (21, 19)], "#e8432f"); t.linha((21, 2, 21, 18), "#ffa06a")
+    return t
+
+
     t = T()
     t.linha((22, 39, 22, 4), "#a62334", 2)
     for i, y in enumerate((33, 26, 19, 12)):
@@ -529,6 +776,20 @@ def bromelia_flor():
 
 
 def bromelia_folha():
+    """Folhas lisas em fita, todas saindo do mesmo funil, que guarda água."""
+    t = Tela(56, 44)
+    f = ("#2f7d46", "#4da656", "#a5dd70")
+    fita = lambda q: min(1, q * 3 + .5) * (1 - q ** 6)
+    for g, r in ((-172, 26), (-8, 26), (-154, 27), (-26, 27), (-135, 27), (-45, 27), (-114, 26), (-66, 26), (-90, 25)):
+        a = math.radians(g)
+        lamina(t, (28, 30), (28 + math.cos(a) * r, 30 + math.sin(a) * r), 2.8, fita, f)
+    for g, r in ((160, 24), (20, 24), (128, 15), (52, 15)):
+        a = math.radians(g)
+        lamina(t, (28, 30), (28 + math.cos(a) * r, 30 + math.sin(a) * r), 3, fita, f)
+    t.elipse(28, 30, 5, 4, f[0]); t.elipse(28, 30, 3.5, 2.5, "#5cb8cf"); t.px(27, 29, "#ffffff")
+    return t
+
+
     t = T()
     f = ("#2f7d46", "#4da656", "#a5dd70")
     for s in (-1, 1):
@@ -553,6 +814,24 @@ def bromelia_fruto():
 
 
 def laelia_flor():
+    """Três sépalas estreitas, duas pétalas largas e o labelo roxo, enrolado em tubo."""
+    t = Tela(56, 50)
+    c = ("#eec3e6", "#fdeffa", "#dd9ad2")
+    larga = lambda q: math.sin(math.pi * min(1, q ** .85)) ** .6
+    for p in ((28, 0), (9, 46), (47, 46)):
+        lamina(t, (28, 24), p, 4, larga, c)
+    for p, in (((0, 15),), ((55, 15),)):
+        lamina(t, (28, 24), p, 9, larga, c, 2)
+    t.elipse(28, 35, 9, 9, "#8f1f6d"); t.elipse(28, 33, 7, 7, "#a92a80")
+    for x in range(20, 37, 4):
+        t.elipse(x, 42, 2, 2, "#c45aa5")
+    t.elipse(28, 29, 4, 5, "#ffd65c")
+    for x in (26, 28, 30):
+        t.linha((x, 26, x, 33), "#8f1f6d")
+    t.elipse(28, 23, 3, 2, "#fdeffa")
+    return t
+
+
     t = T()
     rosa, claro = "#e9a6dc", "#fce6f7"
     for g, w in ((-90, 3), (30 + 5, 3), (150 - 5, 3)):
@@ -570,14 +849,27 @@ def laelia_flor():
 
 
 def bulbo(t, x, base, folhas=1):
-    t.poli([(x - 2, base), (x - 4, base - 10), (x - 3, base - 15), (x + 3, base - 15), (x + 4, base - 10), (x + 2, base)], "#7fae55")
-    t.linha((x - 2, base - 4, x - 2, base - 13), "#b7dd8b")
+    """Fino embaixo e mais grosso em cima, como uma clava, com uma folha só."""
+    t.poli([(x - 1, base), (x - 2, base - 7), (x - 4, base - 15), (x - 2, base - 20), (x + 2, base - 20), (x + 4, base - 15), (x + 2, base - 7), (x + 1, base)], "#7fae55")
+    t.linha((x - 2, base - 11, x - 2, base - 17), "#c3e29a"); t.linha((x + 1, base - 5, x + 3, base - 14), "#5f8a42")
     for i in range(folhas):
+        s = 0 if folhas == 1 else (-1, 1)[i]
+        lamina(t, (x, base - 19), (x + 2 + s * 7, base - 42), 3.4, lambda q: min(1, q * 4 + .4) * (1 - q ** 6), LUSTRO)
+
+
         s = 0 if folhas == 1 else (-1, 1)[i]
         lamina(t, (x, base - 14), (x + 2 + s * 7, base - 34), 3.6, lambda q: min(1, q * 4 + .4) * (1 - q ** 6), LUSTRO)
 
 
 def laelia_folha():
+    t = Tela(44, 50)
+    bulbo(t, 15, 48)
+    lamina(t, (16, 28), (23, 13), 2.5, lanca, ("#a8b85a", "#cfe08a", "#eef3bf"))     # capa dos botões
+    t.linha((21, 16, 27, 8), "#7fae55", 2)
+    lamina(t, (26, 9), (33, 1), 3, oval, ("#eec3e6", "#fdeffa", "#dd9ad2"))
+    return t
+
+
     t = T()
     bulbo(t, 14, 38)
     lamina(t, (17, 24), (22, 11), 2.5, lanca, ("#7fae55", "#a5d977", "#d6ebb0"))    # bainha-de-faca
@@ -587,6 +879,15 @@ def laelia_folha():
 
 
 def laelia_porte():
+    t = Tela(56, 52)
+    t.d.rounded_rectangle((0, 46, 55, 51), 2, fill=GALHO); t.linha((1, 46, 54, 46), "#a97a55")
+    for x in (10, 27, 44):
+        bulbo(t, x, 47)
+        for d in (-4, 3):
+            t.linha((x, 46, x + d, 51), "#f3ead6")
+    return t
+
+
     t = T()
     t.d.rectangle((0, 33, 43, 39), fill=TRONCO[1]); t.linha((0, 39, 43, 39), TRONCO[0], 2); t.linha((0, 33, 43, 33), TRONCO[2])
     for x in (8, 20, 32):
@@ -609,6 +910,20 @@ def jucara_tronco():
 
 
 def jucara_folha():
+    """Como uma pena: folíolos finos e separados, alinhados dos dois lados, de ponta caída."""
+    t = Tela(64, 44)
+    def p(q):
+        return 2 + 58 * q, 34 - 46 * q + 26 * q * q
+    for i in range(1, 20):
+        q = i / 20
+        x, y = p(q)
+        c = 15 * math.sin(math.pi * (q * .8 + .15))
+        t.linha((x, y, x + c * .55, y - c * .75, x + c * .8, y - c * .7), MATA[1])
+        t.linha((x, y, x + c * .45, y + c * .7, x + c * .5, y + c), MATA[0 if i % 2 else 1])
+    t.linha([v for i in range(21) for v in p(i / 20)], "#a8d46a", 2)
+    return t
+
+
     t = T()
     for i in range(1, 17):
         q = i / 17
@@ -621,8 +936,20 @@ def jucara_folha():
 
 
 def cacho(t, bola_cor, luz, fio, r):
-    t.linha((22, 0, 22, 6), "#74b04f", 4)
-    for i, x in enumerate((3, 12, 22, 32, 41)):
+    """Fios compridos e soltos, saindo de um ponto só."""
+    t.linha((26, 0, 26, 5), "#9a7a4a", 4)
+    for i, x in enumerate((3, 10, 18, 26, 34, 42, 49)):
+        fim = 44 - abs(i - 3) * 3
+        ym = 9 + abs(i - 3) * 1.5
+        t.linha((26, 4, (x + 26) / 2, ym - 2, x, ym + 4, x, fim), fio)
+        for j, y in enumerate(range(int(ym) + 6, fim + 1, 5 if r > 1 else 3)):
+            d = (1 if j % 2 else -1) * (2 if r > 1 else 1)
+            if r > 1:
+                t.elipse(x + d * .75, y, r, r, bola_cor); t.px(x + d * .75 - 1, y - 1, luz)
+            else:
+                t.px(x + d, y, bola_cor); t.px(x - d, y + 1, luz)
+
+
         fim = 36 - abs(i - 2) * 3
         t.linha((22, 5, x, 11 + abs(i - 2), x, fim), fio)
         for j, y in enumerate(range(12 + abs(i - 2), fim + 1, 5 if r > 1 else 3)):
@@ -632,10 +959,36 @@ def cacho(t, bola_cor, luz, fio, r):
 
 
 def jucara_fruto():
+    """Fios compridos e soltos, com as bolinhas espaçadas."""
+    t = Tela(76, 56)
+    t.linha((37, 0, 37, 6), "#9a7a4a", 5)
+    for i, x in enumerate((4, 20, 37, 54, 71)):
+        fim, ym = 52 - abs(i - 2) * 4, 9 + abs(i - 2) * 3
+        t.linha((37, 5, (x + 37) / 2, ym - 2, x, ym + 5, x, fim), "#b8683c", 2)
+        for j, y in enumerate(range(ym + 8, fim + 1, 8)):
+            for d in (-3, 3):
+                bola(t, x + d, y + (d > 0) * 4, 2.5, "#3b1f55", "#c9b0e6", "#24123a")
+    return t
+
+
+    t = Tela(54, 48)
+    cacho(t, "#3b1f55", "#b79ad6", "#a8623c", 2)
+    return t
+
+
     t = T(); cacho(t, ROXO, "#b79ad6", "#c9a56b", 2); return t
 
 
 def jucara_flor():
+    t = Tela(54, 46)
+    t.linha((26, 0, 26, 6), "#9a7a4a", 5)
+    for i in range(-12, 13):
+        x = 26 + i * 2
+        fim = 42 - abs(i) * .9 - (i % 3)
+        t.linha((26, 4, 26 + i * 1.3, 8 + abs(i) * .3, x, 15 + abs(i) * .5, x + i * .1, fim), ("#d9b56a", "#f0d894", "#fff0c0")[i % 3])
+    return t
+
+
     t = T(); cacho(t, "#fbe9a0", "#ffffff", "#d9c77a", 1); return t
 
 
@@ -714,6 +1067,25 @@ MARROM = ("#4a3230", "#6b4a3c", "#a5795a")
 
 
 def morfo_baixo(folhas=False):
+    """Asas fechadas: pardas, com olhos de aro amarelado e a borda clara e recortada."""
+    t = Tela(50, 48 if folhas else 42)
+    if folhas:
+        for x, y, c in ((8, 42, "#b5763d"), (21, 43, "#8f5a30"), (34, 42, "#c98f4f"), (43, 43, "#8f5a30")):
+            t.elipse(x, y, 7, 3, c); t.linha((x - 6, y, x + 6, y), "#6b4326")
+    frente, tras = [(20, 36), (14, 20), (16, 6), (22, 1), (29, 4), (34, 14), (33, 26)], [(20, 38), (30, 20), (41, 19), (47, 26), (45, 35), (37, 40), (26, 41)]
+    for pts, c in ((frente, MARROM[1]), (tras, MARROM[0])):
+        t.poli(pts, "#e6d3a8")
+        mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        t.poli([(mx + (x - mx) * .88, my + (y - my) * .88) if i else (x, y) for i, (x, y) in enumerate(pts)], c)
+    for x, y, r in ((22, 9, 2), (25, 15, 3), (36, 25, 3), (41, 31, 2.5), (35, 35, 2)):
+        t.elipse(x, y, r, r, "#f0c85a"); t.elipse(x, y, r - 1, r - 1, "#1d1716"); t.px(x, y, "#ffffff")
+    t.linha((20, 24, 27, 26), "#cbb48a"); t.linha((28, 36, 34, 29), "#cbb48a")
+    t.linha((20, 37, 11, 29), "#2f2523", 3); t.elipse(10, 28, 2, 2, "#2f2523"); t.linha((9, 27, 4, 20), "#2f2523"); t.linha((10, 26, 8, 19), "#2f2523")
+    for x in (13, 16, 19):
+        t.linha((x, 33, x - 2, 40), "#2f2523")
+    return t
+
+
     t = T()
     if folhas:
         for x, y, c in ((7, 36, "#b5763d"), (18, 37, "#8f5a30"), (30, 36, "#c98f4f"), (38, 37, "#8f5a30")):
@@ -728,6 +1100,15 @@ def morfo_baixo(folhas=False):
 
 
 def morfo_voo():
+    a = ESPECIES["borboleta-morfo"]()
+    f = morfo_baixo().fim()
+    f = f.resize((f.width * 5 // 9, f.height * 5 // 9), Image.NEAREST)
+    t = Tela(92, 44)
+    for x in range(4, 90, 5):
+        t.d.rectangle((x, 42 - (x // 5 % 2) * 2, x + 1, 42 - (x // 5 % 2) * 2 + 1), fill="#8fb09a")
+    return juntos((t.im, 0, 0), (a, 0, 18), (f, 33, 0), (a, 60, 18), w=94, h=46)
+
+
     a = ESPECIES["borboleta-morfo"]()
     f = morfo_baixo().fim()
     f = f.resize((f.width * 5 // 9, f.height * 5 // 9), Image.NEAREST)
@@ -752,6 +1133,20 @@ def jatai_ninho(guardas=False):
 
 
 def jatai_lado():
+    """Cabeça e lado do peito pretos, barriga dourada e fina."""
+    t = Tela(56, 40)
+    t.poli([(24, 13), (38, 1), (54, 4), (46, 13), (30, 17)], "#dff3fb"); t.linha((26, 13, 50, 5), "#a9cbd8"); t.linha((30, 15, 46, 11), "#a9cbd8")
+    t.elipse(40, 21, 11, 5, "#e59a35"); t.poli([(46, 17), (55, 22), (46, 25)], "#e59a35")
+    for x in (36, 41, 46):
+        t.linha((x, 17, x, 25), "#a8622f")
+    t.elipse(22, 19, 9, 8, "#2f2826"); t.linha((15, 13, 28, 12), "#ffd94f"); t.elipse(20, 15, 3, 1.5, "#5b504c")
+    t.elipse(8, 20, 7, 7, "#2f2826"); t.elipse(6, 20, 3, 4, "#7f9a6a"); t.px(5, 18, "#ffffff"); t.linha((5, 26, 10, 26), "#ffd94f", 2); t.linha((4, 14, 0, 7), "#2f2826", 2)
+    for x in (16, 22, 28):
+        t.linha((x, 26, x - 3, 32, x, 39), "#e59a35" if x < 28 else "#2f2826", 2 if x < 28 else 3)
+    t.d.ellipse((15, 13, 29, 27), outline=SETA, width=2)
+    return t
+
+
     t = T()
     for a in (-1, 1):
         t.poli([(20, 14), (30 + a * 3, 0), (43, 2 + a), (36, 12)], "#dff3fb")
@@ -769,6 +1164,21 @@ def formiga_mini():
 
 
 def formiga_casa():
+    """A casa é a embaúba: tronco oco, com anéis, e folha em forma de mão."""
+    t = Tela(58, 46)
+    t.tronco(6, 0, 45, 17, ("#8f9a72", "#b9c49a", "#dfe6c4"))
+    t.d.rectangle((9, 16, 18, 45), fill="#4a3a32")
+    for y in (4, 15, 30, 44):
+        t.linha((6, y, 22, y), "#7f8a62", 2)
+    t.linha((22, 20, 38, 16), "#9cc67a", 3)
+    for i in range(9):
+        a = math.radians(-90 + (i - 4) * 36)
+        lamina(t, (41, 16), (41 + math.cos(a) * 16, 16 + math.sin(a) * 15), 3.2, lambda q: .5 + .5 * math.sin(math.pi * q ** 1.6) if q < .97 else 0, FOLHA)
+    t.elipse(41, 16, 5, 5, FOLHA[1])
+    f = formiga_mini()
+    return juntos((t.fim(), 0, 0), (f, 10, 20), (f.transpose(Image.FLIP_LEFT_RIGHT), 11, 36), (f, 23, 14), w=62, h=50)
+
+
     t = T()
     c = ("#8f8b82", "#bdb9ad", "#e0dccd")
     t.tronco(10, 0, 39, 24, c); t.d.rectangle((15, 0, 29, 39), fill="#4a3a32")
@@ -779,6 +1189,18 @@ def formiga_casa():
 
 
 def formiga_furo():
+    """Furo redondo no gomo verde, perto do anel."""
+    t = T()
+    t.tronco(8, 0, 39, 28, ("#5f8a45", "#86b55c", "#b9dc8a"))
+    for y in (4, 36):
+        t.linha((8, y, 35, y), "#a8553f", 2)
+    for x, y in ((12, 10), (31, 9), (14, 31), (30, 30), (18, 8), (28, 15), (12, 21)):
+        t.d.rectangle((x, y, x, y + 1), fill="#d9f0a5")
+    t.elipse(23, 20, 5, 5, "#c9a56a"); t.elipse(23, 20, 4, 4, "#231a17")
+    f = formiga_mini()
+    return juntos((t.fim(), 0, 0), (f, 10, 11), (f, 23, 19), (f, 11, 28), w=46, h=42)
+
+
     t = T()
     t.tronco(8, 0, 39, 28, ("#8f8b82", "#bdb9ad", "#e0dccd"))
     for y in (4, 36):
@@ -868,7 +1290,7 @@ def donzela_abdome():
 
 
 def donzela_bromelia():
-    return juntos((bromelia_folha().fim(), 0, 6), (ESPECIES["donzelinha"](), 12, 0), w=48, h=48)
+    return juntos((bromelia_folha().fim(), 0, 7), (ESPECIES["donzelinha"](), 14, 0), w=60, h=56)
 
 
 V = ("#3d7f3a", "#62a942", "#a5dd70")
@@ -924,6 +1346,18 @@ def pau_casal():
 
 
 def pau_asa():
+    """Macho: as asas ficam deitadas sobre o corpo fino."""
+    t = Tela(56, 42)
+    for x, y in ((14, 14), (26, 21), (37, 27)):
+        t.linha((x, y, x + 7, y - 9, x + 12, y - 10), "#6b4a30"); t.linha((x, y, x - 6, y + 9, x - 5, y + 14), "#6b4a30")
+    t.linha((3, 7, 54, 37), "#8f6440", 3); t.linha((4, 6, 53, 35), "#c49a68")
+    t.poli([(22, 15), (29, 18), (47, 31), (44, 34), (26, 23)], "#dcc9a0")
+    for d in (0, 2):
+        t.linha((23, 17 + d, 44, 31 + d), "#a8814f")
+    t.linha((4, 6, 0, 0), "#6b4a30"); t.linha((5, 5, 6, 0), "#6b4a30")
+    return t
+
+
     t = T()
     t.linha((4, 8, 40, 34), "#8f6440", 4); t.linha((4, 7, 39, 32), "#c49a68")
     t.poli([(13, 13), (22, 9), (36, 22), (33, 28)], "#dcc9a0"); t.linha((14, 13, 34, 26), "#a8814f"); t.linha((20, 11, 35, 23), "#a8814f")
@@ -980,6 +1414,27 @@ def cigarra_casca():
 
 # bichos maiores
 def cutia_come():
+    c = {"o": "#b47a42", "m": "#83693f", "M": "#8d7346", "l": "#dcab6c", "e": OLHO, "w": "#ffffff", "c": BOCHECHA, "p": "#a5522b", "P": "#e0b07a", "n": "#4a2b22", "q": "#54432f", "r": "#e0705a", "d": "#4a352a"}
+    return dobro(mapa("""
+......rr.........
+......rrr........
+....oooro........
+..oooooomm.......
+.oowoooommmm.....
+noeeooommMmmm....
+nooocoommmmMmm...
+.oooooommMmmmmm..
+..ooooommmmmMmmm.
+.Ppddoommmmmmmmqq
+PpppddommMmmmmqqq
+.ppdd.lmmmmmMmqqq
+......lllmmmmmqqq
+......llllmmmqqqq
+.....oollmmmmqqq.
+....dddd.dddddd..
+""", c), 2)
+
+
     c = {"o": "#c67a3c", "O": "#a55f2c", "l": "#e6b277", "e": OLHO, "c": BOCHECHA, "p": "#a5522b", "P": "#e0b07a", "n": "#5b3520", "d": "#7d4824"}
     return dobro(mapa("""
 ....oo.oo.....
@@ -1004,6 +1459,20 @@ def cutia_pegada():
 
 def gralha_olho():
     """Gralha-azul, de olho escuro, e gralha-picaça, de olho amarelo e peito claro."""
+    t = Tela(64, 38)
+    for x, olho, peito, topete in ((14, "#4a2f26", "#2a5fd6", 2), (46, "#ffd94f", "#fff6e0", 4)):
+        t.poli([(x - 9, 26), (x + 9, 26), (x + 13, 37), (x - 13, 37)], peito)
+        t.elipse(x, 18, 10, 10, "#23263a")
+        if topete == 2:
+            for d in (-5, -3, -1, 1):
+                t.linha((x + d, 10, x + d - 2, 5), "#23263a")
+        else:
+            t.elipse(x + 2, 7, 5, 4, "#23263a")
+        t.poli([(x - 9, 16), (x - 14, 20), (x - 8, 22)], "#4a4f66")
+        t.elipse(x - 3, 16, 3, 3, olho); t.d.rectangle((x - 4, 15, x - 3, 17), fill="#0e0f18"); t.px(x - 4, 15, "#ffffff")
+    return t
+
+
     t = Tela(64, 36)
     for x, olho, peito, topete in ((14, "#4a2f26", "#2f7fe0", 2), (46, "#ffd94f", "#fff6e0", 4)):
         t.poli([(x - 9, 24), (x + 9, 24), (x + 13, 35), (x - 13, 35)], peito)
@@ -1027,6 +1496,15 @@ def quati_pegada():
 def peito_escamas():
     t = T()
     t.d.rounded_rectangle((2, 0, 41, 39), 8, fill="#4a9a52")
+    t.d.rounded_rectangle((6, 0, 37, 34), 10, fill="#5a3f66")
+    for j, y in enumerate(range(3, 33, 6)):
+        for x in range(10 + (j % 2) * 4, 36, 8):
+            t.elipse(x, y, 3, 3, "#9a6fa6"); t.elipse(x, y - 1, 2, 1.5, "#c4a3c9")
+    return t
+
+
+    t = T()
+    t.d.rounded_rectangle((2, 0, 41, 39), 8, fill="#4a9a52")
     t.d.rounded_rectangle((6, 0, 37, 34), 10, fill="#5b2f78")
     for j, y in enumerate(range(3, 33, 6)):
         for x in range(10 + (j % 2) * 4, 36, 8):
@@ -1035,6 +1513,11 @@ def peito_escamas():
 
 
 def saira_casal():
+    m = ESPECIES["saira-sete-cores"]()
+    f = tingir(m, {"#23263a": "#6f9a5a", "#4fd6c2": "#8ccab8", "#35b4d6": "#7fb8b8", "#2f55d0": "#5f86b8", "#cfe544": "#c3d071"})
+    return juntos((m, 0, 0), (f, 24, 8), w=50, h=30, k=1)
+
+
     m = ESPECIES["saira-sete-cores"]()
     f = tingir(m, {"#23263a": "#6f9a5a", "#3fd0c4": "#7cc4b4", "#2b62d9": "#5f86b8"})
     return juntos((m, 0, 0), (f, 24, 6), w=50, h=30, k=1)
@@ -1051,6 +1534,18 @@ def saira_galho():
 
 
 def tucano_bico():
+    """Verde-claro e amarelado, curvo, com dentinhos vermelhos e a linha preta na base."""
+    t = Tela(62, 36)
+    t.elipse(54, 15, 9, 15, "#23253a"); t.elipse(55, 11, 6, 6, "#d8342f"); t.elipse(55, 11, 3, 3, "#8fd0e8"); t.elipse(55, 11, 2, 2, "#16171f")
+    t.poli([(48, 3), (34, 1), (18, 5), (7, 14), (1, 28), (4, 33), (8, 29), (13, 23), (24, 20), (48, 22)], "#8fba4c")
+    t.poli([(48, 3), (34, 1), (18, 5), (8, 14), (4, 23), (15, 14), (30, 10), (48, 11)], "#dbec9c")
+    t.linha((5, 29, 11, 20, 22, 15, 47, 15), "#5f7f35")
+    for x in range(14, 46, 4):
+        t.d.rectangle((x, 16 if x > 20 else 18, x + 1, 17 if x > 20 else 19), fill="#c93a36")
+    t.linha((48, 1, 48, 23), "#16171f", 3)
+    return t
+
+
     t = Tela(56, 28)
     t.elipse(48, 13, 9, 13, "#23253a")
     t.poli([(44, 3), (24, 2), (6, 9), (1, 19), (5, 20), (14, 16), (44, 20)], "#6fae3f")
@@ -1073,6 +1568,13 @@ def tucano_olho():
 def tucano_casal():
     m = ESPECIES["tucano-de-bico-verde"]()
     f = m.copy()
+    ponta = m.crop((0, 0, 4, m.height))          # bico da fêmea, mais curto
+    f.paste((0, 0, 0, 0), (0, 0, 8, m.height)); f.paste(ponta, (4, 0))
+    return juntos((m, 0, 0), (f.crop((4, 0, f.width, f.height)), 30, 5), w=58, h=30)
+
+
+    m = ESPECIES["tucano-de-bico-verde"]()
+    f = m.copy()
     cab = m.crop((3, 0, 9, m.height))          # bico da fêmea, mais curto
     f.paste((0, 0, 0, 0), (0, 0, 9, m.height)); f.paste(cab, (3, 0)); 
     return juntos((m, 0, 0), (f.crop((3, 0, f.width, f.height)), 28, 4), w=56, h=30)
@@ -1084,6 +1586,27 @@ def tamandua_pegada():
 
 
 def tamandua_defesa():
+    c = {"a": "#f0cf8a", "A": "#cfa561", "o": "#b98a5a", "k": "#3d2f2e", "w": "#ffffff", "e": OLHO, "c": BOCHECHA, "n": "#5b3520", "g": "#3d2f2e"}
+    return dobro(mapa("""
+.......o...o.......
+.......aaaaa.......
+.......aeaea.......
+.......caaac.......
+g.......aaa.......g
+ggaaa...aaa...aaagg
+.gaaaaaaknkaaaaaag.
+g..aaaaakkkaaaaa..g
+.....aakkkkkaa.....
+......akkkkka......
+......akkkkka......
+......aakkkaa......
+......aaaaaaa......
+......aaa.aaaAAA...
+......aaa.aaa..AAA.
+.....nnnn.nnnn..AA.
+""", c), 2)
+
+
     c = {"a": "#efce8b", "A": "#cfa561", "k": "#4a3330", "e": OLHO, "c": BOCHECHA, "n": "#5b3520", "g": "#6b5a4a"}
     return dobro(mapa("""
 ........aaa........
@@ -1141,6 +1664,22 @@ def salsa_folha():
 
 
 def salsa_flor():
+    """Vista de frente: funil rosa aberto, com uma estrela mais escura até o centro."""
+    t = T()
+    t.linha((22, 39, 22, 30), FOLHA[1], 3)
+    for i in range(10):
+        a = math.radians(i * 36)
+        t.elipse(22 + math.cos(a) * 11, 18 + math.sin(a) * 10, 8, 7, "#f3a6da")
+    t.elipse(22, 18, 16, 15, "#f3a6da")
+    for i in range(5):
+        a = math.radians(-90 + i * 72)
+        px, py = 22 + math.cos(a) * 17, 18 + math.sin(a) * 16
+        nx, ny = -math.sin(a) * 4, math.cos(a) * 4
+        t.poli([(px, py), (22 + nx, 18 + ny), (22 - nx, 18 - ny)], "#d968b2")
+    t.elipse(22, 18, 5, 5, "#8d2f7c"); t.elipse(22, 18, 2, 2, "#fff6d8")
+    return t
+
+
     t = T()
     t.linha((22, 39, 22, 28), FOLHA[1], 3)
     t.poli([(5, 12), (39, 12), (25, 32), (19, 32)], "#d968b2")
@@ -1181,15 +1720,16 @@ def butia_tronco():
     for x0, y0 in ((22, 6),):
         for dx in (-19, -11, 11, 19):
             t.linha((x0, y0 + 2, x0 + dx, 0), CINZA_V[1], 3)
-    t.d.rectangle((12, 6, 32, 39), fill=TRONCO[1])
+    t.d.rectangle((12, 6, 32, 39), fill=CASCA_V[1])
     for j, y in enumerate(range(8, 40, 6)):
         for i in range(-1, 4):
             x = 12 + i * 7 + (j % 2) * 3
-            t.poli([(x, y + 5), (x + 3, y - 2), (x + 6, y + 5)], TRONCO[2] if (i + j) % 2 else TRONCO[0])
+            t.poli([(x, y + 5), (x + 3, y - 2), (x + 6, y + 5)], CASCA_V[2] if (i + j) % 2 else CASCA_V[0])
     t.linha((9, 39, 35, 39), "#ecd9a6", 3)
     return t
 
 
+CASCA_V = ("#5a4a40", "#7a6a5c", "#a5978a")
 CINZA_V = ("#4d7d72", "#77a896", "#b9d8c4")
 
 
@@ -1260,6 +1800,19 @@ def pitanga_flor():
 
 
 def pitanga_casca():
+    """A casca velha, cinza, solta em placas e deixa ver o tronco liso e claro."""
+    t = T()
+    t.tronco(8, 0, 39, 28, ("#b59a82", "#e0ccb2", "#f3e6d3"))
+    for pts in (((8, 0), (35, 0), (35, 9), (28, 12), (24, 8), (17, 13), (12, 9), (8, 12)), ((8, 24), (13, 21), (18, 27), (14, 34), (8, 32)), ((27, 23), (35, 20), (35, 33), (29, 31))):
+        t.poli(pts, "#8a7f74"); t.linha(pts[2:] , "#5f564e")
+    for x, y in ((14, 3), (22, 2), (30, 5), (10, 27), (31, 27)):
+        t.linha((x, y, x, y + 4), "#6d635a")
+    t.poli([(34, 10), (42, 6), (41, 17), (35, 19)], "#a3968a"); t.linha((35, 11, 41, 8), "#c9beb2")
+    for x, y in ((18, 19), (24, 30), (21, 36)):
+        t.linha((x, y, x + 3, y), "#cdb598")
+    return t
+
+
     t = T()
     t.tronco(9, 0, 39, 27, ("#9c7f68", "#c9ac90", "#ead6bd"))
     for x, y, a, b in ((16, 8, 5, 5), (28, 15, 5, 7), (17, 24, 4, 6), (28, 33, 5, 4)):
@@ -1324,6 +1877,18 @@ def pinca(t, x, y, k, cor, luz, lado=1):
 
 
 def farinha_pincas():
+    t = Tela(52, 46)
+    t.linha((15, 34, 11, 39, 19, 45), "#d8b678", 5); t.linha((40, 36, 43, 40, 36, 45), "#d8b678", 4)
+    garra(t, 15, 28, 14, "#f0dcae", "#fff8e6", "#ffffff"); garra(t, 40, 32, 10, "#f0dcae", "#fff8e6", "#ffffff")
+    return t
+
+
+    t = Tela(48, 44)
+    t.linha((14, 32, 10, 38, 18, 43), "#d8b678", 5); t.linha((37, 34, 40, 39, 33, 43), "#d8b678", 4)
+    garra(t, 14, 26, 13, "#f0dcae", "#fff8e6", "#ffffff"); garra(t, 37, 30, 9, "#f0dcae", "#fff8e6", "#ffffff")
+    return t
+
+
     t = T()
     pinca(t, 13, 22, 11, "#ecd3a0", "#fff6dc"); pinca(t, 35, 26, 7, "#ecd3a0", "#fff6dc")
     t.linha((13, 30, 17, 39), "#d8b678", 5); t.linha((35, 31, 32, 39), "#d8b678", 4)
@@ -1346,6 +1911,18 @@ def toca(dono, chao="#ecd9a6", sombra="#cbb07c", fundo="#5a4028"):
 
 
 def mamangava_asas():
+    """Escuras, com reflexo ruivo na ponta; fechadas, deitam sobre o corpo."""
+    t = T()
+    for x in (12, 32):
+        t.elipse(x, 22, 9, 16, "#3f2c30"); t.elipse(x, 28, 7, 9, "#7a4630"); t.elipse(x, 33, 4, 4, "#c9803f")
+        for d in (-4, 0, 4):
+            t.linha((x + d * .3, 8, x + d, 34), "#2a1e24")
+    t.elipse(22, 8, 8, 7, "#2c2a38")
+    for x, y in ((17, 4), (22, 2), (27, 4), (19, 9), (25, 9)):
+        t.px(x, y, "#6a6580")
+    return t
+
+
     t = T()
     for x, tom in ((12, "#8a5a2a"), (32, "#8a5a2a")):
         t.elipse(x, 22, 9, 16, "#5b3f38"); t.elipse(x, 27, 7, 10, "#b9783a"); t.elipse(x, 32, 5, 5, "#e0a55a")
@@ -1455,6 +2032,15 @@ def vermelho_raiz():
 
 
 def vermelho_folha():
+    """Elipse de ponta fina, lisa e escura, com a folha nova enrolada no meio do par."""
+    t = Tela(56, 42)
+    t.linha((27, 41, 27, 28), "#8a5a3a", 3)
+    el = lambda q: math.sin(math.pi * q) ** .8
+    lamina(t, (26, 32), (0, 8), 7, el, LUSTRO); lamina(t, (28, 32), (54, 8), 7, el, LUSTRO)
+    lamina(t, (27, 30), (27, 0), 2.5, lanca, ("#7fb95a", "#a5d977", "#d9f2a8"))
+    return t
+
+
     t = T()
     t.linha((22, 39, 22, 20), "#8a5a3a", 3)
     lamina(t, (21, 24), (2, 6), 8, oval, LUSTRO, 3); lamina(t, (23, 24), (42, 6), 8, oval, LUSTRO, 3)
@@ -1463,6 +2049,21 @@ def vermelho_folha():
 
 
 def vermelho_flor():
+    """Quatro sépalas grossas e amarelas em cruz, e quatro pétalas brancas e peludas entre elas."""
+    t = Tela(50, 50)
+    for g in (-80, 10, 100, 190):
+        a = math.radians(g + 45)
+        for d in range(4, 15, 2):
+            x, y = 24 + math.cos(a) * d, 24 + math.sin(a) * d
+            t.linha((x - math.sin(a) * 3, y + math.cos(a) * 3, x + math.sin(a) * 3, y - math.cos(a) * 3), "#ffffff" if d % 4 else "#e6d6d0")
+        t.linha((24, 24, 24 + math.cos(a) * 16, 24 + math.sin(a) * 16), "#c9a8a0")
+    for g in (-80, 10, 100, 190):
+        a = math.radians(g)
+        lamina(t, (24, 24), (24 + math.cos(a) * 24, 24 + math.sin(a) * 24), 4.5, lambda q: (1 - q) ** .5 * min(1, q * 3 + .5), ("#d9c04a", "#f3e07a", "#fff3b0"))
+    t.elipse(24, 24, 3, 3, "#b98f3a"); t.px(24, 24, "#fff3b0")
+    return t
+
+
     t = T()
     t.linha((22, 0, 22, 14), FOLHA[1], 3)
     t.elipse(22, 16, 6, 5, "#d9c04a")
@@ -1478,6 +2079,17 @@ def vermelho_flor():
 
 
 def vermelho_muda():
+    """Bastões compridos e finos, pendurados, de ponta marrom."""
+    t = Tela(48, 50)
+    lamina(t, (23, 7), (1, 2), 5, oval, LUSTRO); lamina(t, (23, 7), (46, 2), 5, oval, LUSTRO)
+    for x, y, fim in ((15, 9, 40), (24, 11, 49), (33, 9, 43)):
+        t.linha((23, 7, x, y), "#8a5a3a", 2)
+        t.elipse(x, y + 1, 3, 3, "#8a5a3a"); t.px(x - 1, y, "#c98f68")
+        t.poli([(x - 1, y + 3), (x + 1, y + 3), (x + 2, fim - 9), (x, fim), (x - 2, fim - 9)], "#7fae4a"); t.linha((x - 1, y + 4, x - 1, fim - 10), "#c6e58a")
+        t.poli([(x - 2, fim - 9), (x + 2, fim - 9), (x, fim)], "#7a4a34")
+    return t
+
+
     t = T()
     lamina(t, (22, 6), (3, 1), 5, oval, LUSTRO); lamina(t, (22, 6), (41, 1), 5, oval, LUSTRO)
     t.elipse(22, 10, 4, 4, "#8a5a3a"); t.elipse(21, 9, 2, 2, "#b98058")
@@ -1487,6 +2099,15 @@ def vermelho_muda():
 
 
 def branco_cabinho():
+    """Cabinho avermelhado e curto, com uma glândula pequena de cada lado, junto à folha."""
+    t = Tela(50, 42)
+    lamina(t, (20, 25), (49, 2), 14, lambda q: min(1, q * 4) * math.sin(math.pi * (.15 + q * .85)) ** .5, ("#5f9a45", "#86c25c", "#d7f09a"), 3)
+    t.linha((0, 39, 22, 23), "#b8404a", 7); t.linha((0, 36, 20, 21), "#f08a8a", 2)
+    for x, y in ((13, 24), (20, 31)):
+        t.elipse(x, y, 2, 2, "#8f2f3a"); t.elipse(x, y, 1, 1, "#ffd9a0")
+    return t
+
+
     t = T()
     t.linha((0, 34, 16, 23), "#c9483f", 6); t.linha((0, 32, 15, 21), "#f08a78", 2)
     lamina(t, (14, 24), (43, 2), 13, lambda q: min(1, q * 4) * math.sin(math.pi * (.15 + q * .85)) ** .5, ("#5f9a45", "#86c25c", "#d7f09a"), 3)
@@ -1530,6 +2151,18 @@ def branco_fruto():
 
 
 def siriuba_raiz():
+    """Muitos dedinhos finos saindo da lama."""
+    t = Tela(56, 40)
+    t.d.rounded_rectangle((0, 27, 55, 39), 3, fill="#8a7560")
+    c = ("#5f594d", "#9a917a", "#c9c0a5")
+    for i in range(13):
+        x, y = 3 + i * 4, 6 + (i * 7) % 13
+        t.linha((x, 31 + i % 3 * 2, x, y), c[1], 2); t.px(x - 1, y, c[2]); t.linha((x - 1, y + 1, x - 1, 25), c[2]); t.px(x, y + 8, c[0]); t.px(x, y + 15, c[0])
+    for x, y in ((6, 36), (20, 37), (33, 35), (46, 37)):
+        t.linha((x, y, x + 4, y), "#6d5b4a")
+    return t
+
+
     t = T(); lama(t, 28)
     c = ("#5f594d", "#8d8570", "#bdb396")
     t.linha((0, 34, 43, 34), c[0], 3)
@@ -1540,6 +2173,15 @@ def siriuba_raiz():
 
 
 def siriuba_folha():
+    """Mais larga perto da ponta, que é arredondada, com grãozinhos de sal."""
+    t = T()
+    t.linha((22, 39, 22, 30), "#a8a86a", 3)
+    lamina(t, (22, 34), (22, 0), 12, lambda q: math.sin(math.pi * min(1, .04 + q ** 1.5 * .8)) ** .6, ("#4f8a55", "#74b06a", "#d3edb8"), 4)
+    for x, y in ((15, 11), (28, 8), (18, 19), (29, 16), (25, 24)):
+        t.px(x, y, "#ffffff"); t.px(x + 1, y, "#e6f5e0")
+    return t
+
+
     t = T()
     c = ("#5f9277", "#86b795", "#d3ead0")
     t.linha((22, 39, 22, 28), "#a59f7c", 3)
@@ -1550,6 +2192,19 @@ def siriuba_folha():
 
 
 def siriuba_flor():
+    """Flores brancas de quatro pétalas, com a garganta amarelada, entre botões verdes."""
+    t = Tela(52, 48)
+    t.linha((26, 47, 26, 28), "#8fb08a", 3)
+    for x, y in ((26, 30), (20, 35), (33, 35), (26, 39)):
+        bola(t, x, y, 4, "#9ab04a", "#e6f0a5", "#6f8a35")
+    for x, y in ((12, 15), (38, 14)):
+        for g in (-90, 0, 90, 180):
+            a = math.radians(g + (12 if x < 20 else -12))
+            t.elipse(x + math.cos(a) * 7, y + math.sin(a) * 7, 4.5, 4.5, "#ffffff"); t.elipse(x + math.cos(a) * 9, y + math.sin(a) * 9, 2, 2, "#ece9dc")
+        t.elipse(x, y, 3, 3, "#f0c552"); t.elipse(x, y, 1, 1, "#7a5230")
+    return t
+
+
     t = T()
     t.linha((22, 39, 22, 22), "#8fb08a", 3)
     for x, y in ((11, 13), (33, 13), (22, 24)):
@@ -1584,6 +2239,19 @@ def coracao(tons, verso=False):
 
 
 def algodoeiro_flor():
+    """Pétalas largas e sobrepostas; abre amarela e vai ficando alaranjada."""
+    t = Tela(82, 44)
+    for x, c, e, l, m in ((21, "#ffdc2e", "#e0ac18", "#fff07a", "#f09a24"), (61, "#f08f4a", "#c9603a", "#ffc08a", "#a8402f")):
+        for a in range(-90, 270, 72):
+            r = math.radians(a)
+            px, py = x + math.cos(r) * 11, 22 + math.sin(r) * 11
+            t.elipse(px, py, 9, 9, e); t.elipse(px - math.sin(r) * 1.5, py + math.cos(r) * 1.5, 8, 8, c)
+            t.linha((x + math.cos(r) * 9, 22 + math.sin(r) * 9, x + math.cos(r) * 17, 22 + math.sin(r) * 17), l)
+        t.elipse(x, 22, 7, 7, e); t.elipse(x, 22, 5, 5, m)
+        t.elipse(x, 21, 3, 3, "#ffcf3a"); t.px(x - 1, 20, "#fff6b0"); t.px(x + 1, 22, "#fff6b0")
+    return t
+
+
     t = Tela(72, 40)
     for x, c, e, l in ((18, "#ffd83e", "#e5ad22", "#fff3a8"), (54, "#ef8a4a", "#c9553a", "#ffc08a")):
         for a in range(-90, 270, 72):
@@ -1595,6 +2263,20 @@ def algodoeiro_flor():
 
 
 def algodoeiro_fruto():
+    """Cápsula peluda, abraçada pelas sépalas secas de ponta enrolada."""
+    t = T()
+    t.linha((16, 0, 16, 7), "#6b4a34", 3)
+    t.elipse(16, 21, 11, 12, "#b58a4a"); t.elipse(14, 18, 7, 7, "#d6b06a")
+    for i in range(30):
+        a, q = i * 2.4, 3 + (i * 5) % 8
+        t.px(16 + math.cos(a) * q, 21 + math.sin(a) * q, "#f6e3ae" if i % 2 else "#8a6434")
+    for p in ((16, 6, 5, 13, 3, 24, 0, 27), (16, 6, 12, 15, 11, 27, 9, 31), (16, 6, 21, 15, 22, 27, 25, 31), (16, 6, 27, 13, 29, 24, 32, 26)):
+        t.linha(p, "#5f4232", 3); t.linha(p[:6], "#8a6448")
+    for x, y in ((38, 12), (41, 21), (36, 30)):
+        t.elipse(x, y, 2.5, 2.5, "#5a3d2e"); t.px(x - 1, y - 1, "#a97a55")
+    return t
+
+
     t = T()
     t.linha((14, 0, 14, 8), FOLHA[1], 3)
     t.elipse(14, 21, 12, 13, "#a9834e"); t.elipse(12, 18, 8, 8, "#c9a566")
@@ -1635,6 +2317,18 @@ def mare_bolinhas():
 
 
 def uca_pinca():
+    t = Tela(52, 46)
+    t.linha((15, 34, 11, 39, 19, 45), "#7f3f70", 6); t.linha((40, 36, 43, 40, 36, 45), "#7f3f70", 5)
+    garra(t, 15, 28, 14, "#a0588f", "#f6ead2", "#d39cc6"); garra(t, 40, 32, 10, "#a0588f", "#f6ead2", "#d39cc6")
+    return t
+
+
+    t = Tela(48, 44)
+    t.linha((14, 32, 10, 38, 18, 43), "#7f3f70", 6); t.linha((37, 34, 40, 39, 33, 43), "#7f3f70", 5)
+    garra(t, 14, 26, 13, "#a0588f", "#f6ead2", "#d39cc6"); garra(t, 37, 30, 9, "#a0588f", "#f6ead2", "#d39cc6")
+    return t
+
+
     t = T()
     for x, y, k in ((12, 24, 10), (34, 27, 7)):
         pinca(t, x, y, k, "#c99ab0", "#f3d3e0")
@@ -1671,6 +2365,10 @@ def uca_barriga():
 
 def guara_bico():
     im = ESPECIES["guara"]()
+    return dobro(im.crop((0, 0, 20, 14)), 2)
+
+
+    im = ESPECIES["guara"]()
     return dobro(im.crop((0, 0, 17, 13)), 2)
 
 
@@ -1690,6 +2388,16 @@ def guara_asas():
 
 
 def guara_jovem():
+    im = ESPECIES["guara"]()
+    j = im.copy()
+    for x in range(j.width):
+        for y in range(j.height):
+            r, g, b, a = j.getpixel((x, y))
+            if (r, g, b) in ((232, 64, 47), (255, 122, 92)):
+                j.putpixel((x, y), (*((244, 236, 222) if y > 11 and x < 26 else (128, 112, 100)), 255))
+    return juntos((im, 0, 0), (j, 16, 19), w=50, h=44)
+
+
     im = ESPECIES["guara"]()
     j = im.copy()
     for x in range(j.width):
@@ -1727,6 +2435,17 @@ def pelada_rastro():
 
 
 s = sinal
+def garra(t, x, y, k, cor, ponta, luz, lado=1):
+    """Pinça de caranguejo: palma cheia e dois dedos curvos, que se encontram na ponta."""
+    for s, sobe in ((-1, 1), (1, .9)):
+        p = [x + s * k * .55, y - k * .3, x + s * k * .78, y - k * .95 * sobe, x + s * k * .58, y - k * 1.5 * sobe, x + s * k * .14, y - k * 1.85 * sobe]
+        t.linha(p[:6], ponta, max(3, round(k * .42))); t.linha(p[4:], ponta, max(2, round(k * .24)))
+        for q in (.85, 1.2):
+            t.px(x + s * k * .5, y - k * q, "#ffffff")
+    t.elipse(x, y, k * .8, k * .72, cor)
+    t.elipse(x - lado * k * .3, y - k * .15, k * .3, k * .2, luz)
+
+
 PARTES = {
     "bracatinga": [bracatinga_folha, bracatinga_flor, bracatinga_fruto, bracatinga_casca],
     "erva-mate": [erva_folha, erva_flor, erva_fruto, erva_casca],
@@ -1740,21 +2459,21 @@ PARTES = {
     "bromelia": [bromelia_flor, bromelia_folha, bromelia_fruto],
     "laelia": [laelia_flor, laelia_folha, laelia_porte],
     "palmito-jucara": [jucara_tronco, jucara_folha, jucara_fruto, jucara_flor],
-    "borboleta-morfo": [s("borboleta-morfo", 6, 1, "baixo"), morfo_baixo, morfo_voo, lambda: morfo_baixo(True)],
+    "borboleta-morfo": [s("borboleta-morfo", 9, 4, "baixo"), morfo_baixo, morfo_voo, lambda: morfo_baixo(True)],
     "jatai": [jatai_ninho, lambda: jatai_ninho(True), regua("jatai"), jatai_lado],
-    "formiga-da-embauba": [formiga_casa, formiga_furo, formiga_bolinhas, s("formiga-da-embauba", 10, 3, "baixo")],
+    "formiga-da-embauba": [formiga_casa, formiga_furo, formiga_bolinhas, s("formiga-da-embauba", 14, 4, "baixo")],
     "vaga-lume": [s("vaga-lume", 17, 10, "cima"), vaga_cabeca, vaga_asas, vaga_ritmo],
     "donzelinha": [donzela_asas, donzela_olhos, donzela_abdome, donzela_bromelia],
     "louva-a-deus": [louva_pata, louva_cabeca, s("louva-a-deus", 8, 7, "esquerda"), louva_asas],
-    "bicho-pau": [pau_casal, pau_asa, pau_pernas, s("bicho-pau", 5, 1, "esquerda")],
+    "bicho-pau": [pau_casal, pau_asa, pau_pernas, s("bicho-pau", 9, 3, "esquerda")],
     "cigarra": [cigarra_som, cigarra_asa, regua("cigarra"), cigarra_casca],
-    "cutia": [s("cutia", 24, 7, "esquerda"), s("cutia", 15, 3, "baixo"), cutia_come, cutia_pegada],
+    "cutia": [s("cutia", 26, 6, "esquerda"), s("cutia", 16, 3, "baixo"), cutia_come, cutia_pegada],
     "gralha-azul": [s("gralha-azul", 6, 13, "direita"), s("gralha-azul", 9, 0, "baixo"), gralha_olho, bando("gralha-azul", 4)],
     "quati": [s("quati", 1, 7, "baixo"), s("quati", 21, 3, "direita"), bando("quati", 4), quati_pegada],
-    "papagaio-de-peito-roxo": [peito_escamas, s("papagaio-de-peito-roxo", 2, 1, "direita"), s("papagaio-de-peito-roxo", 11, 5, "esquerda"), regua("papagaio-de-peito-roxo")],
-    "saira-sete-cores": [s("saira-sete-cores", 9, 4, "esquerda"), saira_casal, s("saira-sete-cores", 11, 13, "cima"), saira_galho],
-    "tucano-de-bico-verde": [tucano_bico, s("tucano-de-bico-verde", 8, 11, "direita"), tucano_olho, tucano_casal],
-    "tamandua-mirim": [s("tamandua-mirim", 16, 4, "baixo"), s("tamandua-mirim", 1, 6, "cima"), tamandua_pegada, tamandua_defesa],
+    "papagaio-de-peito-roxo": [peito_escamas, s("papagaio-de-peito-roxo", 2, 1, "direita"), s("papagaio-de-peito-roxo", 12, 5, "esquerda"), regua("papagaio-de-peito-roxo")],
+    "saira-sete-cores": [s("saira-sete-cores", 12, 3, "esquerda"), saira_casal, s("saira-sete-cores", 17, 6, "baixo"), saira_galho],
+    "tucano-de-bico-verde": [tucano_bico, s("tucano-de-bico-verde", 10, 10, "direita"), tucano_olho, tucano_casal],
+    "tamandua-mirim": [s("tamandua-mirim", 19, 2, "baixo"), s("tamandua-mirim", 4, 8, "cima"), tamandua_pegada, tamandua_defesa],
     "salsa-da-praia": [salsa_folha, salsa_flor, salsa_caule, salsa_fruto],
     "butia-da-praia": [butia_tronco, butia_folha, butia_cabo, butia_fruto],
     "pitangueira": [pitanga_fruto, pitanga_folha, pitanga_flor, pitanga_casca],
@@ -1769,7 +2488,7 @@ PARTES = {
     "algodoeiro-da-praia": [lambda: coracao(FOLHA), algodoeiro_flor, algodoeiro_fruto, lambda: coracao(("#6fae70", "#93c98a", "#dcefc4"), True)],
     "chama-mare": [mare_pinca, regua("chama-mare"), mare_femea, mare_bolinhas],
     "caranguejo-uca": [s("caranguejo-uca", 17, 15, "cima"), uca_pata, uca_pinca, uca_barriga],
-    "guara": [guara_bico, s("guara", 16, 14, "cima"), guara_asas, guara_jovem],
+    "guara": [guara_bico, s("guara", 14, 16, "cima"), guara_asas, guara_jovem],
     "mao-pelada": [pelada_mascara, s("mao-pelada", 22, 3, "direita"), pelada_pegada, pelada_rastro],
     "bugio-ruivo": [bugio_casal, bugio_ronco, s("bugio-ruivo", 22, 21, "esquerda"), bugio_grupo],
 }

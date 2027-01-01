@@ -42,7 +42,7 @@ Cada desafio se passa em uma de quatro regiões. O céu muda com a hora do seu r
 
 <img src="docs/caderno.gif" width="100%" alt="O caderno de campo: as abas de cada região, a foto real do guará e as fichas do guará e do mão-pelada">
 
-As espécies que aparecem na cena ficam registradas no caderno. São 44, todas reais. Cada ficha explica como reconhecer a espécie, com quais ela se confunde e quando procurar, e cita as fontes. Passar o mouse mostra uma foto. O Diário registra a data e a palavra que trouxe cada uma.
+As espécies que aparecem na cena ficam registradas no caderno. São 44, todas reais. Cada ficha explica como reconhecer a espécie, com quais ela se confunde e quando procurar, e cita as fontes. Passar o mouse mostra uma foto da espécie e de cada parte, como folha, flor, bico ou pegada. O Diário registra a data e a palavra que trouxe cada uma.
 
 As que você ainda não encontrou ficam em silhueta:
 

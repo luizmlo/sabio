@@ -366,6 +366,12 @@ dialog p { margin-top: .75rem; }
 .partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
 .partes li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: start; }
 .quadro { height: 8.75rem; background: var(--neblina); clip-path: var(--degrau); display: grid; place-items: center; }
+.quadro[data-foto] { position: relative; width: 100%; padding: 0; cursor: zoom-in; }
+.quadro[data-foto]:hover { background: #d3e6d8; }
+.quadro[data-foto]:active { transform: none; }
+.quadro[data-foto]:focus-visible { outline: 3px solid var(--folha); outline-offset: -6px; }
+.quadro[data-foto]::after { content: ''; position: absolute; right: .5rem; bottom: .5rem; width: 24px; height: 18px; background: url('/especies/camera.png') 0 0 / 100% 100%; image-rendering: pixelated; opacity: .75; }
+.quadro[data-foto]:hover::after { opacity: 1; }
 .partes p { font-size: 1rem; line-height: 1.45; }
 .parecidas { display: grid; gap: 1rem; }
 .fontes { margin-top: 1.75rem; color: var(--suave); font-size: .9375rem; }
