@@ -67,7 +67,7 @@ export function criarBalao(balao: HTMLElement, area: HTMLElement, base: string) 
         if (cab) p.append(no('em', '', cab));
         p.append(def);
         return p;
-      }) : [no('p', 'leitura', 'Esta é tão rara que ainda não temos o significado. Procure no Dicio.')];
+      }) : [no('p', 'leitura', 'Ainda não temos o significado desta. Procure no Dicio.')];
     } catch {
       miolo = [no('p', 'leitura', 'O significado não carregou. Confira a conexão.')];
     }

@@ -166,6 +166,17 @@ test('cada palavra tem a mesma classificação em todas as áreas', () => {
   assert.ok(!c.has('girl') && !c.has('paloma') && c.has('mel') && c.has('nela') && c.has('blog') && c.has('internet'));
 });
 
+test('palavras retiradas não aparecem nas raras, e toda comum tem significado', () => {
+  const fora = new Set(readFileSync('scripts/retiradas.txt', 'utf8').split('\n').filter((l) => l[0] !== '#').flatMap((l) => l.split(' ')).filter(Boolean));
+  const sig: Record<string, unknown> = {};
+  for (const f of readdirSync('public/dados/significados')) Object.assign(sig, JSON.parse(readFileSync(`public/dados/significados/${f}`, 'utf8')));
+  assert.ok(fora.has('jira'));
+  for (const f of readdirSync('public/dados/anagramas')) for (const x of JSON.parse(readFileSync(`public/dados/anagramas/${f}`, 'utf8'))) {
+    for (const w of x.r) for (const p of w.split('/')) assert.ok(p && !fora.has(p), `${f} ${p}`);
+    for (const w of x.c) assert.ok(sig[w.split('/')[0]], w);
+  }
+});
+
 test('progresso de antes da curadoria não perde palavras, áreas nem espécies', () => {
   const cur = JSON.parse(readFileSync('src/dados/curadoria.json', 'utf8'));
   for (const n of [6, 7, 8, 9, 10]) lista(n, 0).forEach((d: any, i: number) => {

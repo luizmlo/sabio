@@ -1,0 +1,18 @@
+# Palavras que não entram nas raras: não são do português, ou são grafia errada das fontes.
+# Ficam montevidéu, background e varginha: em um desafio cada, são a única palavra com todas as letras.
+# Marcas, siglas e abreviações
+jira jiras ibrama ibrame ibramo ibramou cosec cotg csc ctn dag dagora dal daraf div dptr erg fortran logon nit rpm sec sech sen stilb tan tanh tab thenardito thenardita electro bort cot rot
+# Estrangeiras sem uso corrente no Brasil
+adresse aigrette aigrettes apart aïoli bernás bistrot broadside camaïeu catch caucus center cloisonné colla collore collores colón colóns conata cornale corner coterie coteries coudé dancing dasein denier don doublé délavé drapê dong eoo
+étamine étamines faisandé flou flu forde forfait four frau fruste fusain glom gneto green groom header hic him house indoor input lady ladies lifo log loggia madeleine mail mailing merlu ménage ménages milano noûs nurse oersted
+pan paname panames pans pavone pelouse pelure pelures petrole piccolo pifre pin pins potin potins poché podium poilu poncif pool pueblo quart queen queens racle racles rash raté rebel redeem renard rhe ringer ripieno rit ritard roentgen röntgen round ruche ruer
+sage sages savart scat shunt slip snipe soirée soirées spread squid starter still stud sub sevres tableau ticket tourismo tourista train track traite trips triple tussor usque voncê
+ersatz galop langur lev siège smart somiê sivan elul tevet herôon aplomb bugle
+# Nomes próprios
+abreu adélia adonai adonais acapulco alberto alcobaça alda aldo alonso altair américa amapá andreia andrecia aracatu aspásia aurélia ávila berta benim bordalo brito calabar calvino camargo camilha camões candelária carlota caseara catarina cavani célio célia ceres chile clóvis colom colombo
+corinto coxim creta dante diana doroteia dóris dunga édipo elena eliano eliseu elisseu emília emílio escócia estefânia euge éfeta fobos gabriela gideão gideões goiás gonçalo gorete guianas herodes iago ícaro ílion ingride inhaúma irina irlanda israel javé jeová joana joane joanita lacônia laura leandro lena libéria licínia ligúria loire luanda maceió
+malvino maringá marisa mateus mileto miletos montevideu moçoró nabuco netuno netunos nicolau nilo noel noruega ofélia órion ossama palermo paraná pedrosa piemonte polônia potosi rafael ramona roberto românia rosália saara seixas seridó sérgia sião sila sílvia suécia sumé susana tebas tijucas timor urano xavier genoa uaganda
+argos varuna leandra alana
+# Grafias que não existem
+abênção bênçoa afgânico badega cranguejo conteida conteido conteúda contiado contice contiça contiçado contiço deteida deteido deteidos reteida reteido reteidos ateida ateidas ateido ateidos entertém exacção leccionar actina actuação erecto eréctil exacto
+dilacela dilacelado dilacelo loiçanear maladre maladres oçanha oçanhe oçonhe oçânhim oçânim oçãe oçãim órgano órgio repetorio vacê viterita vafra trocate orga aurejo aureja antecama ônibu aúde

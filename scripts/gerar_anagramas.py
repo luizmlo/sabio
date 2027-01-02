@@ -45,6 +45,8 @@ bloqueio |= set((RAIZ / "scripts/bloqueio.txt").read_text(encoding="utf-8").spli
 
 # curadoria feita à mão: cada palavra tem a mesma classificação em todas as áreas
 curadoria = {c: set(ps) for c, ps in json.loads((RAIZ / "src/dados/curadoria.json").read_text(encoding="utf-8")).items()}
+# grafias que nunca aparecem entre as raras: estrangeirismos, nomes, siglas e erros das fontes
+retiradas = {p for l in (RAIZ / "scripts/retiradas.txt").read_text(encoding="utf-8").splitlines() if l[:1] != "#" for p in l.split()}
 NOMES = {"marques", "veras", "file", "las"}  # têm a mesma escrita de marquês, verás, filé e lãs
 
 lemas = defaultdict(set)
@@ -95,7 +97,10 @@ for n, (minimo, limite, de, ate) in NIVEIS.items():
         for s in subs:
             for chave, m, formas in por_letras.get(s, ()):
                 comum = chave in curadoria["comuns"] or (m < limite and chave not in bloqueio | curadoria["raras"])
-                (comuns if comum else raras).append("/".join(formas))
+                if not comum:
+                    formas = [f for f in formas if f not in retiradas]
+                if formas:
+                    (comuns if comum else raras).append("/".join(formas))
         if de <= len(comuns) <= ate:
             ordem = lambda w: (len(w.split("/")[0]), norm(w))
             emb = list(letras)
