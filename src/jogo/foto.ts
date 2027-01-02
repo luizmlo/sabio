@@ -1,5 +1,5 @@
-/** Foto real da espécie ou de uma parte dela, ao passar o mouse, focar ou tocar em uma entrada do caderno. */
-export interface Foto { arquivo: string; titulo: string; alt: string; autor: string; licenca: string; taxon: string }
+/** Foto real da espécie, de uma parte dela ou de uma parecida, ao passar o mouse, focar ou tocar em uma entrada do caderno. */
+export interface Foto { arquivo: string; titulo: string; legenda?: string; alt: string; autor: string; licenca: string; taxon: string }
 
 export function criarFoto(dlg: HTMLDialogElement, base: string, buscar: (chave: string) => Foto | undefined) {
   const caixa = dlg.querySelector<HTMLElement>('#foto')!;
@@ -51,7 +51,7 @@ export function criarFoto(dlg: HTMLDialogElement, base: string, buscar: (chave: 
     im.addEventListener('error', () => { if (alvo === a) esconder(); });
     const legenda = no('div', '', 'legenda');
     legenda.append(no('strong', f.titulo), no('i', f.taxon));
-    caixa.replaceChildren(im, legenda, no('p', f.autor ? `Foto: ${f.autor}, ${f.licenca}` : `Foto em domínio público (${f.licenca})`));
+    caixa.replaceChildren(im, legenda, ...(f.legenda ? [no('p', f.legenda, 'mostra')] : []), no('p', f.autor ? `Foto: ${f.autor}, ${f.licenca}` : `Foto em domínio público (${f.licenca})`));
     const cartao = a.matches('.cartao');
     caixa.classList.toggle('toque', toque);
     if (toque && cartao) {

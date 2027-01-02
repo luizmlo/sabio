@@ -155,6 +155,20 @@ test('toda foto de parte tem arquivo, parte correspondente e licença livre', ()
   }
 });
 
+test('toda foto de parecida tem arquivo, legenda, parecida correspondente e licença livre', () => {
+  const guia = JSON.parse(readFileSync('src/dados/identificacao.json', 'utf8'));
+  const fotos = JSON.parse(readFileSync('src/dados/fotos-parecidas.json', 'utf8'));
+  for (const [chave, f] of Object.entries<Record<string, string>>(fotos)) {
+    const [, id, n] = chave.match(/^(.+)-(\d)[abc]$/)!;
+    assert.ok(guia[id]?.parecidas[+n - 1], chave);
+    assert.ok(existsSync(`public/especies/fotos/parecidas/${chave}.webp`), chave);
+    assert.match(f.licenca, /^(CC0|CC BY(-SA)? \d\.\d|Domínio público)/, chave);
+    assert.ok(f.legenda && f.taxon && /^https:/.test(f.pagina) && /^https:/.test(f.termos) && (f.autor || /^(CC0|Dom)/.test(f.licenca)), chave);
+  }
+  const sem = Object.keys(guia).flatMap((id) => guia[id].parecidas.map((_: unknown, i: number) => `${id}-${i + 1}`)).filter((c) => !fotos[`${c}a`]);
+  assert.deepEqual(sem, ['bracatinga-3']); // nenhuma foto livre confiável da bracatinga-de-campo-mourão
+});
+
 const lista = (n: number, b: number) => JSON.parse(readFileSync(`public/dados/anagramas/${n}-${b}.json`, 'utf8'));
 test('cada palavra tem a mesma classificação em todas as áreas', () => {
   const c = new Set<string>(), r = new Set<string>();

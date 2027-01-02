@@ -1,0 +1,2718 @@
+{
+ "bracatinga-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/712022143/large.jpg",
+  "autor": "Jared Shorma",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/388758357",
+  "taxon": "Acacia mearnsii",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Glândulas no eixo da folha"
+ },
+ "bracatinga-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152311799/large.jpg",
+  "autor": "José Luis Camaño",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/92029706",
+  "taxon": "Acacia mearnsii",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Flores creme"
+ },
+ "bracatinga-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/179263309/large.jpg",
+  "autor": "Frank Thomas Sautter",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/106681268",
+  "taxon": "Mimosa bimucronata",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Flores brancas"
+ },
+ "bracatinga-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/471421130/large.jpeg",
+  "autor": "Marcelo Venturi",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/262412027",
+  "taxon": "Mimosa bimucronata",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Espinhos no ramo"
+ },
+ "erva-mate-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/342444619/large.jpeg",
+  "autor": "JG",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/194764632",
+  "taxon": "Ilex theezans",
+  "foco": [
+   0.5,
+   0.45,
+   1.1
+  ],
+  "legenda": "Folhas de borda lisa"
+ },
+ "erva-mate-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/209996557/large.jpeg",
+  "autor": "JG",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/123926420",
+  "taxon": "Ilex theezans",
+  "foco": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "legenda": "Borda sem dentinhos"
+ },
+ "erva-mate-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/354884376/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/201076538",
+  "taxon": "Ilex dumosa",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Dentinhos pela borda"
+ },
+ "erva-mate-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/382697148/large.jpeg",
+  "autor": "JG",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/216393181",
+  "taxon": "Ilex dumosa",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Folhas pequenas"
+ },
+ "erva-mate-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448710055/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/250858950",
+  "taxon": "Ilex brevicuspis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folhas afiladas"
+ },
+ "goiabeira-serrana-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448298543/large.jpg",
+  "autor": "Dan Fitzgerald (Fitz)",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/250638330",
+  "taxon": "Psidium cattleyanum",
+  "foco": [
+   0.5,
+   0.6,
+   1.0
+  ],
+  "legenda": "Frutos vermelho-escuros"
+ },
+ "goiabeira-serrana-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118501154/large.jpeg",
+  "autor": "Jake Rehage",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/72657763",
+  "taxon": "Psidium cattleyanum",
+  "foco": [
+   0.55,
+   0.5,
+   1.1
+  ],
+  "legenda": "Estames brancos"
+ },
+ "goiabeira-serrana-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259834166/large.jpeg",
+  "autor": "Daniel Dias",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/150662253",
+  "taxon": "Psidium guajava",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Goiaba amarelando"
+ },
+ "goiabeira-serrana-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470077689/large.jpeg",
+  "autor": "Quentin Groom",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/261634169",
+  "taxon": "Psidium guajava",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Estames brancos"
+ },
+ "xaxim-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/266985292/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/154510975",
+  "taxon": "Alsophila setosa",
+  "foco": [
+   0.5,
+   0.42,
+   1.0
+  ],
+  "legenda": "Espinhos e folhinhas junto ao tronco"
+ },
+ "xaxim-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338285010/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/192672526",
+  "taxon": "Alsophila setosa",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Base dos cabos"
+ },
+ "xaxim-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/295796563/large.jpeg",
+  "autor": "Joey Santore",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/170537688",
+  "taxon": "Cyathea",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Cabo com escamas e espinhos"
+ },
+ "xaxim-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337441224/large.jpg",
+  "autor": "Jaqueline Hertel Corrêa",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/192082506",
+  "taxon": "Cyathea feeana",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Porte"
+ },
+ "imbuia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/465704371/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/259431977",
+  "taxon": "Ocotea catharinensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folhas na ponta do ramo"
+ },
+ "imbuia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/287096262/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/165830497",
+  "taxon": "Ocotea catharinensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Frutos"
+ },
+ "imbuia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245615773/large.jpeg",
+  "autor": "Paul Prior",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/143229928",
+  "taxon": "Ocotea pulchella",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Frutos ovais"
+ },
+ "imbuia-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236876979/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/138572843",
+  "taxon": "Ocotea pulchella",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Folha"
+ },
+ "imbuia-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106552359/large.jpeg",
+  "autor": "Fernando Sessegolo",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/66137143",
+  "taxon": "Ocotea puberula",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folha comprida"
+ },
+ "imbuia-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106552345/large.jpeg",
+  "autor": "Fernando Sessegolo",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/66137143",
+  "taxon": "Ocotea puberula",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Frutos"
+ },
+ "araucaria-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285417872/large.jpg",
+  "autor": "Turner Brockman",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/164921790",
+  "taxon": "Pinus taeda",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Agulhas compridas"
+ },
+ "araucaria-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/154753720/large.jpg",
+  "autor": "Leah Fulton",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/93375334",
+  "taxon": "Pinus taeda",
+  "foco": [
+   0.5,
+   0.6,
+   1.0
+  ],
+  "legenda": "Pinha"
+ },
+ "araucaria-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/587299440/large.jpg",
+  "autor": "Alan Bell",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/324476668",
+  "taxon": "Araucaria bidwillii",
+  "foco": [
+   0.5,
+   0.35,
+   1.0
+  ],
+  "legenda": "Copa em cúpula"
+ },
+ "araucaria-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/115170173/large.jpeg",
+  "autor": "Greg Tasney",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/70805032",
+  "taxon": "Araucaria bidwillii",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Folhas brilhantes"
+ },
+ "araucaria-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/373978451/large.jpg",
+  "autor": "Donna Belder",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/211542004",
+  "taxon": "Araucaria heterophylla",
+  "foco": [
+   0.6,
+   0.45,
+   1.0
+  ],
+  "legenda": "Norfolk, em cone"
+ },
+ "araucaria-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/726173971/large.jpg",
+  "autor": "Salem De La Luna",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/395999996",
+  "taxon": "Araucaria columnaris",
+  "foco": [
+   0.6,
+   0.45,
+   1.0
+  ],
+  "legenda": "Cook, em coluna"
+ },
+ "araucaria-3c": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/58650756/large.jpeg",
+  "autor": "akt2",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/37038652",
+  "taxon": "Araucaria heterophylla",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Ramo de Norfolk"
+ },
+ "embauba-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/166586738/large.jpeg",
+  "autor": "Giuliana Pernazza",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/99872445",
+  "taxon": "Cecropia pachystachya",
+  "foco": [
+   0.5,
+   0.62,
+   1.0
+  ],
+  "legenda": "Dedos quase separados"
+ },
+ "embauba-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64411395/large.jpeg",
+  "autor": "João Vitor Oliveira de Souza",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/40635394",
+  "taxon": "Cecropia pachystachya",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Porte"
+ },
+ "embauba-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462655928/large.jpg",
+  "autor": "Zac Peterson",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/257900521",
+  "taxon": "Cecropia hololeuca",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Folha com pelos brancos"
+ },
+ "embauba-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462950188/large.jpeg",
+  "autor": "harrier",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/258072527",
+  "taxon": "Cecropia hololeuca",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Copa prateada"
+ },
+ "manaca-da-serra-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/498552839/large.jpeg",
+  "autor": "agujaceratops",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/277656165",
+  "taxon": "Pleroma granulosum",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Cacho de flores roxas"
+ },
+ "manaca-da-serra-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183095546/large.jpeg",
+  "autor": "Tony Rebelo",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/108715511",
+  "taxon": "Pleroma granulosum",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Árvore florida"
+ },
+ "manaca-da-serra-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475092128/large.jpg",
+  "autor": "LPB",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/264575500",
+  "taxon": "Pleroma sellowianum",
+  "foco": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "legenda": "Flores brancas e roxas"
+ },
+ "manaca-da-serra-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/656519724/large.jpg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/359819457",
+  "taxon": "Pleroma sellowianum",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Ramos floridos"
+ },
+ "manaca-da-serra-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/15926316/large.jpg",
+  "autor": "Magucination Guzmán",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/11224534",
+  "taxon": "Brunfelsia uniflora",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Do violeta ao branco"
+ },
+ "manaca-da-serra-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/46537312/large.jpeg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/29806655",
+  "taxon": "Brunfelsia uniflora",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Flor de uma peça só"
+ },
+ "guaimbe-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/493049778/large.jpeg",
+  "autor": "Patrícia Mees",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/274236962",
+  "taxon": "Thaumatophyllum corcovadense",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folhas inteiras"
+ },
+ "guaimbe-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/354050929/large.jpg",
+  "autor": "Alexandre Magno",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/200650531",
+  "taxon": "Thaumatophyllum corcovadense",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Folha em seta"
+ },
+ "guaimbe-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257042939/large.jpeg",
+  "autor": "André Nogueira Thomas",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/149191719",
+  "taxon": "Monstera deliciosa",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Furos no meio da folha"
+ },
+ "guaimbe-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/108347138/large.jpeg",
+  "autor": "Jake Rehage",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/67111621",
+  "taxon": "Monstera deliciosa",
+  "foco": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "legenda": "Subindo no tronco"
+ },
+ "bromelia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/662214662/large.jpg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/362832091",
+  "taxon": "Vriesea inflata",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Espiga compacta"
+ },
+ "bromelia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/353354206/large.jpg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/200302904",
+  "taxon": "Vriesea inflata",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Planta florida"
+ },
+ "bromelia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57832863/large.jpeg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/36578178",
+  "taxon": "Vriesea carinata",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Espiga chata"
+ },
+ "bromelia-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/379162047/large.jpeg",
+  "autor": "agujaceratops",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/214509056",
+  "taxon": "Vriesea carinata",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Pontas amarelas"
+ },
+ "bromelia-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64534232/large.jpg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/40709359",
+  "taxon": "Vriesea ensiformis",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Brácteas sem quilha"
+ },
+ "bromelia-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/458055532/large.jpg",
+  "autor": "Suzana Ehlin Martins",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/255585780",
+  "taxon": "Vriesea ensiformis",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Planta florida"
+ },
+ "laelia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/713346963/large.jpg",
+  "autor": "Martin Klippel",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/389440088",
+  "taxon": "Cattleya intermedia",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Flor menor, labelo roxo"
+ },
+ "laelia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/439201006/large.jpeg",
+  "autor": "Patrícia Mees",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/246062875",
+  "taxon": "Cattleya intermedia",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Duas folhas por bulbo"
+ },
+ "laelia-2a": {
+  "url": "https://live.staticflickr.com/628/20837707978_0b164fbdd8_b.jpg",
+  "autor": "maxful",
+  "licenca": "CC BY 2.0",
+  "termos": "https://creativecommons.org/licenses/by/2.0/deed.pt-br",
+  "pagina": "https://www.flickr.com/photos/29080895@N07/20837707978",
+  "taxon": "Cattleya tenebrosa",
+  "foco": [
+   0.5,
+   0.64,
+   1
+  ],
+  "legenda": "Pétalas cor de cobre"
+ },
+ "palmito-jucara-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157118953/large.jpeg",
+  "autor": "Bruno Henrique Aranda",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/94696710",
+  "taxon": "Archontophoenix cunninghamiana",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Frutos vermelhos"
+ },
+ "palmito-jucara-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/270747254/large.jpeg",
+  "autor": "Thomas Mesaglio",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/156564777",
+  "taxon": "Archontophoenix cunninghamiana",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Flores lilases"
+ },
+ "palmito-jucara-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/648832241/large.jpg",
+  "autor": "Guillaume Delaitre",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/355789997",
+  "taxon": "Euterpe oleracea",
+  "foco": [
+   0.5,
+   0.6,
+   1.0
+  ],
+  "legenda": "Touceira"
+ },
+ "palmito-jucara-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/638122468/large.jpg",
+  "autor": "liriodobrejoufscar",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/349784270",
+  "taxon": "Euterpe oleracea",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Vários troncos juntos"
+ },
+ "palmito-jucara-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/232164992/large.jpeg",
+  "autor": "Filipi Miranda Soares",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/136064365",
+  "taxon": "Syagrus romanzoffiana",
+  "foco": [
+   0.5,
+   0.7,
+   1.0
+  ],
+  "legenda": "Coquinhos alaranjados"
+ },
+ "palmito-jucara-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457508075/large.jpeg",
+  "autor": "Josiah Londerée",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/255306887",
+  "taxon": "Syagrus romanzoffiana",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Copa arrepiada"
+ },
+ "borboleta-morfo-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89635247/large.jpg",
+  "autor": "Pedro Henrique Maloso Ramos",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/56255129",
+  "taxon": "Morpho aega aega",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Macho, por cima"
+ },
+ "borboleta-morfo-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/439713678/large.jpg",
+  "autor": "Vitoria Fortes",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/198816863",
+  "taxon": "Morpho aega",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Por baixo"
+ },
+ "borboleta-morfo-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/61436237/large.jpeg",
+  "autor": "Juan Belieni",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/38637082",
+  "taxon": "Morpho anaxibia",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Pousada na mão"
+ },
+ "borboleta-morfo-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484778439/large.jpg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/269612337",
+  "taxon": "Morpho anaxibia",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Azul na asa quase toda"
+ },
+ "borboleta-morfo-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255130691/large.jpeg",
+  "autor": "Lorella",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/148183752",
+  "taxon": "Morpho epistrophus",
+  "foco": [
+   0.45,
+   0.4,
+   1.0
+  ],
+  "legenda": "Branca-azulada"
+ },
+ "borboleta-morfo-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13765159/large.jpg",
+  "autor": "Ezequiel Vera",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/10010021",
+  "taxon": "Morpho epistrophus argentinus",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Poucas marcas escuras"
+ },
+ "jatai-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/354056103/large.jpeg",
+  "autor": "Frank Thomas Sautter",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/200654597",
+  "taxon": "Tetragonisca fiebrigi",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "De perfil"
+ },
+ "jatai-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328001901/large.jpeg",
+  "autor": "Gabriel O. Keller",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/187545445",
+  "taxon": "Tetragonisca fiebrigi",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Na entrada do ninho"
+ },
+ "jatai-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/358684656/large.jpeg",
+  "autor": "Sidnei Dantas",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/203043784",
+  "taxon": "Plebeia",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Mirim, toda preta"
+ },
+ "jatai-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/471850484/large.jpeg",
+  "autor": "Bruno Henrique Aranda",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/262731394",
+  "taxon": "Plebeia droryana",
+  "foco": [
+   0.5,
+   0.65,
+   1.0
+  ],
+  "legenda": "Entrada do ninho"
+ },
+ "formiga-da-embauba-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335720469/large.jpg",
+  "autor": "Philipp Hoenle",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/191379369",
+  "taxon": "Crematogaster acuta",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Dois nozinhos na cintura"
+ },
+ "formiga-da-embauba-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110940233/large.jpeg",
+  "autor": "Helio Lourencini",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/68504791",
+  "taxon": "Crematogaster",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Barriga em coração"
+ },
+ "formiga-da-embauba-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/340739811/large.jpeg",
+  "autor": "Jonghyun Park",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/193923400",
+  "taxon": "Azteca alfari",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Operárias"
+ },
+ "formiga-da-embauba-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172273062/large.jpeg",
+  "autor": "Jonghyun Park",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/102988774",
+  "taxon": "Azteca alfari",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Entrada na embaúba"
+ },
+ "vaga-lume-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/344927159/large.jpeg",
+  "autor": "Tsssss",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/195983375",
+  "taxon": "Pyrophorini",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Dois faróis no peito"
+ },
+ "vaga-lume-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463221305/large.jpg",
+  "autor": "Aleksey",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/258199753",
+  "taxon": "Pyrophorus punctatissimus",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Brilhando"
+ },
+ "vaga-lume-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56190066/large.jpg",
+  "autor": "Steve Kerr",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/35623160",
+  "taxon": "Phengodes",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Fila de luzes"
+ },
+ "vaga-lume-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29810302/large.jpeg",
+  "autor": "Even Dankowicz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/19383455",
+  "taxon": "Phengodes",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "De dia"
+ },
+ "donzelinha-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/362986632/large.jpeg",
+  "autor": "Frank Thomas Sautter",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/205297563",
+  "taxon": "Orthemis discolor",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Asas abertas"
+ },
+ "donzelinha-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257022822/large.jpeg",
+  "autor": "Jean Martins",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/149181173",
+  "taxon": "Zonophora campanulata machadoi",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo grosso"
+ },
+ "donzelinha-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183787194/large.jpeg",
+  "autor": "Carlos Alexandre Mattos Raposo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/109085717",
+  "taxon": "Ischnura fluviatilis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Asas fechadas"
+ },
+ "donzelinha-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50287509/large.jpg",
+  "autor": "Macelo Costa",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/32084222",
+  "taxon": "Neoneura sylvatica",
+  "foco": [
+   0.4,
+   0.5,
+   1.0
+  ],
+  "legenda": "Outra cor"
+ },
+ "louva-a-deus-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/209972440/large.jpg",
+  "autor": "Sidnei Dantas",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/123913909",
+  "taxon": "Mantispidae",
+  "foco": [
+   0.9,
+   0.5,
+   1.0
+  ],
+  "legenda": "Patas de agarrar"
+ },
+ "louva-a-deus-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12785076/large.jpeg",
+  "autor": "Kahio Tiberio Mazon",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/9411561",
+  "taxon": "Zeugomantispa virescens",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Asas de renda"
+ },
+ "louva-a-deus-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253174593/large.jpg",
+  "autor": "João Vitor Oliveira de Souza",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/147163842",
+  "taxon": "Cladomorphus tuberculatus",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Patas finas"
+ },
+ "louva-a-deus-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/639864257/large.jpg",
+  "autor": "Inacio Oliveira",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/350674818",
+  "taxon": "Pseudophasma",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "De perfil"
+ },
+ "bicho-pau-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/313202081/large.jpeg",
+  "autor": "Ben Lyle Bedard",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/179861329",
+  "taxon": "Xeniinae",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Pernas de trás maiores"
+ },
+ "bicho-pau-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/45084935/large.jpg",
+  "autor": "Graham Wise",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/28905823",
+  "taxon": "Apioscelis tuberculata",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Cabeça alongada"
+ },
+ "bicho-pau-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/319102384/large.jpeg",
+  "autor": "Bruno Henrique Aranda",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/182957126",
+  "taxon": "Hicetia breviceps",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Patas grossas e dobradas"
+ },
+ "bicho-pau-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341363637/large.jpg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/194235580",
+  "taxon": "Pseudovates",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo fino"
+ },
+ "cigarra-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611260417/large.jpg",
+  "autor": "Jonathan Lorencetti Ehlert",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/336380639",
+  "taxon": "Quesada sodalis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Manchinhas na asa"
+ },
+ "cigarra-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255996440/large.jpeg",
+  "autor": "Paula Romano",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/148635585",
+  "taxon": "Quesada sodalis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Por cima"
+ },
+ "cigarra-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/239798212/large.jpeg",
+  "autor": "Sidnei Dantas",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/140118278",
+  "taxon": "Dorisiana",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Dorisiana"
+ },
+ "cigarra-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165887953/large.jpeg",
+  "autor": "Carlos Alexandre Mattos Raposo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/99504379",
+  "taxon": "Carineta diardi",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Carineta"
+ },
+ "cigarra-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/282860178/large.jpg",
+  "autor": "Tobias Schönberg",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/163538120",
+  "taxon": "Cicadetta montana",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Casca vazia"
+ },
+ "cigarra-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/565992504/large.jpg",
+  "autor": "Engers",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/313421135",
+  "taxon": "Megatibicen",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Aberta nas costas"
+ },
+ "cutia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/409993072/large.jpg",
+  "autor": "Lindolfo Souto",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/230880048",
+  "taxon": "Cuniculus paca",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Pintas brancas"
+ },
+ "cutia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/271854693/large.jpg",
+  "autor": "André Ambrozio",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/157218283",
+  "taxon": "Cuniculus paca",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo pesado"
+ },
+ "cutia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475695724/large.jpeg",
+  "autor": "vinicius_s_domingues",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/264887049",
+  "taxon": "Cavia aperea pamparum",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo baixo"
+ },
+ "cutia-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/565990186/large.jpg",
+  "autor": "Naelin",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/313429359",
+  "taxon": "Cavia aperea pamparum",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Cabeça"
+ },
+ "cutia-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/415053243/large.jpeg",
+  "autor": "Luis Martin Stivanello",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/233541413",
+  "taxon": "Hydrochoerus hydrochaeris",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Adulta"
+ },
+ "cutia-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434784688/large.jpeg",
+  "autor": "Lucas Mantelo Cruz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/243800534",
+  "taxon": "Hydrochoerus hydrochaeris",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Em grupo, perto da água"
+ },
+ "gralha-azul-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/302626159/large.jpeg",
+  "autor": "Conrado Pável de Oliveira",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/174208649",
+  "taxon": "Cyanocorax chrysops",
+  "foco": [
+   0.5,
+   0.33,
+   1.0
+  ],
+  "legenda": "Barriga creme"
+ },
+ "gralha-azul-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/559057966/large.jpg",
+  "autor": "Hugo Hulsberg",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/309789551",
+  "taxon": "Cyanocorax chrysops",
+  "foco": [
+   0.45,
+   0.45,
+   1.0
+  ],
+  "legenda": "Olho amarelo"
+ },
+ "quati-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/730677440/large.jpg",
+  "autor": "Thomaz de Carvalho Callado",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/398319746",
+  "taxon": "Procyon cancrivorus cancrivorus",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Máscara preta"
+ },
+ "quati-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/136808292/original.jpeg",
+  "autor": "Carlos Otávio Gussoni",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/83307561",
+  "taxon": "Procyon cancrivorus",
+  "foco": [
+   0.5,
+   0.5,
+   1.4
+  ],
+  "legenda": "Pegada como mãozinha"
+ },
+ "quati-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/209492042/large.jpeg",
+  "autor": "Zac Peterson",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/123651202",
+  "taxon": "Eira barbara",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Rabo sem anéis"
+ },
+ "quati-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60541018/large.jpeg",
+  "autor": "Christoph Moning",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/38121029",
+  "taxon": "Eira barbara",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Cabeça clara"
+ },
+ "papagaio-de-peito-roxo-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/767723383/large.jpg",
+  "autor": "PampaSorro",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/416876841",
+  "taxon": "Amazona pretrei",
+  "foco": [
+   0.45,
+   0.4,
+   1.0
+  ],
+  "legenda": "Máscara vermelha"
+ },
+ "papagaio-de-peito-roxo-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244151523/large.jpeg",
+  "autor": "vinicius_s_domingues",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/142416277",
+  "taxon": "Amazona pretrei",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Vermelho na asa"
+ },
+ "papagaio-de-peito-roxo-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/416814215/large.jpeg",
+  "autor": "Nayara",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/234459191",
+  "taxon": "Amazona aestiva",
+  "foco": [
+   0.55,
+   0.35,
+   1.0
+  ],
+  "legenda": "Amarelo e azul na cabeça"
+ },
+ "papagaio-de-peito-roxo-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/683335837/large.jpg",
+  "autor": "Donald Davesne",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/373889109",
+  "taxon": "Amazona aestiva",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo verde"
+ },
+ "papagaio-de-peito-roxo-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/292400768/large.jpg",
+  "autor": "Paulo Mascaretti",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/168700741",
+  "taxon": "Pionus maximiliani",
+  "foco": [
+   0.45,
+   0.42,
+   1.0
+  ],
+  "legenda": "Vermelho embaixo do rabo"
+ },
+ "papagaio-de-peito-roxo-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263504979/large.jpg",
+  "autor": "Ricardo Mitidieri",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/152629011",
+  "taxon": "Pionus maximiliani",
+  "foco": [
+   0.6,
+   0.5,
+   1.3
+  ],
+  "legenda": "Bico amarelado"
+ },
+ "saira-sete-cores-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335223767/large.jpeg",
+  "autor": "Pedro Henrique Maloso Ramos",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/191130722",
+  "taxon": "Tangara cyanocephala",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Faixa vermelha"
+ },
+ "saira-sete-cores-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/474828296/large.jpeg",
+  "autor": "Inacio Oliveira",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/264397199",
+  "taxon": "Tangara cyanocephala",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo verde"
+ },
+ "saira-sete-cores-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/569308003/large.jpg",
+  "autor": "Miguel",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/315158678",
+  "taxon": "Stilpnia preciosa",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Cabeça marrom"
+ },
+ "saira-sete-cores-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/569308035/large.jpg",
+  "autor": "Miguel",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/315158678",
+  "taxon": "Stilpnia preciosa",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "De perfil"
+ },
+ "tucano-de-bico-verde-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/589880394/large.jpg",
+  "autor": "Tom Field",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/325777551",
+  "taxon": "Ramphastos vitellinus ariel",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Bico preto"
+ },
+ "tucano-de-bico-verde-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/702784731/large.jpg",
+  "autor": "Pablo Cauã da Silva Toledo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/383960961",
+  "taxon": "Ramphastos vitellinus ariel",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Pousado"
+ },
+ "tucano-de-bico-verde-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48600511/large.jpeg",
+  "autor": "Millie Basden",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/31077774",
+  "taxon": "Ramphastos toco",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Bico laranja, papo branco"
+ },
+ "tucano-de-bico-verde-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/349077750/large.jpeg",
+  "autor": "Gabriel Martínez",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/198099971",
+  "taxon": "Ramphastos toco",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Ponta preta no bico"
+ },
+ "tamandua-mirim-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/226672087/large.jpg",
+  "autor": "João Vitor Oliveira de Souza",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/133105924",
+  "taxon": "Myrmecophaga tridactyla",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Rabo enorme"
+ },
+ "tamandua-mirim-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258179544/large.jpg",
+  "autor": "NINA WENÓLI",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/149797595",
+  "taxon": "Myrmecophaga tridactyla",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Focinho"
+ },
+ "tamandua-mirim-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60541018/large.jpeg",
+  "autor": "Christoph Moning",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/38121029",
+  "taxon": "Eira barbara",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Cabeça clara, corpo escuro"
+ },
+ "tamandua-mirim-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544049600/large.jpg",
+  "autor": "Daniel Mesa",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/301900019",
+  "taxon": "Eira barbara",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Rabo peludo"
+ },
+ "bugio-ruivo-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/683335586/large.jpg",
+  "autor": "Donald Davesne",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/373889103",
+  "taxon": "Alouatta caraya",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Macho preto"
+ },
+ "bugio-ruivo-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/445203335/large.jpg",
+  "autor": "Gonzalo González Mora",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/249091950",
+  "taxon": "Alouatta caraya",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Fêmea clara"
+ },
+ "bugio-ruivo-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/422469987/large.jpeg",
+  "autor": "Carlos Alexandre Mattos Raposo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/237386779",
+  "taxon": "Sapajus nigritus",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Dois topetes"
+ },
+ "bugio-ruivo-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/659194530/large.jpg",
+  "autor": "Carlos Otávio Gussoni",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/361213928",
+  "taxon": "Sapajus nigritus",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo inteiro"
+ },
+ "bugio-ruivo-3a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262493910/large.jpg",
+  "autor": "Paulo Mascaretti",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/152082104",
+  "taxon": "Brachyteles arachnoides",
+  "foco": [
+   0.45,
+   0.45,
+   1.0
+  ],
+  "legenda": "Pelo bege"
+ },
+ "bugio-ruivo-3b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/559148417/large.jpg",
+  "autor": "UNA Ecoturismo",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/309836660",
+  "taxon": "Brachyteles arachnoides",
+  "foco": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "legenda": "Braços longos"
+ },
+ "salsa-da-praia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/447695829/large.jpeg",
+  "autor": "cgmayers",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/250337732",
+  "taxon": "Ipomoea imperati",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Flor branca"
+ },
+ "salsa-da-praia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178398642/large.jpg",
+  "autor": "Oleg Kosterin",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/106218538",
+  "taxon": "Ipomoea imperati",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Na areia"
+ },
+ "salsa-da-praia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/370223132/large.jpeg",
+  "autor": "Tony van Kampen",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/209207643",
+  "taxon": "Canavalia rosea",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Três folhas menores"
+ },
+ "salsa-da-praia-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56129544/large.jpeg",
+  "autor": "Francisco Farriols Sarabia",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/35587647",
+  "taxon": "Canavalia rosea",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Vagem"
+ },
+ "butia-da-praia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262274162/large.jpeg",
+  "autor": "vinicius_s_domingues",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/151959957",
+  "taxon": "Butia odorata",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Tronco alto"
+ },
+ "butia-da-praia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/38641910/large.jpg",
+  "autor": "Edson Luis Fabro Gasperin",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/24975976",
+  "taxon": "Butia odorata",
+  "foco": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "legenda": "Frutos"
+ },
+ "butia-da-praia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448798539/large.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/250887193",
+  "taxon": "Butia eriospatha",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Capa com lã marrom"
+ },
+ "butia-da-praia-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254953613/large.jpeg",
+  "autor": "André Ambrozio",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/148091659",
+  "taxon": "Butia eriospatha",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Porte"
+ },
+ "pitangueira-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/343503831/large.jpeg",
+  "autor": "Jonathan Lorencetti Ehlert",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/195280641",
+  "taxon": "Eugenia brasiliensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Frutos roxo-escuros"
+ },
+ "pitangueira-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/190912038/large.jpeg",
+  "autor": "Kahio Tiberio Mazon",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/112998619",
+  "taxon": "Eugenia brasiliensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folha grande"
+ },
+ "pitangueira-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237591533/large.jpeg",
+  "autor": "Enéas V. Gouvêa Junior",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/138962740",
+  "taxon": "Eugenia pyriformis",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Fruto amarelo"
+ },
+ "pitangueira-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/336696086/large.jpeg",
+  "autor": "Luis Recalde",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/191864857",
+  "taxon": "Eugenia pyriformis",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Folhas estreitas"
+ },
+ "aroeira-vermelha-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/177132957/large.jpeg",
+  "autor": "Florencia Grattarola",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/105556423",
+  "taxon": "Lithraea brasiliensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Frutos esbranquiçados"
+ },
+ "aroeira-vermelha-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/266077633/large.jpeg",
+  "autor": "castieler",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/154017030",
+  "taxon": "Lithraea brasiliensis",
+  "foco": [
+   0.5,
+   0.6,
+   1.0
+  ],
+  "legenda": "Folhas inteiras"
+ },
+ "aroeira-vermelha-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/740548809/large.jpg",
+  "autor": "Analía Belaus",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/403343473",
+  "taxon": "Lithraea molleoides",
+  "foco": [
+   0.5,
+   0.6,
+   1.0
+  ],
+  "legenda": "Folha dividida"
+ },
+ "aroeira-vermelha-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/627161983/large.jpg",
+  "autor": "B. Phalan",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/344228904",
+  "taxon": "Lithraea molleoides",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Frutos"
+ },
+ "maria-farinha-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152683054/large.jpeg",
+  "autor": "Hugo Hulsberg",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/92232484",
+  "taxon": "Leptuca uruguayensis",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Pinça enorme"
+ },
+ "maria-farinha-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446283225/large.jpeg",
+  "autor": "Diego Carús",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/249634256",
+  "taxon": "Leptuca uruguayensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Na lama"
+ },
+ "maria-farinha-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420186177/large.jpeg",
+  "autor": "mrdace",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/236199870",
+  "taxon": "Arenaeus cribrarius",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Manchas claras"
+ },
+ "maria-farinha-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/760586191/large.jpg",
+  "autor": "Marcello Mastroianni Albuquerque Araújo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/413267964",
+  "taxon": "Arenaeus cribrarius",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Pernas em remo"
+ },
+ "mamangava-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/491298876/large.jpeg",
+  "autor": "Bruno Henrique Aranda",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/273132495",
+  "taxon": "Xylocopa brasilianorum",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Barriga lisa"
+ },
+ "mamangava-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/770059748/large.jpg",
+  "autor": "Lindolfo Souto",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/418000128",
+  "taxon": "Xylocopa brasilianorum",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Na flor"
+ },
+ "mamangava-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347624068/large.jpeg",
+  "autor": "Frank Thomas Sautter",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/197379662",
+  "taxon": "Bombus pauloensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Com faixa amarela"
+ },
+ "mamangava-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/576930874/large.jpg",
+  "autor": "Esteban Poveda",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/319176024",
+  "taxon": "Bombus pauloensis",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Toda preta"
+ },
+ "coruja-buraqueira-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/113386662/large.jpg",
+  "autor": "Thibaud Aronson",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/69822005",
+  "taxon": "Megascops choliba",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Peito riscado"
+ },
+ "coruja-buraqueira-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/54070773/large.jpg",
+  "autor": "Manuel Ortiz",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/34362068",
+  "taxon": "Megascops choliba",
+  "foco": [
+   0.5,
+   0.36,
+   1.0
+  ],
+  "legenda": "Orelhas de penas"
+ },
+ "coruja-buraqueira-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607371519/large.jpg",
+  "autor": "Chrissy McClarren and Andy Reago",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/334454157",
+  "taxon": "Asio flammeus",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Riscos na barriga"
+ },
+ "coruja-buraqueira-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/370171323/large.jpg",
+  "autor": "Adam Jackson",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/209181889",
+  "taxon": "Asio flammeus",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Asas longas"
+ },
+ "lagartixa-da-praia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/766127211/large.jpg",
+  "autor": "Inacio Oliveira",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/416026564",
+  "taxon": "Hemidactylus mabouia",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Em casa"
+ },
+ "lagartixa-da-praia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32653876/large.jpg",
+  "autor": "alessandradalia",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/21126831",
+  "taxon": "Hemidactylus mabouia",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Dedos com almofadinhas"
+ },
+ "lagartixa-da-praia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/47258028/large.jpg",
+  "autor": "Diogo Luiz",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/30256194",
+  "taxon": "Liolaemus lutzae",
+  "foco": [
+   0.45,
+   0.45,
+   1.4
+  ],
+  "legenda": "Na areia"
+ },
+ "mangue-vermelho-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/284275883/original.jpeg",
+  "autor": "ritirene",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/164308781",
+  "taxon": "Laguncularia racemosa",
+  "foco": [
+   0.5,
+   0.46,
+   2.6
+  ],
+  "legenda": "Cabinho avermelhado"
+ },
+ "mangue-vermelho-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/193322483/original.jpg",
+  "autor": "Morten Ross",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/1577264",
+  "taxon": "Laguncularia racemosa",
+  "foco": [
+   0.56,
+   0.5,
+   1.1
+  ],
+  "legenda": "Folha"
+ },
+ "mangue-vermelho-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425923256/original.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/239173487",
+  "taxon": "Avicennia schaueriana",
+  "foco": [
+   0.5,
+   0.5,
+   1.2
+  ],
+  "legenda": "Raízes em pé"
+ },
+ "mangue-vermelho-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605056374/original.jpg",
+  "autor": "lucas_rafaelle",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/333290556",
+  "taxon": "Avicennia schaueriana",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folha"
+ },
+ "mangue-branco-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425923256/original.jpeg",
+  "autor": "Fabrício Mil Homens Riella",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/239173487",
+  "taxon": "Avicennia schaueriana",
+  "foco": [
+   0.5,
+   0.5,
+   1.2
+  ],
+  "legenda": "Raízes em pé"
+ },
+ "mangue-branco-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605056374/original.jpg",
+  "autor": "lucas_rafaelle",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/333290556",
+  "taxon": "Avicennia schaueriana",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Folha"
+ },
+ "mangue-branco-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/350090249/original.jpg",
+  "autor": "Thomaz Ricardo Favreto Sinani",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/198613539",
+  "taxon": "Rhizophora mangle",
+  "foco": [
+   0.5,
+   0.45,
+   1.3
+  ],
+  "legenda": "Raízes em arco"
+ },
+ "mangue-branco-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/207218056/original.jpg",
+  "autor": "Donald Davesne",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/122394553",
+  "taxon": "Rhizophora mangle",
+  "foco": [
+   0.48,
+   0.66,
+   1.6
+  ],
+  "legenda": "Muda em forma de lápis"
+ },
+ "siriuba-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/284275883/original.jpeg",
+  "autor": "ritirene",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/164308781",
+  "taxon": "Laguncularia racemosa",
+  "foco": [
+   0.5,
+   0.46,
+   2.6
+  ],
+  "legenda": "Cabinho avermelhado"
+ },
+ "siriuba-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/154386032/original.jpg",
+  "autor": "Jochen Essig",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/93176044",
+  "taxon": "Laguncularia racemosa",
+  "foco": [
+   0.5,
+   0.45,
+   1.4
+  ],
+  "legenda": "Fruto"
+ },
+ "siriuba-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613724979/large.jpg",
+  "autor": "Turner Brockman",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/337586497",
+  "taxon": "Rhizophora mangle",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Raízes em arco"
+ },
+ "siriuba-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/207218056/original.jpg",
+  "autor": "Donald Davesne",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/122394553",
+  "taxon": "Rhizophora mangle",
+  "foco": [
+   0.48,
+   0.66,
+   1.6
+  ],
+  "legenda": "Muda pendurada"
+ },
+ "algodoeiro-da-praia-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435379892/large.jpeg",
+  "autor": "Utain Pummarin",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/244100486",
+  "taxon": "Hibiscus tiliaceus",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Centro vermelho"
+ },
+ "algodoeiro-da-praia-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/144629985/large.jpeg",
+  "autor": "chiuluan",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/87677052",
+  "taxon": "Hibiscus tiliaceus",
+  "foco": [
+   0.5,
+   0.55,
+   1.0
+  ],
+  "legenda": "No ramo"
+ },
+ "algodoeiro-da-praia-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/193322483/original.jpg",
+  "autor": "Morten Ross",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/1577264",
+  "taxon": "Laguncularia racemosa",
+  "foco": [
+   0.56,
+   0.5,
+   1.1
+  ],
+  "legenda": "Folha arredondada"
+ },
+ "algodoeiro-da-praia-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/193322141/original.jpg",
+  "autor": "Morten Ross",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/1577264",
+  "taxon": "Laguncularia racemosa",
+  "foco": [
+   0.5,
+   0.42,
+   1.5
+  ],
+  "legenda": "Flores pequenas"
+ },
+ "chama-mare-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/458559355/large.jpeg",
+  "autor": "Bruno R. Giozza",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/255832069",
+  "taxon": "Leptuca leptodactyla",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Dedos finos"
+ },
+ "chama-mare-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/626473892/large.jpg",
+  "autor": "R Vasconcellos",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/343870657",
+  "taxon": "Leptuca leptodactyla",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Pinça lisa"
+ },
+ "chama-mare-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/572941925/large.jpg",
+  "autor": "Dan Vickers",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/317090281",
+  "taxon": "Leptuca thayeri",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Pinça grande"
+ },
+ "chama-mare-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/769114773/large.jpg",
+  "autor": "Marcello Mastroianni Albuquerque Araújo",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/417523936",
+  "taxon": "Leptuca thayeri",
+  "foco": [
+   0.5,
+   0.45,
+   1.0
+  ],
+  "legenda": "Casco escuro"
+ },
+ "caranguejo-uca-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/329807334/large.jpeg",
+  "autor": "ritirene",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/188437468",
+  "taxon": "Cardisoma guanhumi",
+  "foco": [
+   0.5,
+   0.42,
+   1.0
+  ],
+  "legenda": "Casco azulado"
+ },
+ "caranguejo-uca-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/83396082/large.jpeg",
+  "autor": "Alison Copeland",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/52460295",
+  "taxon": "Cardisoma guanhumi",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Adulto claro"
+ },
+ "caranguejo-uca-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/471817108/large.jpeg",
+  "autor": "Jan Ebr &amp; Ivana Ebrová",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/262714629",
+  "taxon": "Goniopsis cruentata",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Patas vermelhas"
+ },
+ "caranguejo-uca-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/194920139/large.jpg",
+  "autor": "Alan Weakley",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/115493525",
+  "taxon": "Goniopsis cruentata",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Casco quadrado"
+ },
+ "guara-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/377860082/large.jpg",
+  "autor": "John Matthew Erickson",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/213805842",
+  "taxon": "Platalea ajaja",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Bico em colher"
+ },
+ "guara-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/77452025/large.jpg",
+  "autor": "Melanie Gaddy",
+  "licenca": "CC0",
+  "termos": "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/48802170",
+  "taxon": "Platalea ajaja",
+  "foco": [
+   0.45,
+   0.4,
+   1.0
+  ],
+  "legenda": "Cor-de-rosa"
+ },
+ "guara-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607924121/large.jpg",
+  "autor": "Luciano Silveira",
+  "licenca": "CC BY-SA 4.0",
+  "termos": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/334726969",
+  "taxon": "Phimosus infuscatus",
+  "foco": [
+   0.5,
+   0.4,
+   1.0
+  ],
+  "legenda": "Cara sem penas"
+ },
+ "guara-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/319215626/large.jpg",
+  "autor": "Aitor",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/183015556",
+  "taxon": "Phimosus infuscatus",
+  "foco": [
+   0.5,
+   0.5,
+   1.0
+  ],
+  "legenda": "Todo preto"
+ },
+ "mao-pelada-1a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/58347084/large.jpeg",
+  "autor": "Rafael Bernhard",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/36866385",
+  "taxon": "Nasua nasua",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Focinho comprido"
+ },
+ "mao-pelada-1b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/433186220/large.jpeg",
+  "autor": "Mario Barroso",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/242964823",
+  "taxon": "Nasua nasua",
+  "foco": [
+   0.5,
+   0.485,
+   1
+  ],
+  "legenda": "Pegada com almofada curta"
+ },
+ "mao-pelada-2a": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/659341022/large.jpg",
+  "autor": "Celso Henrique Varela Rios",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/361290220",
+  "taxon": "Cerdocyon thous",
+  "foco": [
+   0.5,
+   0.42,
+   1.1
+  ],
+  "legenda": "Pegada de 4 dedos"
+ },
+ "mao-pelada-2b": {
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460766630/large.jpg",
+  "autor": "Dan Vickers",
+  "licenca": "CC BY 4.0",
+  "termos": "https://creativecommons.org/licenses/by/4.0/deed.pt-br",
+  "pagina": "https://www.inaturalist.org/observations/256924448",
+  "taxon": "Cerdocyon thous",
+  "foco": [
+   0.5,
+   0.5,
+   1
+  ],
+  "legenda": "Corpo inteiro"
+ }
+}

@@ -42,7 +42,7 @@ Cada desafio se passa em uma de quatro regiões. O céu muda com a hora do seu r
 
 <img src="docs/caderno.gif" width="100%" alt="O caderno de campo: as abas de cada região, a foto real do guará e as fichas do guará e do mão-pelada">
 
-As espécies que aparecem na cena ficam registradas no caderno. São 44, todas reais. Cada ficha explica como reconhecer a espécie, com quais ela se confunde e quando procurar, e cita as fontes. Passar o mouse mostra uma foto da espécie e de cada parte, como folha, flor, bico ou pegada. O Diário registra a data e a palavra que trouxe cada uma.
+As espécies que aparecem na cena ficam registradas no caderno. São 44, todas reais. Cada ficha explica como reconhecer a espécie, com quais ela se confunde e quando procurar, e cita as fontes. Passar o mouse mostra uma foto da espécie, de cada parte, como folha, flor, bico ou pegada, e das espécies parecidas. O Diário registra a data e a palavra que trouxe cada uma.
 
 As que você ainda não encontrou ficam em silhueta:
 
@@ -127,7 +127,7 @@ npm run build    # gera dist/
 - `scripts/desenhar_especies.py` e `scripts/desenhar_partes.py` desenham toda a pixel art (precisam de Pillow).
 - `scripts/gerar_anagramas.py` monta os desafios. **Gerar de novo muda a numeração e invalida o progresso salvo.** As palavras de `scripts/bloqueio.txt` só são exigidas se a curadoria as tornar comuns.
 - `scripts/gerar_significados.py` resume os verbetes do Wikcionário.
-- `scripts/preparar_fotos.py PASTA_DE_CACHE` baixa, recorta e ajusta as cores das fotos (precisa de Pillow e NumPy). A lista fica em `scripts/fotos.json`.
+- `scripts/preparar_fotos.py PASTA_DE_CACHE` baixa, recorta e ajusta as cores das fotos (precisa de Pillow e NumPy). As listas ficam em `scripts/fotos.json`, `fotos-partes.json` e `fotos-parecidas.json`.
 
 </details>
 
@@ -135,6 +135,6 @@ npm run build    # gera dist/
 
 - **Palavras:** [PortiLexicon-UD](https://github.com/LuceleneL/PortiLexicon-UD), MIT, © 2023 Lucelene Lopes, e [fserb/pt-br](https://github.com/fserb/pt-br), MIT, © 2021 Fernando Serboncini. As licenças estão em [`licencas/`](licencas/).
 - **Significados:** [Wikcionário](https://pt.wiktionary.org/), via [kaikki.org](https://kaikki.org/) e wiktextract. Os arquivos de `public/dados/significados/` são resumos desses verbetes, sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br).
-- **Fotos:** iNaturalist, sob a licença de cada autor (CC0, CC BY ou CC BY-SA), recortadas e com cores ajustadas. Autoria e licença de todas estão em [`src/dados/fotos.json`](src/dados/fotos.json) e na ficha de cada espécie. As que aparecem nesta página trazem o crédito na própria imagem.
+- **Fotos:** iNaturalist, Wikimedia Commons e Flickr, sob a licença de cada autor (CC0, CC BY ou CC BY-SA), recortadas e com cores ajustadas. Autoria e licença de todas estão nos arquivos `fotos*.json` de [`src/dados`](src/dados) e na ficha de cada espécie. As que aparecem nesta página trazem o crédito na própria imagem.
 
 <p align="center"><br><img src="public/especies/icone.png" width="51" alt=""></p>

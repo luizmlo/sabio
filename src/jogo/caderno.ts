@@ -26,8 +26,8 @@ const COMO = {
 
 type Identificacao = (typeof Fichas)['araucaria'];
 /** Só baixa o guia de identificação quando alguém abre uma ficha. */
-const guia = () => Promise.all([import('../dados/identificacao.json'), import('../dados/fotos-partes.json')])
-  .then(([g, f]) => [g.default as Record<string, Identificacao>, f.default as Record<string, Credito>] as const);
+const guia = () => Promise.all([import('../dados/identificacao.json'), import('../dados/fotos-partes.json'), import('../dados/fotos-parecidas.json')])
+  .then(([g, f, p]) => [g.default as Record<string, Identificacao>, f.default as Record<string, Credito>, p.default as Record<string, Credito & { legenda: string }>] as const);
 type Credito = (typeof FOTOS)['araucaria'];
 
 function no<K extends keyof HTMLElementTagNameMap>(tag: K, classe = '', texto = '') {
@@ -43,10 +43,10 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   let aberta = 0;           // descarta o guia que chega depois de trocar de página
   let vizinha: ((passo: number) => void) | undefined;
   let alturaCapa = 0;
-  const fotosDasPartes = new Map<string, Foto>();
+  const fotosDaFicha = new Map<string, Foto>();
   const esconderFoto = criarFoto(dlg, base, (chave) => {
-    const parte = fotosDasPartes.get(chave), e = porId.get(chave), f = FOTOS[chave as keyof typeof FOTOS];
-    return parte ?? (e && f && vezes(chave) ? { ...f, arquivo: chave, titulo: e.nome, alt: `Foto de ${e.nome}` } : undefined);
+    const daFicha = fotosDaFicha.get(chave), e = porId.get(chave), f = FOTOS[chave as keyof typeof FOTOS];
+    return daFicha ?? (e && f && vezes(chave) ? { ...f, arquivo: chave, titulo: e.nome, alt: `Foto de ${e.nome}` } : undefined);
   });
   const mostrar = (nos: Node[], navegacao: Node[] = []) => {
     esconderFoto();
@@ -163,7 +163,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
   }
 
   /** Como reconhecer, com o que se confunde, quando procurar e de onde veio. */
-  function identificacao(e: Especie, g: Identificacao, fotos: Record<string, Credito>) {
+  function identificacao(e: Especie, g: Identificacao, fotos: Record<string, Credito>, semelhantes: Record<string, Credito & { legenda: string }>) {
     const guiaDe = no('section', 'identificacao');
     const chave = no('p', 'chave');
     chave.append(no('strong', '', 'O sinal que decide'), g.chave);
@@ -172,7 +172,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
       const chave = `${e.id}-${i + 1}`, f = fotos[chave];
       const li = no('li'), quadro = f ? botao('quadro', '', () => {}) : no('div', 'quadro'), im = no('img', 'arte'), txt = no('div');
       if (f) {
-        fotosDasPartes.set(chave, { ...f, arquivo: `partes/${chave}`, titulo: p.nome, alt: `Foto de ${e.nome}: ${p.nome.toLowerCase()}` });
+        fotosDaFicha.set(chave, { ...f, arquivo: `partes/${chave}`, titulo: p.nome, alt: `Foto de ${e.nome}: ${p.nome.toLowerCase()}` });
         quadro.dataset.foto = chave;
         quadro.setAttribute('aria-label', `Foto: ${p.nome}`);
       }
@@ -186,12 +186,24 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
       partes.append(li);
     });
     const parecidas = no('ul', 'parecidas');
-    for (const p of g.parecidas) {
-      const li = no('li'), h = no('h4', '', p.nome);
+    const dasParecidas = g.parecidas.map((_, i) => [...'abc'].map((l) => `${e.id}-${i + 1}${l}`).filter((c) => semelhantes[c]));
+    g.parecidas.forEach((p, i) => {
+      const li = no('li'), h = no('h4', '', p.nome), tira = no('div', 'tira');
       h.append(' ', no('i', '', p.cientifico));
+      for (const chave of dasParecidas[i]) {
+        const f = semelhantes[chave], b = botao('mini', '', () => {}), im = no('img');
+        fotosDaFicha.set(chave, { ...f, arquivo: `parecidas/${chave}`, titulo: p.nome, alt: `Foto de ${p.nome}: ${f.legenda}` });
+        b.dataset.foto = chave;
+        b.setAttribute('aria-label', `Foto de ${p.nome}: ${f.legenda}`);
+        im.alt = ''; im.width = 640; im.height = 480; im.loading = 'lazy';
+        im.src = `${base}especies/fotos/parecidas/${chave}.webp`;
+        b.append(im);
+        tira.append(b);
+      }
       li.append(h, no('p', '', p.diferenca));
+      if (tira.childElementCount) li.prepend(tira);
       parecidas.append(li);
-    }
+    });
     guiaDe.append(no('h3', '', 'Como reconhecer'), chave, partes, no('h3', '', 'Não confunda com'), parecidas);
     const pe = no('div', 'pe');
     const bloco = (...nos: Node[]) => { const d = no('div'); d.append(...nos); pe.append(d); };
@@ -202,6 +214,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     const creditar = (li: HTMLElement, texto: string, c: Credito) => li.append(link(texto, c.pagina), `${c.autor ? `, por ${c.autor}` : ''}, `, link(c.licenca, c.termos), '. ');
     creditar(credito, `Foto de ${f.taxon}`, f);
     g.partes.forEach((p, i) => { const c = fotos[`${e.id}-${i + 1}`]; if (c) creditar(credito, `${p.nome} (${c.taxon})`, c); });
+    g.parecidas.forEach((p, i) => { for (const c of dasParecidas[i]) creditar(credito, `${p.nome}, ${semelhantes[c].legenda.toLowerCase()} (${semelhantes[c].taxon})`, semelhantes[c]); });
     credito.append('Fotos recortadas e com cores ajustadas.');
     lista.append(credito);
     for (const [titulo, url] of g.fontes) {
@@ -275,7 +288,7 @@ export function criarCaderno(dlg: HTMLDialogElement, corpo: HTMLElement, barra: 
     mostrar([livro], nav);
     vizinha = irPara;
     const esta = aberta;
-    guia().then(([g, fotos]) => { if (esta === aberta) livro.append(identificacao(e, g[e.id], fotos)); })
+    guia().then(([g, fotos, semelhantes]) => { if (esta === aberta) livro.append(identificacao(e, g[e.id], fotos, semelhantes)); })
       .catch(() => { if (esta === aberta) livro.append(no('p', 'texto', 'O guia de identificação não carregou. Confira a internet e abra a ficha de novo.')); });
   }
 

@@ -172,6 +172,7 @@ dialog[open]::backdrop { animation: escurece .2s steps(4); }
 #foto strong { font: 400 1.5rem/1.1 var(--titulo); }
 #foto .legenda i { color: var(--suave); font-size: .9375rem; text-align: right; }
 #foto p { margin: 0; padding: .125rem .25rem .625rem; font-size: .8125rem; color: var(--suave); }
+#foto .mostra { padding-bottom: 0; color: var(--tinta); font-size: 1rem; font-weight: 600; }
 #foto button { width: 100%; margin-bottom: 10px; padding: .625rem; background: var(--folha); color: #fff; font-weight: 700; }
 @media (max-height: 480px) { #foto { width: 14rem; } #foto img { aspect-ratio: 2; object-fit: cover; } }
 .moldura[data-foto] { cursor: zoom-in; }
@@ -353,6 +354,7 @@ dialog p { margin-top: .75rem; }
   #caderno .livro .identificacao h3 { margin: .75rem 0 .25rem; font-size: 1.5rem; }
   .livro .identificacao h4 { font-size: 1.375rem; }
   .livro .fontes { margin-top: .5rem; }
+  .livro .mini { max-width: 8.5rem; }
 }
 
 /* guia de identificação */
@@ -374,6 +376,12 @@ dialog p { margin-top: .75rem; }
 .quadro[data-foto]:hover::after { opacity: 1; }
 .partes p { font-size: 1rem; line-height: 1.45; }
 .parecidas { display: grid; gap: 1rem; }
+.tira { display: flex; gap: .5rem; margin-bottom: .5rem; }
+.mini { flex: 1 1 0; min-width: 0; max-width: 11rem; padding: 0; background: var(--neblina); clip-path: var(--degrau); cursor: zoom-in; }
+.mini img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.mini:hover img { filter: brightness(1.08); }
+.mini:active { transform: none; }
+.mini:focus-visible { outline: 4px solid var(--folha); outline-offset: -4px; }
 .fontes { margin-top: 1.75rem; color: var(--suave); font-size: .9375rem; }
 .fontes summary { cursor: pointer; font-weight: 700; }
 .fontes li { margin-top: .375rem; }

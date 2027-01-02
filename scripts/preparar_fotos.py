@@ -3,7 +3,8 @@
 Uso: python3 scripts/preparar_fotos.py PASTA_DE_CACHE
 `foco` é [x, y, zoom]: o centro do recorte, de 0 a 1, e quanto aproximar.
 Gera public/especies/fotos/{id}.webp e src/dados/fotos.json, com os créditos.
-Faz o mesmo com as partes de cada espécie (scripts/fotos-partes.json), menores, em public/especies/fotos/partes.
+Faz o mesmo com as partes de cada espécie (scripts/fotos-partes.json), menores, em public/especies/fotos/partes,
+e com as espécies parecidas (scripts/fotos-parecidas.json, com legenda), em public/especies/fotos/parecidas.
 """
 import json, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CACHE = Path(sys.argv[1]); CACHE.mkdir(parents=True, exist_ok=True)
 SAIDA = RAIZ / "public/especies/fotos"; SAIDA.mkdir(parents=True, exist_ok=True)
 PARTES = SAIDA / "partes"; PARTES.mkdir(exist_ok=True)
+PARECIDAS = SAIDA / "parecidas"; PARECIDAS.mkdir(exist_ok=True)
 
 
 def tratar(im: Image.Image) -> Image.Image:
@@ -54,10 +56,10 @@ def fazer(par):
     tratar(im).filter(ImageFilter.UnsharpMask(1, 45, 2)).save(pasta / f"{i}.webp", quality=76, method=6)
 
 
-for origem, pasta, tam in (("fotos", SAIDA, (720, 540)), ("fotos-partes", PARTES, (640, 480))):
+for origem, pasta, tam in (("fotos", SAIDA, (720, 540)), ("fotos-partes", PARTES, (640, 480)), ("fotos-parecidas", PARECIDAS, (640, 480))):
     fotos = json.loads((RAIZ / f"scripts/{origem}.json").read_text())
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(fazer, [(i, f, pasta, tam) for i, f in fotos.items()]))
-    creditos = {i: {k: f[k] for k in ("autor", "licenca", "termos", "pagina", "taxon")} for i, f in fotos.items()}
+    creditos = {i: {k: f[k] for k in ("autor", "licenca", "termos", "pagina", "taxon", "legenda") if k in f} for i, f in fotos.items()}
     (RAIZ / f"src/dados/{origem}.json").write_text(json.dumps(creditos, ensure_ascii=False, separators=(",", ":")))
     print(origem, len(fotos), "fotos,", sum(p.stat().st_size for p in pasta.glob("*.webp")) // 1024, "KB")
